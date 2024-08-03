@@ -1,10 +1,10 @@
-![](E:\MyCode\bolee-cloud\docs\images\logo.png)
+![](docs/images/logo.png)
 
 ### 一、背景概述及预演
 
 #### 1、行业背景
 
-![](E:\MyCode\bolee-cloud\docs\images\行业背景.PNG)
+![](docs/images/行业背景.PNG)
 
   上述数据可以看出从2014开始保险的总体保费收入在逐年上升，并且中国的保险IT行业呈现稳定增长趋势：
 
@@ -26,10 +26,10 @@ IT技术为保险公司提供了创新工具和支持，有助于提高业务效
 #### 2、项目背景
 
 在整个金融保险行业，保险IT行业是保险行业数字化转型的重要组成部分，涵盖了多个细分领域。其中包括传统保险业务系统，官方直销系统，专业中介代理平台，互联网保险平台，以及其他保险系统。学习《四方保险》项目后各位小伙伴可以向不同方向的保险项目进行个人发展学习。
-![](E:\MyCode\bolee-cloud\docs\images\项目背景.PNG)
+![](docs/images/项目背景.PNG)
 《四方保险》属于专业互联网保险平台，是一种在线服务平台，通过互联网技术和数据分析等手段，为用户提供方便快捷的保险服务。这些平台通常涵盖了整个保险业务流程，从产品购买、保单管理到理赔服务，旨在提高用户体验、降低交易成本、加强风险管理。
 
-![](E:\MyCode\bolee-cloud\docs\images\功能介绍.PNG)
+![](docs/images/功能介绍.PNG)
 
 以下是《四方保险》项目中功能介绍：
 
@@ -46,10 +46,10 @@ IT技术为保险公司提供了创新工具和支持，有助于提高业务效
 
 管理端演示地址：http://sf.mgt.itheima.net/
 默认账号：admin@qq.com    密码：pass
-![](E:\MyCode\bolee-cloud\docs\images\管理端演示地址.png)
+![](docs/images/管理端演示地址.png)
 用户端演示地址：http://sf.app.itheima.net/
 默认账号：15156403088    默认验证码：123456
-![](E:\MyCode\bolee-cloud\docs\images\用户端演示地址.png)
+![](docs/images/用户端演示地址.png)
 
 ### 二、**系统简介及环境搭建**
 
@@ -57,7 +57,7 @@ IT技术为保险公司提供了创新工具和支持，有助于提高业务效
 
 任何一个比较完备的项目都会有其架构图，在架构图中可以清楚的了解到这个项目的全貌以及所使用的技术站，下图为《四方保险》项目的架构图：
 
-![](E:\MyCode\bolee-cloud\docs\images\四方保险项目的架构图.png)
+![](docs/images/四方保险项目的架构图.png)
 
 **代理服务：**保险平台和保险销售平台通过的nginx反向代理带gateway网关
 
@@ -89,7 +89,7 @@ IT技术为保险公司提供了创新工具和支持，有助于提高业务效
 
 下面为《四方保险》项目使用到的一些基础服务，在开发项目前我们这边已经构建完成：
 
-![](E:\MyCode\bolee-cloud\docs\images\基础服务.png)
+![](docs/images/基础服务.png)
 
 通过本课程的学习，各位除了学习到保险行业的特有业务外，也会学习到如何抽离公共功能做通用服务的能力。
 
@@ -97,7 +97,7 @@ IT技术为保险公司提供了创新工具和支持，有助于提高业务效
 
 《四方保险》也是基于Maven来构建的项目结构，下面来我们一起看下整个项目模块及关系，如下图所示：
 
-![](E:\MyCode\bolee-cloud\docs\images\项目模块.png)
+![](docs/images/项目模块.png)
 
 下面我们粗略的介绍一下各个模块的主要只能：
 
@@ -134,8 +134,8 @@ knife4j是为Java MVC框架集成Swagger生成Api文档的增强解决方案,前
 
 用户端测试地址：http://sf.app.itheima.net:7068/doc.html
 
-![](E:\MyCode\bolee-cloud\docs\images\用户端测试.png)
+![](docs/images/用户端测试.png)
 
 管理端测试地址：http://sf.app.itheima.net:7069/doc.html
 
-![](E:\MyCode\bolee-cloud\docs\images\管理端测试.png)
+![](docs/images/管理端测试.png)
