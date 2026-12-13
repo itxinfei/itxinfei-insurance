@@ -136,3 +136,14 @@ knife4j是为Java MVC框架集成Swagger生成Api文档的增强解决方案,前
 管理端测试地址：http://sf.app.itheima.net:7069/doc.html
 
 ![](docs/images/管理端测试.png)
+
+## License
+
+本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，详见根目录 [LICENSE](LICENSE)。
+
+## 联系
+
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
+- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 微信公众号：心飞为你飞
+- Gitee：[gitee.com/itxinfei/itxinfei-insurance](https://gitee.com/itxinfei/itxinfei-insurance)
