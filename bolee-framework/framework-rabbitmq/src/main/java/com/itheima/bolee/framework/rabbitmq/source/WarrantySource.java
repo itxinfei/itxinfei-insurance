@@ -1,16 +1,26 @@
 package com.itheima.bolee.framework.rabbitmq.source;
 
-import org.springframework.cloud.stream.annotation.Output;
+import com.itheima.bolee.framework.rabbitmq.support.StreamBridgeChannel;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.messaging.MessageChannel;
+import org.springframework.stereotype.Component;
 
 /**
  * @ClassName WarrantySource.java
- * @Description 合同延迟发送
+ * @Description 合同消息队列的发送者（Spring Cloud Stream 4 函数式模型）
  */
-public interface WarrantySource {
+@Component
+public class WarrantySource {
 
-    public static String WARRANTY_OUTPUT = "warranty-output";
+    public static final String WARRANTY_OUTPUT = "warranty-output";
 
-    @Output(WARRANTY_OUTPUT)
-    MessageChannel warrantyOutput();
+    private final MessageChannel channel;
+
+    public WarrantySource(StreamBridge streamBridge) {
+        this.channel = new StreamBridgeChannel(streamBridge, WARRANTY_OUTPUT);
+    }
+
+    public MessageChannel warrantyOutput() {
+        return channel;
+    }
 }

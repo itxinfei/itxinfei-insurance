@@ -17,6 +17,7 @@ package com.itheima.bolee.rule.console.repository;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -688,7 +689,7 @@ public class RepositoryServiceImpl extends BaseRepositoryService implements Repo
 		for(String nodePath:files){
 			InputStream inputStream=readFile(nodePath,null);
 			try {
-				String content = IOUtils.toString(inputStream);
+				String content = IOUtils.toString(inputStream, StandardCharsets.UTF_8);
 				inputStream.close();
 				boolean containPath=content.contains(path);
 				boolean containText=content.contains(searchText);

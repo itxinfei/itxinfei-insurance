@@ -1,16 +1,16 @@
 package com.itheima.bolee.framework.rabbitmq.sink;
 
-import org.springframework.cloud.stream.annotation.Input;
-import org.springframework.messaging.SubscribableChannel;
-
 /**
- * @ClassName SmsSink.java
- * @Description 交易结果接受
+ * @ClassName TradeSink.java
+ * @Description 交易接收端绑定名常量
+ *
+ * <p>Spring Cloud Stream 4 已移除 {@code @Input} 注解式绑定，接收端改为函数式 Consumer Bean。
+ * 本类仅保留 binding 名常量，供 {@code spring.cloud.function.bindings} 映射使用。</p>
  */
-public interface TradeSink {
+public class TradeSink {
 
-    public static String TRADE_INPUT="trade-input";
+    public static final String TRADE_INPUT = "trade-input";
 
-    @Input(TRADE_INPUT)
-    SubscribableChannel tradeInput();
+    private TradeSink() {
+    }
 }

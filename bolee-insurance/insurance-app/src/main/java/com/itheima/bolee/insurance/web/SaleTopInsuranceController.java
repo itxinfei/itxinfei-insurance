@@ -35,7 +35,6 @@ public class SaleTopInsuranceController {
      * @return: Page<SaleTopInsuranceVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"saleTopInsuranceVO.checkRule","saleTopInsuranceVO.insuranceId","saleTopInsuranceVO.insuranceName","saleTopInsuranceVO.insuranceDetail","saleTopInsuranceVO.comment","saleTopInsuranceVO.remake","saleTopInsuranceVO.categoryNo","saleTopInsuranceVO.companyNo"})
     public ResponseResult<Page<SaleTopInsuranceVO>> findSaleTopInsuranceVOPage(
                                     @RequestBody SaleTopInsuranceVO saleTopInsuranceVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -50,7 +49,6 @@ public class SaleTopInsuranceController {
      * @return SaleTopInsuranceVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"saleTopInsuranceVO.dataState","saleTopInsuranceVO.checkRule","saleTopInsuranceVO.insuranceId","saleTopInsuranceVO.insuranceName","saleTopInsuranceVO.insuranceDetail","saleTopInsuranceVO.comment","saleTopInsuranceVO.remake","saleTopInsuranceVO.categoryNo","saleTopInsuranceVO.companyNo"})
     public ResponseResult<SaleTopInsuranceVO> createSaleTopInsurance(@RequestBody SaleTopInsuranceVO saleTopInsuranceVO) {
         SaleTopInsuranceVO saleTopInsuranceVOResult = saleTopInsuranceService.save(saleTopInsuranceVO);
         return ResponseResultBuild.successBuild(saleTopInsuranceVOResult);
@@ -62,7 +60,6 @@ public class SaleTopInsuranceController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"saleTopInsuranceVO.id","saleTopInsuranceVO.dataState","saleTopInsuranceVO.checkRule","saleTopInsuranceVO.insuranceId","saleTopInsuranceVO.insuranceName","saleTopInsuranceVO.insuranceDetail","saleTopInsuranceVO.comment","saleTopInsuranceVO.remake","saleTopInsuranceVO.categoryNo","saleTopInsuranceVO.companyNo"})
     public ResponseResult<Boolean> updateSaleTopInsurance(@RequestBody SaleTopInsuranceVO saleTopInsuranceVO) {
         Boolean flag = saleTopInsuranceService.update(saleTopInsuranceVO);
         return ResponseResultBuild.successBuild(flag);
@@ -74,7 +71,6 @@ public class SaleTopInsuranceController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"saleTopInsuranceVO.checkedIds"})
     public ResponseResult<Boolean> deleteSaleTopInsurance(@RequestBody SaleTopInsuranceVO saleTopInsuranceVO) {
         Boolean flag = saleTopInsuranceService.delete(saleTopInsuranceVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -86,7 +82,6 @@ public class SaleTopInsuranceController {
      * @return List<SaleTopInsuranceVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"saleTopInsuranceVO.checkRule","saleTopInsuranceVO.insuranceId","saleTopInsuranceVO.insuranceName","saleTopInsuranceVO.insuranceDetail","saleTopInsuranceVO.comment","saleTopInsuranceVO.remake","saleTopInsuranceVO.categoryNo","saleTopInsuranceVO.companyNo"})
     public ResponseResult<List<SaleTopInsuranceVO>> saleTopInsuranceList(@RequestBody SaleTopInsuranceVO saleTopInsuranceVO) {
         List<SaleTopInsuranceVO> saleTopInsuranceVOList = saleTopInsuranceService.findList(saleTopInsuranceVO);
         return ResponseResultBuild.successBuild(saleTopInsuranceVOList);

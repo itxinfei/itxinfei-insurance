@@ -32,7 +32,6 @@ public class CoefficentController {
      * @return: Page<CoefficentVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"coefficentVO.dataState","coefficentVO.coefficentKey","coefficentVO.coefficentKeyName","coefficentVO.coefficentVal","coefficentVO.sortNo","coefficentVO.remake","coefficentVO.coefficentType"})
     public ResponseResult<Page<CoefficentVO>> findCoefficentVOPage(
                                     @RequestBody CoefficentVO coefficentVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -47,7 +46,6 @@ public class CoefficentController {
      * @return CoefficentVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"coefficentVO.dataState","coefficentVO.coefficentKey","coefficentVO.coefficentKeyName","coefficentVO.coefficentVal","coefficentVO.sortNo","coefficentVO.remake","coefficentVO.coefficentType"})
     public ResponseResult<CoefficentVO> createCoefficent(@RequestBody CoefficentVO coefficentVO) {
         CoefficentVO coefficentVOResult = coefficentService.save(coefficentVO);
         return ResponseResultBuild.successBuild(coefficentVOResult);
@@ -59,7 +57,6 @@ public class CoefficentController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"coefficentVO.id","coefficentVO.dataState","coefficentVO.coefficentKey","coefficentVO.coefficentKeyName","coefficentVO.coefficentVal","coefficentVO.sortNo","coefficentVO.remake","coefficentVO.coefficentType"})
     public ResponseResult<Boolean> updateCoefficent(@RequestBody CoefficentVO coefficentVO) {
         Boolean flag = coefficentService.update(coefficentVO);
         return ResponseResultBuild.successBuild(flag);
@@ -71,7 +68,6 @@ public class CoefficentController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"coefficentVO.checkedIds"})
     public ResponseResult<Boolean> deleteCoefficent(@RequestBody CoefficentVO coefficentVO) {
         Boolean flag = coefficentService.delete(coefficentVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -83,7 +79,6 @@ public class CoefficentController {
      * @return List<CoefficentVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"coefficentVO.dataState","coefficentVO.coefficentKey","coefficentVO.coefficentKeyName","coefficentVO.coefficentVal","coefficentVO.sortNo","coefficentVO.remake","coefficentVO.coefficentType"})
     public ResponseResult<List<CoefficentVO>> coefficentList(@RequestBody CoefficentVO coefficentVO) {
         List<CoefficentVO> coefficentVOList = coefficentService.findList(coefficentVO);
         return ResponseResultBuild.successBuild(coefficentVOList);

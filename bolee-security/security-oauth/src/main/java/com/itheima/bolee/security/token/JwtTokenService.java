@@ -141,39 +141,44 @@ public class JwtTokenService {
      */
     @SuppressWarnings("unchecked")
     public UserAuth toUserAuth(JWTClaimsSet claims) {
-        UserAuth auth = new UserAuth();
-        auth.setId(claims.getStringClaim(OauthConstant.USER_ID_KEY));
-        auth.setUsername(claims.getStringClaim(OauthConstant.USER_NAME_KEY));
-        auth.setRealName(claims.getStringClaim(OauthConstant.REAL_NAME_KEY));
-        auth.setSex(claims.getStringClaim(OauthConstant.SEX_KEY));
-        auth.setOpenId(claims.getStringClaim(OauthConstant.OPEN_ID_KEY));
-        auth.setDeptNo(claims.getStringClaim(OauthConstant.DEPT_NO_KEY));
-        auth.setPostNo(claims.getStringClaim(OauthConstant.POST_NO_KEY));
-        auth.setMobile(claims.getStringClaim(OauthConstant.MOBILE_KEY));
-        auth.setCompanyNo(claims.getStringClaim(OauthConstant.COMPANY_NO_KEY));
-        auth.setClientId(claims.getStringClaim(OauthConstant.CLIENT_ID_KEY));
-        auth.setOnlyAuthenticate((Boolean) claims.getClaim(OauthConstant.ONLY_AUTHENTICATE_KEY));
-        Object dataSecurity = claims.getClaim(OauthConstant.DATA_SECURITY_KEY);
-        if (dataSecurity instanceof DataSecurityVO) {
-            auth.setDataSecurityVO((DataSecurityVO) dataSecurity);
-        }
-        Object resources = claims.getClaim(OauthConstant.RESOURCS_KEY);
-        if (resources instanceof Collection) {
-            auth.setResourceRequestPaths(new HashSet<>((Collection<String>) resources));
-        }
-        Object roles = claims.getClaim(OauthConstant.ROLES_KEY);
-        if (roles instanceof Collection) {
-            auth.setRoleLabels(new HashSet<>((Collection<String>) roles));
-        }
-        if (auth.getResourceRequestPaths() != null) {
-            java.util.List<org.springframework.security.core.authority.SimpleGrantedAuthority> authorities =
-                    new java.util.ArrayList<>();
-            for (String path : auth.getResourceRequestPaths()) {
-                authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(path));
+        try {
+            UserAuth auth = new UserAuth();
+            auth.setId(claims.getStringClaim(OauthConstant.USER_ID_KEY));
+            auth.setUsername(claims.getStringClaim(OauthConstant.USER_NAME_KEY));
+            auth.setRealName(claims.getStringClaim(OauthConstant.REAL_NAME_KEY));
+            auth.setSex(claims.getStringClaim(OauthConstant.SEX_KEY));
+            auth.setOpenId(claims.getStringClaim(OauthConstant.OPEN_ID_KEY));
+            auth.setDeptNo(claims.getStringClaim(OauthConstant.DEPT_NO_KEY));
+            auth.setPostNo(claims.getStringClaim(OauthConstant.POST_NO_KEY));
+            auth.setMobile(claims.getStringClaim(OauthConstant.MOBILE_KEY));
+            auth.setCompanyNo(claims.getStringClaim(OauthConstant.COMPANY_NO_KEY));
+            auth.setClientId(claims.getStringClaim(OauthConstant.CLIENT_ID_KEY));
+            auth.setOnlyAuthenticate((Boolean) claims.getClaim(OauthConstant.ONLY_AUTHENTICATE_KEY));
+            Object dataSecurity = claims.getClaim(OauthConstant.DATA_SECURITY_KEY);
+            if (dataSecurity instanceof DataSecurityVO) {
+                auth.setDataSecurityVO((DataSecurityVO) dataSecurity);
             }
-            auth.setAuthorities(authorities);
+            Object resources = claims.getClaim(OauthConstant.RESOURCS_KEY);
+            if (resources instanceof Collection) {
+                auth.setResourceRequestPaths(new HashSet<>((Collection<String>) resources));
+            }
+            Object roles = claims.getClaim(OauthConstant.ROLES_KEY);
+            if (roles instanceof Collection) {
+                auth.setRoleLabels(new HashSet<>((Collection<String>) roles));
+            }
+            if (auth.getResourceRequestPaths() != null) {
+                java.util.List<org.springframework.security.core.authority.SimpleGrantedAuthority> authorities =
+                        new java.util.ArrayList<>();
+                for (String path : auth.getResourceRequestPaths()) {
+                    authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(path));
+                }
+                auth.setAuthorities(authorities);
+            }
+            return auth;
+    
+        } catch (java.text.ParseException e) {
+            throw new IllegalStateException("解析令牌载荷失败", e);
         }
-        return auth;
     }
 
     public boolean isRefreshToken(JWTClaimsSet claims) {

@@ -2,7 +2,7 @@ package com.itheima.bolee.insurance.service;
 
 import com.itheima.bolee.insurance.dto.WorryFreeCustomerInfoVO;
 import com.itheima.bolee.insurance.pojo.WorryFreeInsuranceMatch;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.WorryFreeInsuranceMatchVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 

@@ -10,13 +10,13 @@ import com.itheima.bolee.instance.feign.WarrantyFeign;
 import com.rabbitmq.client.Channel;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.support.AmqpHeaders;
+import org.springframework.context.annotation.Bean;
+import org.springframework.messaging.Message;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.stream.annotation.StreamListener;
-import org.springframework.messaging.handler.annotation.Header;
-import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.util.function.Consumer;
 
 /**
  * @ClassName WarrantyListen.java
@@ -29,17 +29,24 @@ public class WarrantyListen {
     @Autowired
     WarrantyFeign warrantyFeign;
 
-    @StreamListener(WarrantySink.WARRANTY_INPUT)
-    public void onMessage(@Payload MqMessage message,
-                          @Header(AmqpHeaders.CHANNEL) Channel channel,
-                          @Header(AmqpHeaders.DELIVERY_TAG) Long deliveryTag) throws IOException {
-        String jsonContent = message.getContent();
-        log.info("========需要处理的合同订单：{}================", jsonContent);
-        Boolean flag = warrantyFeign.cleanWarranty(jsonContent);
-        log.info("========执行结果：{}================", flag);
-        //执行成功签收
-        if (flag){
-            channel.basicAck(deliveryTag,false);
-        }
+    @Bean
+    public Consumer<Message<MqMessage>> warrantyInput() {
+        return msg -> {
+            MqMessage message = msg.getPayload();
+            Channel channel = msg.getHeaders().get(AmqpHeaders.CHANNEL, Channel.class);
+            Long deliveryTag = msg.getHeaders().get(AmqpHeaders.DELIVERY_TAG, Long.class);
+            try {
+            String jsonContent = message.getContent();
+            log.info("========需要处理的合同订单：{}================", jsonContent);
+            Boolean flag = warrantyFeign.cleanWarranty(jsonContent);
+            log.info("========执行结果：{}================", flag);
+            //执行成功签收
+            if (flag){
+                channel.basicAck(deliveryTag,false);
+            }
+            } catch (IOException e) {
+                log.error("消息消费失败", e);
+            }
+        };
     }
 }

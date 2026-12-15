@@ -30,7 +30,6 @@ public class BannerController {
      * @return: Page<BannerVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"bannerVO.sortNo","bannerVO.url","bannerVO.bannerType"})
     public ResponseResult<Page<BannerVO>> findBannerVOPage(
                                     @RequestBody BannerVO bannerVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class BannerController {
      * @return BannerVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"bannerVO.dataState","bannerVO.sortNo","bannerVO.url","bannerVO.bannerType"})
     public ResponseResult<BannerVO> createBanner(@RequestBody BannerVO bannerVO) {
         BannerVO bannerVOResult = bannerService.save(bannerVO);
         return ResponseResultBuild.successBuild(bannerVOResult);
@@ -57,7 +55,6 @@ public class BannerController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"bannerVO.id","bannerVO.dataState","bannerVO.sortNo","bannerVO.url","bannerVO.bannerType"})
     public ResponseResult<Boolean> updateBanner(@RequestBody BannerVO bannerVO) {
         Boolean flag = bannerService.update(bannerVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class BannerController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"bannerVO.checkedIds"})
     public ResponseResult<Boolean> deleteBanner(@RequestBody BannerVO bannerVO) {
         Boolean flag = bannerService.delete(bannerVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class BannerController {
      * @return List<BannerVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"bannerVO.sortNo","bannerVO.url","bannerVO.bannerType"})
     public ResponseResult<List<BannerVO>> bannerList(@RequestBody BannerVO bannerVO) {
         List<BannerVO> bannerVOList = bannerService.findList(bannerVO);
         return ResponseResultBuild.successBuild(bannerVOList);

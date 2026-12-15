@@ -51,7 +51,6 @@ public class IndexController {
      * @return
      */
     @PostMapping("tree")
-            @ApiOperationSupport(includeParameters = {"categoryVO.parentCategoryNo","categoryVO.categoryType","categoryVO.checkedCategoryNos"})
     public ResponseResult<TreeVO> categoryTreeVO(@RequestBody CategoryVO categoryVO) {
         TreeVO treeVO = categoryService.categoryTreeVO(categoryVO.getParentCategoryNo(), categoryVO.getCategoryType(),categoryVO.getCheckedCategoryNos());
         return ResponseResultBuild.successBuild(treeVO);

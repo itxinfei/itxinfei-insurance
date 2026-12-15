@@ -46,8 +46,6 @@ public class DeptController {
      * @return DeptVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters ={"deptVO.parentDeptNo",
-          "deptVO.deptName","deptVO.sortNo","deptVO.updateBy","deptVO.createBy"} )
     public ResponseResult<DeptVO> createDept(@RequestBody DeptVO deptVO) {
         DeptVO deptVOResult = deptService.createDept(deptVO);
         return ResponseResultBuild.build(DeptEnum.SUCCEED,deptVOResult);

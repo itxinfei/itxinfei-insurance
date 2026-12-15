@@ -16,7 +16,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import com.itheima.bolee.security.token.AccessToken;
 import com.itheima.bolee.security.token.TokenEndpointCompat;
 import org.springframework.stereotype.Component;
-import org.springframework.web.HttpRequestMethodNotSupportedException;
 
 import java.security.Principal;
 import java.util.HashMap;
@@ -60,7 +59,7 @@ public class RefreshTokenHandlerImpl implements RefreshTokenHandler {
         AccessToken oAuth2AccessToken = null;
         try {
             oAuth2AccessToken = tokenEndpoint.postAccessToken(principal, parameters).getBody();
-        } catch (HttpRequestMethodNotSupportedException e) {
+        } catch (Exception e) {
             log.error("刷新令牌出错：{}", ExceptionsUtil.getErrorMessageWithNestedException(e));
             return null;
         }

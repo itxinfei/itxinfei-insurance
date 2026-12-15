@@ -28,7 +28,6 @@ public class CategoryConditionController {
      * @return List<CategoryConditionVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"categoryConditionVO.categoryNo","categoryConditionVO.conditionKey","categoryConditionVO.sortNo","categoryConditionVO.remake"})
     public ResponseResult<List<CategoryConditionVO>> categoryConditionList(@RequestBody CategoryConditionVO categoryConditionVO) {
         List<CategoryConditionVO> categoryConditionVOList = categoryConditionService.findList(categoryConditionVO);
         return ResponseResultBuild.successBuild(categoryConditionVOList);

@@ -30,7 +30,6 @@ public class WarrantyOrderController {
      * @return: Page<WarrantyOrderVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"warrantyOrderVO.orderNo","warrantyOrderVO.warrantyNo","warrantyOrderVO.periods","warrantyOrderVO.currentPeriod","warrantyOrderVO.premium","warrantyOrderVO.scheduleTime","warrantyOrderVO.actualTime","warrantyOrderVO.graceTime","warrantyOrderVO.revivalTime","warrantyOrderVO.orderState","warrantyOrderVO.sortNo","warrantyOrderVO.companyNo","warrantyOrderVO.tradingChannel"})
     public ResponseResult<Page<WarrantyOrderVO>> findWarrantyOrderVOPage(
                                     @RequestBody WarrantyOrderVO warrantyOrderVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class WarrantyOrderController {
      * @return WarrantyOrderVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"warrantyOrderVO.dataState","warrantyOrderVO.orderNo","warrantyOrderVO.warrantyNo","warrantyOrderVO.periods","warrantyOrderVO.currentPeriod","warrantyOrderVO.premium","warrantyOrderVO.scheduleTime","warrantyOrderVO.actualTime","warrantyOrderVO.graceTime","warrantyOrderVO.revivalTime","warrantyOrderVO.orderState","warrantyOrderVO.sortNo","warrantyOrderVO.companyNo","warrantyOrderVO.tradingChannel"})
     public ResponseResult<WarrantyOrderVO> createWarrantyOrder(@RequestBody WarrantyOrderVO warrantyOrderVO) {
         WarrantyOrderVO warrantyOrderVOResult = warrantyOrderService.save(warrantyOrderVO);
         return ResponseResultBuild.successBuild(warrantyOrderVOResult);
@@ -57,7 +55,6 @@ public class WarrantyOrderController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"warrantyOrderVO.id","warrantyOrderVO.dataState","warrantyOrderVO.orderNo","warrantyOrderVO.warrantyNo","warrantyOrderVO.periods","warrantyOrderVO.currentPeriod","warrantyOrderVO.premium","warrantyOrderVO.scheduleTime","warrantyOrderVO.actualTime","warrantyOrderVO.graceTime","warrantyOrderVO.revivalTime","warrantyOrderVO.orderState","warrantyOrderVO.sortNo","warrantyOrderVO.companyNo","warrantyOrderVO.tradingChannel"})
     public ResponseResult<Boolean> updateWarrantyOrder(@RequestBody WarrantyOrderVO warrantyOrderVO) {
         Boolean flag = warrantyOrderService.update(warrantyOrderVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class WarrantyOrderController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"warrantyOrderVO.checkedIds"})
     public ResponseResult<Boolean> deleteWarrantyOrder(@RequestBody WarrantyOrderVO warrantyOrderVO) {
         Boolean flag = warrantyOrderService.delete(warrantyOrderVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class WarrantyOrderController {
      * @return List<WarrantyOrderVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"warrantyOrderVO.orderNo","warrantyOrderVO.warrantyNo","warrantyOrderVO.periods","warrantyOrderVO.currentPeriod","warrantyOrderVO.premium","warrantyOrderVO.scheduleTime","warrantyOrderVO.actualTime","warrantyOrderVO.graceTime","warrantyOrderVO.revivalTime","warrantyOrderVO.orderState","warrantyOrderVO.sortNo","warrantyOrderVO.companyNo","warrantyOrderVO.tradingChannel"})
     public ResponseResult<List<WarrantyOrderVO>> warrantyOrderList(@RequestBody WarrantyOrderVO warrantyOrderVO) {
         List<WarrantyOrderVO> warrantyOrderVOList = warrantyOrderService.findList(warrantyOrderVO);
         return ResponseResultBuild.successBuild(warrantyOrderVOList);

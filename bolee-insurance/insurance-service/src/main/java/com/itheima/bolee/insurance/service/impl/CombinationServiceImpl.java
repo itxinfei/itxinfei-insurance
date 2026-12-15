@@ -6,7 +6,7 @@ import com.itheima.bolee.insurance.pojo.Combination;
 import com.itheima.bolee.insurance.mapper.CombinationMapper;
 import com.itheima.bolee.insurance.service.ICombinationInsuranceService;
 import com.itheima.bolee.insurance.service.ICombinationService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.insurance.service.IInsuranceService;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

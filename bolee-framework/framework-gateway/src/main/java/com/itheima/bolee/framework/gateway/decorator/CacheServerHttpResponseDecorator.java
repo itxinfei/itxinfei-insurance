@@ -129,7 +129,7 @@ public class CacheServerHttpResponseDecorator extends ServerHttpResponseDecorato
         //请求路径
         String requestUri = request.getURI().getPath();
         //请求方式
-        String method = request.getMethodValue().toUpperCase();
+        String method = request.getMethod().name().toUpperCase();
         //请求id
         String requestId = request.getId();
         //请求体

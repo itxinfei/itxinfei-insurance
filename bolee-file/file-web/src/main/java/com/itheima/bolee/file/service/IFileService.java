@@ -1,7 +1,7 @@
 package com.itheima.bolee.file.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.framework.commons.dto.file.FilePartVO;
 import com.itheima.bolee.framework.commons.dto.file.UploadMultipartFile;
 import com.itheima.bolee.file.pojo.File;

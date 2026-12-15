@@ -1,16 +1,26 @@
 package com.itheima.bolee.framework.rabbitmq.source;
 
-import org.springframework.cloud.stream.annotation.Output;
+import com.itheima.bolee.framework.rabbitmq.support.StreamBridgeChannel;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.messaging.MessageChannel;
+import org.springframework.stereotype.Component;
 
 /**
  * @ClassName LogSource.java
- * @Description 日志发送
+ * @Description 日志消息队列的发送者（Spring Cloud Stream 4 函数式模型）
  */
-public interface LogSource {
+@Component
+public class LogSource {
 
-    public static String LOG_OUTPUT = "log-output";
+    public static final String LOG_OUTPUT = "log-output";
 
-    @Output(LOG_OUTPUT)
-    MessageChannel logOutput();
+    private final MessageChannel channel;
+
+    public LogSource(StreamBridge streamBridge) {
+        this.channel = new StreamBridgeChannel(streamBridge, LOG_OUTPUT);
+    }
+
+    public MessageChannel logOutput() {
+        return channel;
+    }
 }

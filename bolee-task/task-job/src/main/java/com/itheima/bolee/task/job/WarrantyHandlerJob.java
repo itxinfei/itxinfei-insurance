@@ -1,7 +1,7 @@
 package com.itheima.bolee.task.job;
 
 import com.itheima.bolee.instance.feign.WarrantyFeign;
-import com.xxl.job.core.biz.model.ReturnT;
+import com.xxl.job.core.context.XxlJobHelper;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -22,14 +22,12 @@ public class WarrantyHandlerJob {
      * @return
      */
     @XxlJob(value = "warranty-periodic-pay")
-    public ReturnT<String> execute(String param) {
+    public void execute(String param) {
         Boolean responseWrap = warrantyFeign.periodicPay();
         if (responseWrap){
-            ReturnT.SUCCESS.setMsg("计划任务:周期代扣-成功");
-            return ReturnT.SUCCESS;
+            XxlJobHelper.handleSuccess("计划任务:周期代扣-成功");
         }
-        ReturnT.FAIL.setMsg("计划任务:周期代扣-失败");
-        return ReturnT.FAIL;
+        XxlJobHelper.handleFail("计划任务:周期代扣-失败");
 
     }
 }

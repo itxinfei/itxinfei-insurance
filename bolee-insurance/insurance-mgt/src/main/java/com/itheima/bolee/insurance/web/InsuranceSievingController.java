@@ -34,7 +34,6 @@ public class InsuranceSievingController {
      * @return: Page<InsuranceSievingVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"insuranceSievingVO.name","insuranceSievingVO.sicksName","insuranceSievingVO.sicksKey","insuranceSievingVO.result","insuranceSievingVO.sortNo"})
     public ResponseResult<Page<InsuranceSievingVO>> findInsuranceSievingVOPage(
                                     @RequestBody InsuranceSievingVO insuranceSievingVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -49,7 +48,6 @@ public class InsuranceSievingController {
      * @return InsuranceSievingVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"insuranceSievingVO.dataState","insuranceSievingVO.name","insuranceSievingVO.sicksName","insuranceSievingVO.sicksKey","insuranceSievingVO.result","insuranceSievingVO.sortNo"})
     public ResponseResult<InsuranceSievingVO> createInsuranceSieving(@RequestBody InsuranceSievingVO insuranceSievingVO) {
         InsuranceSievingVO insuranceSievingVOResult = insuranceSievingService.save(insuranceSievingVO);
         return ResponseResultBuild.successBuild(insuranceSievingVOResult);
@@ -61,7 +59,6 @@ public class InsuranceSievingController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"insuranceSievingVO.id","insuranceSievingVO.dataState","insuranceSievingVO.name","insuranceSievingVO.sicksName","insuranceSievingVO.sicksKey","insuranceSievingVO.result","insuranceSievingVO.sortNo"})
     public ResponseResult<Boolean> updateInsuranceSieving(@RequestBody InsuranceSievingVO insuranceSievingVO) {
         Boolean flag = insuranceSievingService.update(insuranceSievingVO);
         return ResponseResultBuild.successBuild(flag);
@@ -73,7 +70,6 @@ public class InsuranceSievingController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"insuranceSievingVO.checkedIds"})
     public ResponseResult<Boolean> deleteInsuranceSieving(@RequestBody InsuranceSievingVO insuranceSievingVO) {
         Boolean flag = insuranceSievingService.delete(insuranceSievingVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -85,7 +81,6 @@ public class InsuranceSievingController {
      * @return List<InsuranceSievingVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"insuranceSievingVO.name","insuranceSievingVO.sicksName","insuranceSievingVO.sicksKey","insuranceSievingVO.result","insuranceSievingVO.sortNo"})
     public ResponseResult<List<InsuranceSievingVO>> insuranceSievingList(@RequestBody InsuranceSievingVO insuranceSievingVO) {
         List<InsuranceSievingVO> insuranceSievingVOList = insuranceSievingService.findList(insuranceSievingVO);
         return ResponseResultBuild.successBuild(insuranceSievingVOList);

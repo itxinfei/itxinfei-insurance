@@ -4,7 +4,7 @@ import com.itheima.bolee.framework.commons.constant.basic.SuperConstant;
 import com.itheima.bolee.insurance.pojo.WorryFreeSafeguardQuota;
 import com.itheima.bolee.insurance.mapper.WorryFreeSafeguardQuotaMapper;
 import com.itheima.bolee.insurance.service.IWorryFreeSafeguardQuotaService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;

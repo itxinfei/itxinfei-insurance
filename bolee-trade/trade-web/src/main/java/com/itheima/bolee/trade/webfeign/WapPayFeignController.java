@@ -25,9 +25,6 @@ public class WapPayFeignController {
      * @return  TradeVO对象中的placeOrderJson：阿里云form表单字符串、微信prepay_id标识
      */
     @PostMapping("wap-trade")
-            @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.returnUrl",
-            "tradeVO.tradeAmount","tradeVO.quitUrl","tradeVO.returnUrl","tradeVO.tradeChannel",
-            "tradeVO.openId","tradeVO.memo"})
     TradeVO wapTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = wapPayFace.wapTrade(tradeVO);
         return tradeVOResult;

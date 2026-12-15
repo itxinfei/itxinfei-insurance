@@ -37,7 +37,7 @@ public class RequestHelper {
     public static String readRequestBody(ServerHttpRequest request,byte[] bytes) {
         HttpHeaders headers = request.getHeaders();
         MediaType mediaType = headers.getContentType();
-        String method = request.getMethodValue().toUpperCase();
+        String method = request.getMethod().name().toUpperCase();
         if (Objects.nonNull(mediaType) && mediaType.equals(MediaType.MULTIPART_FORM_DATA)) {
             return "upload-file";
         }else if (method.equals(HttpMethod.GET)&&!request.getQueryParams().isEmpty()) {

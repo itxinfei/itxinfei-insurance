@@ -1,6 +1,6 @@
 package com.itheima.bolee.points.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.points.mapper.DauTimeMapper;
 import com.itheima.bolee.points.pojo.DauTime;
 import com.itheima.bolee.points.service.IDauTimeService;

@@ -22,7 +22,7 @@ import com.itheima.bolee.insurance.service.IInsuranceSievingService;
 import com.itheima.bolee.insurance.service.IRuleService;
 import com.itheima.bolee.insurance.service.ISickSearchRecordService;
 import com.itheima.bolee.insurance.service.ISickService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.security.feign.CustomerFeign;
 import com.itheima.bolee.security.feign.UserFeign;
 import org.springframework.context.annotation.Bean;

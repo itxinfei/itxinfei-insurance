@@ -28,7 +28,6 @@ public class CategoryCoefficentController {
      * @return List<CategoryCoefficentVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"categoryCoefficentVO.categoryNo","categoryCoefficentVO.coefficentKey","categoryCoefficentVO.sortNo","categoryCoefficentVO.remake"})
     public ResponseResult<List<CategoryCoefficentVO>> categoryCoefficentList(@RequestBody CategoryCoefficentVO categoryCoefficentVO) {
         List<CategoryCoefficentVO> categoryCoefficentVOList = categoryCoefficentService.findList(categoryCoefficentVO);
         return ResponseResultBuild.successBuild(categoryCoefficentVOList);

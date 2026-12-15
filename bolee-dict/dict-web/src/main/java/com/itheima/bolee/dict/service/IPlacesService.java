@@ -1,6 +1,6 @@
 package com.itheima.bolee.dict.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.dict.pojo.Places;
 import com.itheima.bolee.framework.commons.constant.dict.PlacesCacheConstant;
 import com.itheima.bolee.framework.commons.dto.dict.PlacesVO;

@@ -8,7 +8,7 @@ import com.itheima.bolee.framework.commons.utils.SubjectContent;
 import com.itheima.bolee.insurance.pojo.WorryFreeFlowNode;
 import com.itheima.bolee.insurance.mapper.WorryFreeFlowNodeMapper;
 import com.itheima.bolee.insurance.service.IWorryFreeFlowNodeService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.redisson.api.RList;
 import org.redisson.api.RedissonClient;
 import org.springframework.stereotype.Service;

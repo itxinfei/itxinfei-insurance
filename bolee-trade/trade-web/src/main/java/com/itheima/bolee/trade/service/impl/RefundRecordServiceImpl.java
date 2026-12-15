@@ -1,7 +1,7 @@
 package com.itheima.bolee.trade.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.framework.commons.constant.trade.TradeConstant;
 import com.itheima.bolee.framework.commons.utils.BeanConv;
 import com.itheima.bolee.trade.mapper.RefundRecordMapper;

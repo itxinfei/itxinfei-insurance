@@ -2,7 +2,7 @@ package com.itheima.bolee.insurance.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.framework.commons.constant.basic.SuperConstant;
 import com.itheima.bolee.framework.commons.constant.insure.InsureConstant;
 import com.itheima.bolee.framework.commons.dto.security.UserVO;
@@ -113,7 +113,7 @@ public class SelfSelectionServiceImpl extends ServiceImpl<SelfSelectionMapper, S
         try {
             //首先查询当前登录人是否已经添加了当前保险，不能重复添加
             QueryWrapper<SelfSelection> selfSelectionQueryWrapper = queryWrapper(selfSelectionVO);
-            int count = count(selfSelectionQueryWrapper);
+            Long count = count(selfSelectionQueryWrapper);
             if(count>0){
                 log.error("保存自选保险异常：重复添加重复的自选保险，用户:{},用户id:{},添加重复的保险为：{}", SubjectContent.getUserVO().getUsername(),SubjectContent.getUserVO().getId(),selfSelectionVO.getInsuranceId());
                 throw new ProjectException(SelfSelectionEnum.EXIST_FAIL);

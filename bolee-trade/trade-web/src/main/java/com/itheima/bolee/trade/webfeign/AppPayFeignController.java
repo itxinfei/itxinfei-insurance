@@ -25,8 +25,6 @@ public class AppPayFeignController {
      * @return  TradeVO对象中的placeOrderJson：阿里云form表单字符串、微信prepay_id标识
      */
     @PostMapping("app-trade")
-            @ApiOperationSupport(includeParameters ={"tradeVO.productOrderNo","tradeVO.tradeAmount",
-            "tradeVO.memo","tradeVO.tradeChannel","tradeVO.enterpriseId"} )
     TradeVO appTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = appPayFace.appTrade(tradeVO);
         return tradeVOResult;

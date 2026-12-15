@@ -1,7 +1,7 @@
 package com.itheima.bolee.insurance.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.framework.commons.dto.basic.TreeVO;
 import com.itheima.bolee.insurance.dto.CategoryConditionVO;
 import com.itheima.bolee.insurance.pojo.CategoryCondition;

@@ -6,7 +6,7 @@ import com.itheima.bolee.insurance.pojo.CategoryCoefficent;
 import com.itheima.bolee.insurance.pojo.CategorySafeguard;
 import com.itheima.bolee.insurance.mapper.CategorySafeguardMapper;
 import com.itheima.bolee.insurance.service.ICategorySafeguardService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;

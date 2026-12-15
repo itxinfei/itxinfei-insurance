@@ -1,16 +1,26 @@
 package com.itheima.bolee.framework.rabbitmq.source;
 
-import org.springframework.cloud.stream.annotation.Output;
+import com.itheima.bolee.framework.rabbitmq.support.StreamBridgeChannel;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.messaging.MessageChannel;
+import org.springframework.stereotype.Component;
 
 /**
  * @ClassName FileSource.java
- * @Description 文件消息队列的发送者
+ * @Description 文件消息队列的发送者（Spring Cloud Stream 4 函数式模型）
  */
-public interface FileSource {
+@Component
+public class FileSource {
 
-    public static String FILE_OUTPUT = "file-output";
+    public static final String FILE_OUTPUT = "file-output";
 
-    @Output(FILE_OUTPUT)
-    MessageChannel fileOutput();
+    private final MessageChannel channel;
+
+    public FileSource(StreamBridge streamBridge) {
+        this.channel = new StreamBridgeChannel(streamBridge, FILE_OUTPUT);
+    }
+
+    public MessageChannel fileOutput() {
+        return channel;
+    }
 }

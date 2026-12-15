@@ -1,7 +1,7 @@
 package com.itheima.bolee.security.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.framework.commons.dto.security.DataSecurityVO;
 import com.itheima.bolee.framework.commons.dto.security.RoleVO;
 import com.itheima.bolee.framework.commons.dto.security.UserVO;

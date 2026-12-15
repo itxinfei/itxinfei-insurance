@@ -8,6 +8,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authorization.ReactiveAuthorizationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
@@ -60,21 +61,18 @@ public class ResourceServerConfig {
      */
     @Bean
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
-        //jwt鉴权转换器
-        http.oauth2ResourceServer().jwt();
-        http.authorizeExchange()
-            //匿名资源放行
-            .pathMatchers(securityConfigProperties.getIgnoreUrl()
-                    .toArray(new String[securityConfigProperties.getIgnoreUrl().size()])).permitAll()
-            // 访问权限控制
-            .anyExchange().access(jwtReactiveAuthorizationManager)
-            .and()
-            .exceptionHandling()
-            //处理未授权
-            .accessDeniedHandler(accessDeniedHandler())
-            //处理未认证
-            .authenticationEntryPoint(authenticationEntryPoint())
-            .and().csrf().disable();
+        String[] ignoreUrls = securityConfigProperties.getIgnoreUrl().toArray(new String[0]);
+        // jwt 鉴权转换器（Spring Security 7：链式 and() 已移除，统一用 Customizer）
+        http.oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+        // 匿名资源放行 + 访问权限控制
+        http.authorizeExchange(exchange -> exchange
+                .pathMatchers(ignoreUrls).permitAll()
+                .anyExchange().access(jwtReactiveAuthorizationManager));
+        // 未授权 / 未认证处理
+        http.exceptionHandling(handling -> handling
+                .accessDeniedHandler(accessDeniedHandler())
+                .authenticationEntryPoint(authenticationEntryPoint()));
+        http.csrf(ServerHttpSecurity.CsrfSpec::disable);
         return http.build();
     }
 

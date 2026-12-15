@@ -52,7 +52,6 @@ public class InsurancePlanController {
      * @return List<InsurancePlanVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"insurancePlanVO.insuranceId","insurancePlanVO.palnName","insurancePlanVO.palnRemake","insurancePlanVO.price","insurancePlanVO.priceUnit","insurancePlanVO.rateTopGrade","insurancePlanVO.rateLastYear","insurancePlanVO.rateGuarantee","insurancePlanVO.sortNo"})
     public ResponseResult<List<InsurancePlanVO>> insurancePlanList(@RequestBody InsurancePlanVO insurancePlanVO) {
         List<InsurancePlanVO> insurancePlanVOList = insurancePlanService.findList(insurancePlanVO);
         return ResponseResultBuild.successBuild(insurancePlanVOList);

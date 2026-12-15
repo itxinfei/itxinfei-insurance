@@ -7,7 +7,7 @@ import com.itheima.bolee.framework.commons.dto.analysis.AnalysisInsuranceTypeDTO
 import com.itheima.bolee.framework.commons.dto.trade.TradeVO;
 import com.itheima.bolee.insurance.dto.SelfWarrantyVO;
 import com.itheima.bolee.insurance.pojo.WarrantyOrder;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.WarrantyOrderVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 

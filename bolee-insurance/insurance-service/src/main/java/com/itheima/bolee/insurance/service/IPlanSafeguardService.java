@@ -2,7 +2,7 @@ package com.itheima.bolee.insurance.service;
 
 import com.itheima.bolee.insurance.dto.SafeguardVO;
 import com.itheima.bolee.insurance.pojo.PlanSafeguard;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.PlanSafeguardVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 

@@ -4,7 +4,7 @@ import com.itheima.bolee.framework.commons.dto.security.UserVO;
 import com.itheima.bolee.insurance.dto.InsuranceTypeInfoVO;
 import com.itheima.bolee.insurance.dto.InsuranceVO;
 import com.itheima.bolee.insurance.pojo.SearchRecord;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.SearchRecordVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 

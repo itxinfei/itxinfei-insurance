@@ -30,7 +30,6 @@ public class WarrantyController {
      * @return: Page<WarrantyVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"warrantyVO.insuranceId","warrantyVO.insuranceName","warrantyVO.insuranceJson","warrantyVO.warrantyNo","warrantyVO.applicantName","warrantyVO.applicantIdentityCard","warrantyVO.insuredName","warrantyVO.insuredIdentityCard","warrantyVO.companyNo","warrantyVO.companyName","warrantyVO.safeguardStartTime","warrantyVO.safeguardEndTime","warrantyVO.premium","warrantyVO.paymentMethod","warrantyVO.autoWarrantyExtension","warrantyVO.warrantyState","warrantyVO.underwritingState","warrantyVO.periods","warrantyVO.dutyPeriod","warrantyVO.sortNo","warrantyVO.hesitationTime","warrantyVO.grace","warrantyVO.graceUnit","warrantyVO.revival","warrantyVO.revivalUnit"})
     public ResponseResult<Page<WarrantyVO>> findWarrantyVOPage(
                                     @RequestBody WarrantyVO warrantyVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class WarrantyController {
      * @return WarrantyVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"warrantyVO.dataState","warrantyVO.insuranceId","warrantyVO.insuranceName","warrantyVO.insuranceJson","warrantyVO.warrantyNo","warrantyVO.applicantName","warrantyVO.applicantIdentityCard","warrantyVO.insuredName","warrantyVO.insuredIdentityCard","warrantyVO.companyNo","warrantyVO.companyName","warrantyVO.safeguardStartTime","warrantyVO.safeguardEndTime","warrantyVO.premium","warrantyVO.paymentMethod","warrantyVO.autoWarrantyExtension","warrantyVO.warrantyState","warrantyVO.underwritingState","warrantyVO.periods","warrantyVO.dutyPeriod","warrantyVO.sortNo","warrantyVO.hesitationTime","warrantyVO.grace","warrantyVO.graceUnit","warrantyVO.revival","warrantyVO.revivalUnit"})
     public ResponseResult<WarrantyVO> createWarranty(@RequestBody WarrantyVO warrantyVO) {
         WarrantyVO warrantyVOResult = warrantyService.save(warrantyVO);
         return ResponseResultBuild.successBuild(warrantyVOResult);
@@ -57,7 +55,6 @@ public class WarrantyController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"warrantyVO.id","warrantyVO.dataState","warrantyVO.insuranceId","warrantyVO.insuranceName","warrantyVO.insuranceJson","warrantyVO.warrantyNo","warrantyVO.applicantName","warrantyVO.applicantIdentityCard","warrantyVO.insuredName","warrantyVO.insuredIdentityCard","warrantyVO.companyNo","warrantyVO.companyName","warrantyVO.safeguardStartTime","warrantyVO.safeguardEndTime","warrantyVO.premium","warrantyVO.paymentMethod","warrantyVO.autoWarrantyExtension","warrantyVO.warrantyState","warrantyVO.underwritingState","warrantyVO.periods","warrantyVO.dutyPeriod","warrantyVO.sortNo","warrantyVO.hesitationTime","warrantyVO.grace","warrantyVO.graceUnit","warrantyVO.revival","warrantyVO.revivalUnit"})
     public ResponseResult<Boolean> updateWarranty(@RequestBody WarrantyVO warrantyVO) {
         Boolean flag = warrantyService.update(warrantyVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class WarrantyController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"warrantyVO.checkedIds"})
     public ResponseResult<Boolean> deleteWarranty(@RequestBody WarrantyVO warrantyVO) {
         Boolean flag = warrantyService.delete(warrantyVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class WarrantyController {
      * @return List<WarrantyVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"warrantyVO.insuranceId","warrantyVO.insuranceName","warrantyVO.insuranceJson","warrantyVO.warrantyNo","warrantyVO.applicantName","warrantyVO.applicantIdentityCard","warrantyVO.insuredName","warrantyVO.insuredIdentityCard","warrantyVO.companyNo","warrantyVO.companyName","warrantyVO.safeguardStartTime","warrantyVO.safeguardEndTime","warrantyVO.premium","warrantyVO.paymentMethod","warrantyVO.autoWarrantyExtension","warrantyVO.warrantyState","warrantyVO.underwritingState","warrantyVO.periods","warrantyVO.dutyPeriod","warrantyVO.sortNo","warrantyVO.hesitationTime","warrantyVO.grace","warrantyVO.graceUnit","warrantyVO.revival","warrantyVO.revivalUnit"})
     public ResponseResult<List<WarrantyVO>> warrantyList(@RequestBody WarrantyVO warrantyVO) {
         List<WarrantyVO> warrantyVOList = warrantyService.findList(warrantyVO);
         return ResponseResultBuild.successBuild(warrantyVOList);

@@ -34,7 +34,6 @@ public class RiskController {
      * @return: Page<RiskVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"riskVO.riskTypeKey","riskVO.riskTypeName","riskVO.riskKey","riskVO.riskName","riskVO.sortNo"})
     public ResponseResult<Page<RiskVO>> findRiskVOPage(
                                     @RequestBody RiskVO riskVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -49,7 +48,6 @@ public class RiskController {
      * @return RiskVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"riskVO.dataState","riskVO.riskTypeKey","riskVO.riskTypeName","riskVO.riskKey","riskVO.riskName","riskVO.sortNo"})
     public ResponseResult<RiskVO> createRisk(@RequestBody RiskVO riskVO) {
         RiskVO riskVOResult = riskService.save(riskVO);
         return ResponseResultBuild.successBuild(riskVOResult);
@@ -61,7 +59,6 @@ public class RiskController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"riskVO.id","riskVO.dataState","riskVO.riskTypeKey","riskVO.riskTypeName","riskVO.riskKey","riskVO.riskName","riskVO.sortNo"})
     public ResponseResult<Boolean> updateRisk(@RequestBody RiskVO riskVO) {
         Boolean flag = riskService.update(riskVO);
         return ResponseResultBuild.successBuild(flag);
@@ -73,7 +70,6 @@ public class RiskController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"riskVO.checkedIds"})
     public ResponseResult<Boolean> deleteRisk(@RequestBody RiskVO riskVO) {
         Boolean flag = riskService.delete(riskVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -85,7 +81,6 @@ public class RiskController {
      * @return List<RiskVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"riskVO.riskTypeKey","riskVO.riskTypeName","riskVO.riskKey","riskVO.riskName","riskVO.sortNo"})
     public ResponseResult<List<RiskVO>> riskList(@RequestBody RiskVO riskVO) {
         List<RiskVO> riskVOList = riskService.findList(riskVO);
         return ResponseResultBuild.successBuild(riskVOList);

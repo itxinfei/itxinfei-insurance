@@ -30,7 +30,6 @@ public class HealthAssessmentController {
      * @return: Page<HealthAssessmentVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"healthAssessmentVO.insuranceId","healthAssessmentVO.assessmentKey","healthAssessmentVO.assessmentKeyName","healthAssessmentVO.assessmentVal","healthAssessmentVO.sortNo","healthAssessmentVO.remake"})
     public ResponseResult<Page<HealthAssessmentVO>> findHealthAssessmentVOPage(
                                     @RequestBody HealthAssessmentVO healthAssessmentVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class HealthAssessmentController {
      * @return HealthAssessmentVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"healthAssessmentVO.dataState","healthAssessmentVO.insuranceId","healthAssessmentVO.assessmentKey","healthAssessmentVO.assessmentKeyName","healthAssessmentVO.assessmentVal","healthAssessmentVO.sortNo","healthAssessmentVO.remake"})
     public ResponseResult<HealthAssessmentVO> createHealthAssessment(@RequestBody HealthAssessmentVO healthAssessmentVO) {
         HealthAssessmentVO healthAssessmentVOResult = healthAssessmentService.save(healthAssessmentVO);
         return ResponseResultBuild.successBuild(healthAssessmentVOResult);
@@ -57,7 +55,6 @@ public class HealthAssessmentController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"healthAssessmentVO.id","healthAssessmentVO.dataState","healthAssessmentVO.insuranceId","healthAssessmentVO.assessmentKey","healthAssessmentVO.assessmentKeyName","healthAssessmentVO.assessmentVal","healthAssessmentVO.sortNo","healthAssessmentVO.remake"})
     public ResponseResult<Boolean> updateHealthAssessment(@RequestBody HealthAssessmentVO healthAssessmentVO) {
         Boolean flag = healthAssessmentService.update(healthAssessmentVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class HealthAssessmentController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"healthAssessmentVO.checkedIds"})
     public ResponseResult<Boolean> deleteHealthAssessment(@RequestBody HealthAssessmentVO healthAssessmentVO) {
         Boolean flag = healthAssessmentService.delete(healthAssessmentVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class HealthAssessmentController {
      * @return List<HealthAssessmentVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"healthAssessmentVO.insuranceId","healthAssessmentVO.assessmentKey","healthAssessmentVO.assessmentKeyName","healthAssessmentVO.assessmentVal","healthAssessmentVO.sortNo","healthAssessmentVO.remake"})
     public ResponseResult<List<HealthAssessmentVO>> healthAssessmentList(@RequestBody HealthAssessmentVO healthAssessmentVO) {
         List<HealthAssessmentVO> healthAssessmentVOList = healthAssessmentService.findList(healthAssessmentVO);
         return ResponseResultBuild.successBuild(healthAssessmentVOList);

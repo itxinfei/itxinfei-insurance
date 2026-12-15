@@ -34,7 +34,6 @@ public class InsuranceApproveDetailController {
      * @return: Page<InsuranceApproveDetailVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"insuranceApproveDetailVO.approveId","insuranceApproveDetailVO.type","insuranceApproveDetailVO.changeFieldKey","insuranceApproveDetailVO.title","insuranceApproveDetailVO.label","insuranceApproveDetailVO.modifyCont","insuranceApproveDetailVO.modifyReason","insuranceApproveDetailVO.approveTime","insuranceApproveDetailVO.sortNo"})
     public ResponseResult<Page<InsuranceApproveDetailVO>> findInsuranceApproveDetailVOPage(
                                     @RequestBody InsuranceApproveDetailVO insuranceApproveDetailVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -49,7 +48,6 @@ public class InsuranceApproveDetailController {
      * @return InsuranceApproveDetailVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"insuranceApproveDetailVO.dataState","insuranceApproveDetailVO.approveId","insuranceApproveDetailVO.type","insuranceApproveDetailVO.changeFieldKey","insuranceApproveDetailVO.title","insuranceApproveDetailVO.label","insuranceApproveDetailVO.modifyCont","insuranceApproveDetailVO.modifyReason","insuranceApproveDetailVO.approveTime","insuranceApproveDetailVO.sortNo"})
     public ResponseResult<InsuranceApproveDetailVO> createInsuranceApproveDetail(@RequestBody InsuranceApproveDetailVO insuranceApproveDetailVO) {
         InsuranceApproveDetailVO insuranceApproveDetailVOResult = insuranceApproveDetailService.save(insuranceApproveDetailVO);
         return ResponseResultBuild.successBuild(insuranceApproveDetailVOResult);
@@ -61,7 +59,6 @@ public class InsuranceApproveDetailController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"insuranceApproveDetailVO.id","insuranceApproveDetailVO.dataState","insuranceApproveDetailVO.approveId","insuranceApproveDetailVO.type","insuranceApproveDetailVO.changeFieldKey","insuranceApproveDetailVO.title","insuranceApproveDetailVO.label","insuranceApproveDetailVO.modifyCont","insuranceApproveDetailVO.modifyReason","insuranceApproveDetailVO.approveTime","insuranceApproveDetailVO.sortNo"})
     public ResponseResult<Boolean> updateInsuranceApproveDetail(@RequestBody InsuranceApproveDetailVO insuranceApproveDetailVO) {
         Boolean flag = insuranceApproveDetailService.update(insuranceApproveDetailVO);
         return ResponseResultBuild.successBuild(flag);
@@ -73,7 +70,6 @@ public class InsuranceApproveDetailController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"insuranceApproveDetailVO.checkedIds"})
     public ResponseResult<Boolean> deleteInsuranceApproveDetail(@RequestBody InsuranceApproveDetailVO insuranceApproveDetailVO) {
         Boolean flag = insuranceApproveDetailService.delete(insuranceApproveDetailVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -85,7 +81,6 @@ public class InsuranceApproveDetailController {
      * @return List<InsuranceApproveDetailVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"insuranceApproveDetailVO.approveId","insuranceApproveDetailVO.type","insuranceApproveDetailVO.changeFieldKey","insuranceApproveDetailVO.title","insuranceApproveDetailVO.label","insuranceApproveDetailVO.modifyCont","insuranceApproveDetailVO.modifyReason","insuranceApproveDetailVO.approveTime","insuranceApproveDetailVO.sortNo"})
     public ResponseResult<List<InsuranceApproveDetailVO>> insuranceApproveDetailList(@RequestBody InsuranceApproveDetailVO insuranceApproveDetailVO) {
         List<InsuranceApproveDetailVO> insuranceApproveDetailVOList = insuranceApproveDetailService.findList(insuranceApproveDetailVO);
         return ResponseResultBuild.successBuild(insuranceApproveDetailVOList);

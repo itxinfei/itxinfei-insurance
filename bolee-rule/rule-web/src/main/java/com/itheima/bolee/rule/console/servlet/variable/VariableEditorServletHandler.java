@@ -22,11 +22,13 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Collection;
 import java.util.Map;
 
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Part;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.fileupload.FileItem;
@@ -69,18 +71,14 @@ public class VariableEditorServletHandler extends RenderPageServletHandler {
 	}
 	
 	public void importXml(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		DiskFileItemFactory factory = new DiskFileItemFactory();
-		ServletContext servletContext = req.getSession().getServletContext();
-		File repository = (File) servletContext.getAttribute("jakarta.servlet.context.tempdir");
-		factory.setRepository(repository);
-		ServletFileUpload upload = new ServletFileUpload(factory);
+		// Servlet 6 起直接用标准 Part，不再依赖 commons-fileupload 的 javax 实现
 		InputStream inputStream=null;
 		try {
-			List<FileItem> items = upload.parseRequest(req);
-			if(items.size()!=1){
+			Collection<Part> parts = req.getParts();
+			if(parts.size()!=1){
 				throw new ServletException("Upload xml file is invalid.");
 			}
-			FileItem item=items.get(0);
+			Part item=parts.iterator().next();
 			inputStream=item.getInputStream();
 			String xmlContent=IOUtils.toString(inputStream, "utf-8");
 			List<Variable> variables=new ArrayList<Variable>();

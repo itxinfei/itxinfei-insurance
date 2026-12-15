@@ -5,7 +5,7 @@ import com.itheima.bolee.framework.commons.dto.security.UserVO;
 import com.itheima.bolee.insurance.dto.QuestionTemplateVO;
 import com.itheima.bolee.insurance.dto.SeekAdviceVO;
 import com.itheima.bolee.insurance.pojo.Sick;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.SickVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.itheima.bolee.insurance.rule.advice.AdviceHealthDTO;

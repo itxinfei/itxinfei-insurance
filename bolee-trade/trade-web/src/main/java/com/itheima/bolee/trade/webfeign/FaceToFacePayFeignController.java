@@ -25,9 +25,6 @@ public class FaceToFacePayFeignController {
      * @return  支付结果
      */
     @PostMapping("pay")
-            @ApiOperationSupport(includeParameters ={"tradeVO.tradeChannel",
-            "tradeVO.productOrderNo", "tradeVO.enterpriseId","tradeVO.memo",
-            "tradeVO.authCode","tradeVO.tradeAmount"})
     TradeVO payTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = faceToFacePayFace.payTrade(tradeVO);
         return tradeVOResult;
@@ -39,8 +36,6 @@ public class FaceToFacePayFeignController {
      * @return  二维码路径
      */
     @PostMapping("precreate")
-            @ApiOperationSupport(includeParameters ={"tradeVO.memo", "tradeVO.tradeAmount",
-            "tradeVO.tradeChannel","tradeVO.productOrderNo", "tradeVO.enterpriseId"})
     TradeVO precreateTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = faceToFacePayFace.precreateTrade(tradeVO);
         return tradeVOResult;

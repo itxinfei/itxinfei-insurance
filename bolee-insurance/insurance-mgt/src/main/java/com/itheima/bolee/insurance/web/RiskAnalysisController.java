@@ -30,7 +30,6 @@ public class RiskAnalysisController {
      * @return: Page<RiskAnalysisVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"riskAnalysisVO.insuranceId","riskAnalysisVO.assessmentKey","riskAnalysisVO.assessmentKeyName","riskAnalysisVO.assessmentVal","riskAnalysisVO.assessmentType","riskAnalysisVO.sortNo","riskAnalysisVO.remake"})
     public ResponseResult<Page<RiskAnalysisVO>> findRiskAnalysisVOPage(
                                     @RequestBody RiskAnalysisVO riskAnalysisVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class RiskAnalysisController {
      * @return RiskAnalysisVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"riskAnalysisVO.dataState","riskAnalysisVO.insuranceId","riskAnalysisVO.assessmentKey","riskAnalysisVO.assessmentKeyName","riskAnalysisVO.assessmentVal","riskAnalysisVO.assessmentType","riskAnalysisVO.sortNo","riskAnalysisVO.remake"})
     public ResponseResult<RiskAnalysisVO> createRiskAnalysis(@RequestBody RiskAnalysisVO riskAnalysisVO) {
         RiskAnalysisVO riskAnalysisVOResult = riskAnalysisService.save(riskAnalysisVO);
         return ResponseResultBuild.successBuild(riskAnalysisVOResult);
@@ -57,7 +55,6 @@ public class RiskAnalysisController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"riskAnalysisVO.id","riskAnalysisVO.dataState","riskAnalysisVO.insuranceId","riskAnalysisVO.assessmentKey","riskAnalysisVO.assessmentKeyName","riskAnalysisVO.assessmentVal","riskAnalysisVO.assessmentType","riskAnalysisVO.sortNo","riskAnalysisVO.remake"})
     public ResponseResult<Boolean> updateRiskAnalysis(@RequestBody RiskAnalysisVO riskAnalysisVO) {
         Boolean flag = riskAnalysisService.update(riskAnalysisVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class RiskAnalysisController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"riskAnalysisVO.checkedIds"})
     public ResponseResult<Boolean> deleteRiskAnalysis(@RequestBody RiskAnalysisVO riskAnalysisVO) {
         Boolean flag = riskAnalysisService.delete(riskAnalysisVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class RiskAnalysisController {
      * @return List<RiskAnalysisVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"riskAnalysisVO.insuranceId","riskAnalysisVO.assessmentKey","riskAnalysisVO.assessmentKeyName","riskAnalysisVO.assessmentVal","riskAnalysisVO.assessmentType","riskAnalysisVO.sortNo","riskAnalysisVO.remake"})
     public ResponseResult<List<RiskAnalysisVO>> riskAnalysisList(@RequestBody RiskAnalysisVO riskAnalysisVO) {
         List<RiskAnalysisVO> riskAnalysisVOList = riskAnalysisService.findList(riskAnalysisVO);
         return ResponseResultBuild.successBuild(riskAnalysisVOList);

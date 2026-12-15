@@ -2,7 +2,6 @@ package com.itheima.bolee.security.config;
 
 import com.itheima.bolee.framework.commons.properties.SecurityConfigProperties;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -77,8 +76,8 @@ public class WebSecurityConfig {
             .cors(cors -> { })
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(registry -> registry
-                // 站点请求放行
-                .requestMatchers(EndpointRequest.toAnyEndpoint()).permitAll()
+                // 健康检查等执行器端点放行
+                .requestMatchers("/actuator/**").permitAll()
                 // 忽略配置放行
                 .requestMatchers(ignoreUrls).permitAll()
                 // 其他请求都需要校验

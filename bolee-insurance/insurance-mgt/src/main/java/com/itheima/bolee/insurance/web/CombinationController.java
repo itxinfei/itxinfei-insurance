@@ -30,7 +30,6 @@ public class CombinationController {
      * @return: Page<CombinationVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"combinationVO.combinationName","combinationVO.riskAnalysis","combinationVO.riskScenarioJson"})
     public ResponseResult<Page<CombinationVO>> findCombinationVOPage(
                                     @RequestBody CombinationVO combinationVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class CombinationController {
      * @return CombinationVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"combinationVO.dataState","combinationVO.combinationName","combinationVO.riskAnalysis","combinationVO.riskScenarioJson"})
     public ResponseResult<CombinationVO> createCombination(@RequestBody CombinationVO combinationVO) {
         CombinationVO combinationVOResult = combinationService.save(combinationVO);
         return ResponseResultBuild.successBuild(combinationVOResult);
@@ -57,7 +55,6 @@ public class CombinationController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"combinationVO.id","combinationVO.dataState","combinationVO.combinationName","combinationVO.riskAnalysis","combinationVO.riskScenarioJson"})
     public ResponseResult<Boolean> updateCombination(@RequestBody CombinationVO combinationVO) {
         Boolean flag = combinationService.update(combinationVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class CombinationController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"combinationVO.checkedIds"})
     public ResponseResult<Boolean> deleteCombination(@RequestBody CombinationVO combinationVO) {
         Boolean flag = combinationService.delete(combinationVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class CombinationController {
      * @return List<CombinationVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"combinationVO.combinationName","combinationVO.riskAnalysis","combinationVO.riskScenarioJson"})
     public ResponseResult<List<CombinationVO>> combinationList(@RequestBody CombinationVO combinationVO) {
         List<CombinationVO> combinationVOList = combinationService.findList(combinationVO);
         return ResponseResultBuild.successBuild(combinationVOList);

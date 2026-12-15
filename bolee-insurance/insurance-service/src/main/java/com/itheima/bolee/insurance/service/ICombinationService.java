@@ -2,7 +2,7 @@ package com.itheima.bolee.insurance.service;
 
 import com.itheima.bolee.insurance.dto.CombinationDetailVO;
 import com.itheima.bolee.insurance.pojo.Combination;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.CombinationVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 

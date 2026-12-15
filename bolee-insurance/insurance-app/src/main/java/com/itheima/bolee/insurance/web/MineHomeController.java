@@ -87,7 +87,6 @@ public class MineHomeController {
      * 添加人物关系
      */
     @PostMapping("delete-customer-relation")
-            @ApiOperationSupport(includeParameters = {"customerRelationVO.checkedIds"})
     public ResponseResult<Boolean> deleteHomePeopleSafe(@RequestBody CustomerRelationVO customerRelationVO) {
         return ResponseResultBuild.successBuild(customerRelationService.delete(customerRelationVO.getCheckedIds()));
     }

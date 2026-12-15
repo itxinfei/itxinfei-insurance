@@ -2,7 +2,7 @@ package com.itheima.bolee.trade.face.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.framework.commons.dto.trade.SignContractVO;
 import com.itheima.bolee.framework.commons.enums.trade.SignContractEnum;
 import com.itheima.bolee.framework.commons.exception.ProjectException;

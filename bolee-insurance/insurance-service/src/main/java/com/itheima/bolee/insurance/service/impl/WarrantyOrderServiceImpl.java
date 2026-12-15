@@ -22,7 +22,7 @@ import com.itheima.bolee.insurance.enums.WarrantyEnum;
 import com.itheima.bolee.insurance.pojo.*;
 import com.itheima.bolee.insurance.mapper.WarrantyOrderMapper;
 import com.itheima.bolee.insurance.service.IWarrantyOrderService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.insurance.service.IWarrantyService;
 import com.itheima.bolee.trade.feign.PeriodicPayFeign;
 import com.itheima.bolee.trade.feign.WapPayFeign;

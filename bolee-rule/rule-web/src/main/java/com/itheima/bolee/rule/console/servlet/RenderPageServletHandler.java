@@ -19,7 +19,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.velocity.app.Velocity;
 import org.apache.velocity.app.VelocityEngine;
 import org.apache.velocity.runtime.RuntimeConstants;
-import org.apache.velocity.runtime.log.NullLogChute;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
@@ -51,7 +50,7 @@ public abstract class RenderPageServletHandler extends WriteJsonServletHandler i
 		ve = new VelocityEngine();
 		ve.setProperty(Velocity.RESOURCE_LOADER, "class");
 		ve.setProperty("class.resource.loader.class","org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader");
-		ve.setProperty(RuntimeConstants.RUNTIME_LOG_LOGSYSTEM,new NullLogChute());
+		// velocity 2.x 起日志统一走 slf4j，不再需要注册 NullLogChute
 		ve.init();	
 	}
 }

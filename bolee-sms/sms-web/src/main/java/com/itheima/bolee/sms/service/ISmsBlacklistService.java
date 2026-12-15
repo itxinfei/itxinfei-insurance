@@ -1,7 +1,7 @@
 package com.itheima.bolee.sms.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.framework.commons.dto.sms.SmsBlacklistVO;
 import com.itheima.bolee.sms.pojo.SmsBlacklist;
 

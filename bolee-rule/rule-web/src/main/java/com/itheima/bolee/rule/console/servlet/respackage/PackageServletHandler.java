@@ -19,6 +19,7 @@ import java.awt.Color;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -38,6 +39,7 @@ import java.util.UUID;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Part;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.beanutils.PropertyUtils;
@@ -47,6 +49,7 @@ import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -136,7 +139,7 @@ public class PackageServletHandler extends RenderPageServletHandler {
 		SXSSFWorkbook wb = new SXSSFWorkbook();
 		XSSFCellStyle style=(XSSFCellStyle)wb.createCellStyle();
 		Color c=new Color(147,208,15);
-		XSSFColor xssfColor=new XSSFColor(c);
+		XSSFColor xssfColor=new XSSFColor(c, null);
 		style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 		style.setFillForegroundColor(xssfColor);
 		for(VariableCategory vc:variableCategories){
@@ -165,21 +168,16 @@ public class PackageServletHandler extends RenderPageServletHandler {
 	}
 	
 	public void importExcelTemplate(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-		DiskFileItemFactory factory=new DiskFileItemFactory();
-		ServletFileUpload upload = new ServletFileUpload(factory);
-		List<FileItem> items = upload.parseRequest(req);
-		Iterator<FileItem> itr = items.iterator();
+		// Servlet 6 起直接用标准 Part，不再依赖 commons-fileupload 的 javax 实现
 		List<Map<String,Object>> mapData=null;
-		while (itr.hasNext()) {
-			FileItem item = (FileItem) itr.next();
-			String name=item.getFieldName();
-			if(!name.equals("file")){
+		for (Part part : req.getParts()) {
+			if(!"file".equals(part.getName())){
 				continue;
 			}
-			InputStream stream=item.getInputStream();
-			mapData=parseExcel(stream);
+			try (InputStream stream = part.getInputStream()) {
+				mapData=parseExcel(stream);
+			}
 			httpSessionKnowledgeCache.put(req, IMPORT_EXCEL_DATA, mapData);
-			stream.close();
 			break;
 		}
 		httpSessionKnowledgeCache.put(req, IMPORT_EXCEL_DATA, mapData);
@@ -237,24 +235,24 @@ public class PackageServletHandler extends RenderPageServletHandler {
 					map.put(headerName, "");
 				}else{
 					String value="";
-					int cellType=cell.getCellType();
+					CellType cellType=cell.getCellType();
 					switch(cellType){
-					case Cell.CELL_TYPE_STRING:
+					case CellType.STRING:
 						value=cell.getStringCellValue();
 						break;
-					case Cell.CELL_TYPE_BLANK:
+					case CellType.BLANK:
 						value="";
 						break;
-					case Cell.CELL_TYPE_BOOLEAN:
+					case CellType.BOOLEAN:
 						value=String.valueOf(cell.getBooleanCellValue());
 						break;
-					case Cell.CELL_TYPE_NUMERIC:
+					case CellType.NUMERIC:
 						value=String.valueOf(cell.getNumericCellValue());
 						break;
-					case Cell.CELL_TYPE_ERROR:
+					case CellType.ERROR:
 						value="";
 						break;
-					case Cell.CELL_TYPE_FORMULA:
+					case CellType.FORMULA:
 						value=cell.getCellFormula();
 						break;
 					}
@@ -343,7 +341,7 @@ public class PackageServletHandler extends RenderPageServletHandler {
                 return false;
             }
 			InputStream inputStream=connection.getInputStream();
-			String result=IOUtils.toString(inputStream);
+			String result=IOUtils.toString(inputStream, StandardCharsets.UTF_8);
 			outputStream.close();
 			inputStream.close();
 			if(!result.equals("ok")){

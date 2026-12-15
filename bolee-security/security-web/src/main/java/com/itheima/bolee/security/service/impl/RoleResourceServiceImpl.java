@@ -1,7 +1,7 @@
 package com.itheima.bolee.security.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.security.mapper.RoleResourceMapper;
 import com.itheima.bolee.security.pojo.RoleResource;
 import com.itheima.bolee.security.service.IRoleResourceService;

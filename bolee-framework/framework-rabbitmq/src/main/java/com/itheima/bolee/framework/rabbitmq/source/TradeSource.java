@@ -1,16 +1,26 @@
 package com.itheima.bolee.framework.rabbitmq.source;
 
-import org.springframework.cloud.stream.annotation.Output;
+import com.itheima.bolee.framework.rabbitmq.support.StreamBridgeChannel;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.messaging.MessageChannel;
+import org.springframework.stereotype.Component;
 
 /**
- * @ClassName SmsSource.java
- * @Description 交易结果发送
+ * @ClassName TradeSource.java
+ * @Description 交易消息队列的发送者（Spring Cloud Stream 4 函数式模型）
  */
-public interface TradeSource {
+@Component
+public class TradeSource {
 
-    public static String TRADE_OUTPUT = "trade-output";
+    public static final String TRADE_OUTPUT = "trade-output";
 
-    @Output(TRADE_OUTPUT)
-    MessageChannel tradeOutput();
+    private final MessageChannel channel;
+
+    public TradeSource(StreamBridge streamBridge) {
+        this.channel = new StreamBridgeChannel(streamBridge, TRADE_OUTPUT);
+    }
+
+    public MessageChannel tradeOutput() {
+        return channel;
+    }
 }

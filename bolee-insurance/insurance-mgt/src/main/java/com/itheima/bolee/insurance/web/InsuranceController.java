@@ -30,14 +30,6 @@ public class InsuranceController {
      * @return: Page<InsuranceVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"insuranceVO.categoryNo","insurance.checkRule",
-        "insuranceVO.publishNumber","insuranceVO.categoryNo","insuranceVO.recommendCategoryNo",
-        "insuranceVO.insuranceName","insuranceVO.optimization","insuranceVO.relieved",
-        "insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson","insuranceVO.timeStart",
-        "insuranceVO.timeStartUnit","insuranceVO.timeEnd","insuranceVO.timeEndUnit","insuranceVO.relation",
-        "insuranceVO.sortNo","insuranceVO.multiple","insuranceVO.continuousInsuranceAge","insuranceVO.companyNo",
-        "insuranceVO.insuranceState","insuranceVO.grace","insuranceVO.graceUnit","insuranceVO.revival",
-        "insuranceVO.revivalUnit","insuranceVO.comment","insuranceVO.remake"})
     public ResponseResult<Page<InsuranceVO>> findInsuranceVOPage(
                                     @RequestBody InsuranceVO insuranceVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -52,16 +44,6 @@ public class InsuranceController {
      * @return InsuranceVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"insuranceVO.publishNumber","insuranceVO.categoryNo",
-        "insuranceVO.recommendCategoryNo","insuranceVO.insuranceName","insuranceVO.goldSelection",
-        "insuranceVO.carefree","insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson",
-        "insuranceVO.timeStart","insuranceVO.timeStartUnit","insuranceVO.timeEnd",
-        "insuranceVO.timeEndUnit","insuranceVO.relation","insuranceVO.sortNo","insuranceVO.multiple",
-        "insuranceVO.continuousInsuranceAge","insuranceVO.checkRule","insuranceVO.companyNo",
-        "insuranceVO.insuranceState", "insuranceVO.grace","insuranceVO.graceUnit","insuranceVO.revival",
-        "insuranceVO.revivalUnit", "insuranceVO.comment","insuranceVO.remake","insuranceVO.hesitation",
-        "insuranceVO.waits", "insuranceVO.operatingRate","insuranceVO.individualAgentRate",
-        "insuranceVO.platformAgentRate"})
     public ResponseResult<InsuranceVO> createInsurance(@RequestBody InsuranceVO insuranceVO) {
         InsuranceVO insuranceVOResult = insuranceService.save(insuranceVO);
         return ResponseResultBuild.successBuild(insuranceVOResult);
@@ -73,15 +55,6 @@ public class InsuranceController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"insuranceVO.id","insuranceVO.publishNumber","insuranceVO.categoryNo",
-        "insuranceVO.recommendCategoryNo","insuranceVO.insuranceName","insuranceVO.goldSelection",
-        "insuranceVO.carefree","insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson",
-        "insuranceVO.timeStart","insuranceVO.timeStartUnit","insuranceVO.timeEnd",
-        "insuranceVO.timeEndUnit","insuranceVO.relation","insuranceVO.sortNo","insuranceVO.multiple",
-        "insuranceVO.continuousInsuranceAge","insuranceVO.checkRule","insuranceVO.companyNo","insuranceVO.insuranceState",
-        "insuranceVO.grace","insuranceVO.graceUnit","insuranceVO.revival","insuranceVO.revivalUnit",
-        "insuranceVO.comment","insuranceVO.remake","insuranceVO.hesitation","insuranceVO.waits",
-        "insuranceVO.operatingRate","insuranceVO.individualAgentRate","insuranceVO.platformAgentRate"})
     public ResponseResult<Boolean> updateInsurance(@RequestBody InsuranceVO insuranceVO) {
         Boolean flag = insuranceService.update(insuranceVO);
         return ResponseResultBuild.successBuild(flag);
@@ -93,15 +66,6 @@ public class InsuranceController {
      * @return List<InsuranceVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"insuranceVO.publishNumber","insuranceVO.categoryNo",
-            "insuranceVO.recommendCategoryNo","insuranceVO.insuranceName","insuranceVO.goldSelection",
-            "insuranceVO.carefree","insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson",
-            "insuranceVO.timeStart","insuranceVO.timeStartUnit","insuranceVO.timeEnd",
-            "insuranceVO.timeEndUnit","insuranceVO.relation","insuranceVO.sortNo","insuranceVO.multiple",
-            "insuranceVO.continuousInsuranceAge","insuranceVO.checkRule","insuranceVO.companyNo","insuranceVO.insuranceState",
-            "insuranceVO.grace","insuranceVO.graceUnit","insuranceVO.revival","insuranceVO.revivalUnit",
-            "insuranceVO.comment","insuranceVO.remake","insuranceVO.hesitation","insuranceVO.waits",
-            "insuranceVO.operatingRate","insuranceVO.individualAgentRate","insuranceVO.platformAgentRate"})
     public ResponseResult<List<InsuranceVO>> insuranceList(@RequestBody InsuranceVO insuranceVO) {
         List<InsuranceVO> insuranceVOList = insuranceService.findList(insuranceVO);
         return ResponseResultBuild.successBuild(insuranceVOList);

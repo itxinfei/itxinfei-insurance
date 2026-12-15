@@ -1,0 +1,68 @@
+#服务配置
+server:
+  #端口
+  port: 7076
+  #服务编码
+  tomcat:
+    uri-encoding: UTF-8
+spring:
+  config:
+    # Spring Cloud 2025 起 bootstrap 机制移除，配置中心改由 config.import 引入
+    import:
+      - optional:nacos:${spring.application.name}.yml
+      - optional:nacos:${spring.application.name}-${spring.profiles.active}.yml
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  config:
+    activate:
+      on-profile:
+        - test
+  #应用配置
+  application:
+    #应用名称
+    name: task-listener
+  cloud:
+    function:
+      # task-listener 消费端函数式绑定（Spring Cloud Stream 4 移除 @StreamListener）
+      definition: fileInput;logInput;smsInput;tradeInput;warrantyInput
+    stream:
+      function:
+        # 函数输入映射到原 binding 名，Nacos 里的 shared-stream-rabbit-sink-*.yml 无需改动
+        bindings:
+          fileInput-in-0: file-input
+          logInput-in-0: log-input
+          smsInput-in-0: sms-input
+          tradeInput-in-0: trade-input
+          warrantyInput-in-0: warranty-input
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDRESS:nacos-service.yjy-public-sfbx-java.svc.cluster.local:20015} # nacos注册中心
+        group: SEATA_GROUP7
+        service: ${spring.application.name}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:PKsf*bxQ4;yP3a+}
+      config:
+        server-addr: ${NACOS_ADDRESS:nacos-service.yjy-public-sfbx-java.svc.cluster.local:20015} # nacos注册中心
+        group: SEATA_GROUP
+        file-extension: yml
+        shared-configs: # 共享配置
+          - data-id: shared-stream-rabbit-basic.yml #配置文件名-DataId
+            group: SEATA_GROUP
+            refresh: false
+          - data-id: shared-stream-rabbit-sink-sms.yml #配置文件名-DataId
+            group: SEATA_GROUP
+            refresh: false
+          - data-id: shared-stream-rabbit-sink-log.yml #配置文件名-DataId
+            group: SEATA_GROUP
+            refresh: false
+          - data-id: shared-stream-rabbit-sink-file.yml #配置文件名-DataId
+            group: SEATA_GROUP
+            refresh: false
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:PKsf*bxQ4;yP3a+}
+logging:
+  config: classpath:logback.xml

@@ -3,7 +3,7 @@ package com.itheima.bolee.insurance.service.impl;
 import com.itheima.bolee.insurance.pojo.WarrantyRenewal;
 import com.itheima.bolee.insurance.mapper.WarrantyRenewalMapper;
 import com.itheima.bolee.insurance.service.IWarrantyRenewalService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;

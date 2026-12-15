@@ -30,7 +30,6 @@ public class ConditionController {
      * @return: Page<ConditionVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"conditionVO.dataState","conditionVO.conditionKey","conditionVO.conditionKeyName","conditionVO.conditionVal","conditionVO.sortNo","conditionVO.remake"})
     public ResponseResult<Page<ConditionVO>> findConditionVOPage(
                                     @RequestBody ConditionVO conditionVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class ConditionController {
      * @return ConditionVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"conditionVO.dataState","conditionVO.conditionKey","conditionVO.conditionKeyName","conditionVO.conditionVal","conditionVO.sortNo","conditionVO.remake"})
     public ResponseResult<ConditionVO> createCondition(@RequestBody ConditionVO conditionVO) {
         ConditionVO conditionVOResult = conditionService.save(conditionVO);
         return ResponseResultBuild.successBuild(conditionVOResult);
@@ -57,7 +55,6 @@ public class ConditionController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"conditionVO.id","conditionVO.dataState","conditionVO.conditionKey","conditionVO.conditionKeyName","conditionVO.conditionVal","conditionVO.sortNo","conditionVO.remake"})
     public ResponseResult<Boolean> updateCondition(@RequestBody ConditionVO conditionVO) {
         Boolean flag = conditionService.update(conditionVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class ConditionController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"conditionVO.checkedIds"})
     public ResponseResult<Boolean> deleteCondition(@RequestBody ConditionVO conditionVO) {
         Boolean flag = conditionService.delete(conditionVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class ConditionController {
      * @return List<ConditionVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"conditionVO.dataState","conditionVO.conditionKey","conditionVO.conditionKeyName","conditionVO.conditionVal","conditionVO.sortNo","conditionVO.remake"})
     public ResponseResult<List<ConditionVO>> conditionList(@RequestBody ConditionVO conditionVO) {
         List<ConditionVO> conditionVOList = conditionService.findList(conditionVO);
         return ResponseResultBuild.successBuild(conditionVOList);

@@ -28,7 +28,6 @@ public class CategorySafeguardController {
      * @return List<CategorySafeguardVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"categorySafeguardVO.categoryNo","categorySafeguardVO.safeguardKey","categorySafeguardVO.sortNo","categorySafeguardVO.remake"})
     public ResponseResult<List<CategorySafeguardVO>> categorySafeguardList(@RequestBody CategorySafeguardVO categorySafeguardVO) {
         List<CategorySafeguardVO> categorySafeguardVOList = categorySafeguardService.findList(categorySafeguardVO);
         return ResponseResultBuild.successBuild(categorySafeguardVOList);

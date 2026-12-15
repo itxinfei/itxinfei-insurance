@@ -17,7 +17,7 @@ import com.itheima.bolee.insurance.mapper.InsuranceApproveMapper;
 import com.itheima.bolee.insurance.pojo.InsuranceApproveDetail;
 import com.itheima.bolee.insurance.service.IInsuranceApproveDetailService;
 import com.itheima.bolee.insurance.service.IInsuranceApproveService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itheima.bolee.insurance.service.IWarrantyInsuredService;
 import com.itheima.bolee.security.feign.AuthChannelFeign;
 import org.apache.http.client.utils.URIBuilder;

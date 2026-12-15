@@ -18,6 +18,7 @@ package com.itheima.bolee.rule.console.servlet.frame;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -31,6 +32,7 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Part;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.fileupload.FileItem;
@@ -116,25 +118,20 @@ public class FrameServletHandler extends RenderPageServletHandler{
 	}
 	
 	public void importProject(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-		DiskFileItemFactory factory = new DiskFileItemFactory();
-		ServletContext servletContext = req.getSession().getServletContext();
-		File repository = (File) servletContext.getAttribute("jakarta.servlet.context.tempdir");
-		factory.setRepository(repository);
-		ServletFileUpload upload = new ServletFileUpload(factory);
+		// Servlet 6 起直接用标准 Part，不再依赖 commons-fileupload 的 javax 实现
 		InputStream inputStream=null;
 		boolean overwriteProject=true;
-		List<FileItem> items = upload.parseRequest(req);
-		if(items.size()==0){
-			throw new ServletException("Upload file is invalid.");
-		}
-		for(FileItem item:items){
-			String name=item.getFieldName();
-			if(name.equals("overwriteProject")){
-				String overwriteProjectStr=new String(item.get());
-				overwriteProject=Boolean.valueOf(overwriteProjectStr);
-			}else if(name.equals("file")){
-				inputStream=item.getInputStream();
+		for(Part part:req.getParts()){
+			String name=part.getName();
+			if("overwriteProject".equals(name)){
+				String overwriteProjectStr=new String(part.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+				overwriteProject=Boolean.parseBoolean(overwriteProjectStr);
+			}else if("file".equals(name)){
+				inputStream=part.getInputStream();
 			}
+		}
+		if(inputStream==null){
+			throw new ServletException("Upload file is invalid.");
 		}
 		repositoryService.importXml(inputStream,overwriteProject);
 		IOUtils.closeQuietly(inputStream);

@@ -1,6 +1,6 @@
 package com.itheima.bolee.points.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.points.pojo.Dnu;
 import com.itheima.bolee.points.pojo.DnuCity;
 

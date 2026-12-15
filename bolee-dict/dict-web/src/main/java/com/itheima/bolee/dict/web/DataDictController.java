@@ -30,8 +30,6 @@ public class DataDictController {
      * @return: Page<DataDictVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters ={"dataDictVO.parentKey","","dataDictVO.dataKey",
-            "dataDictVO.dataValue","dataDictVO.discription"} )
     ResponseResult<Page<DataDictVO>> findDataDictVOPage(
         @RequestBody DataDictVO dataDictVO,
         @PathVariable("pageNum") int pageNum,
@@ -45,8 +43,6 @@ public class DataDictController {
      * @return
      */
     @PostMapping
-            @ApiOperationSupport(ignoreParameters ={"dataDictVO.id", "dataDictVO.updateTime",
-            "dataDictVO.createBy","dataDictVO.updateBy", "dataDictVO.creator"} )
     public ResponseResult<DataDictVO> saveDataDict(@RequestBody DataDictVO dataDictVO) {
         DataDictVO dataDictVOResult = dataDictService.saveDataDict(dataDictVO);
         return ResponseResultBuild.successBuild(dataDictVOResult);
@@ -57,15 +53,12 @@ public class DataDictController {
      * @return
      */
     @PatchMapping
-            @ApiOperationSupport(ignoreParameters ={"dataDictVO.updateTime", "dataDictVO.createBy",
-            "dataDictVO.updateBy", "dataDictVO.creator"})
     public ResponseResult<DataDictVO> updateDataDict(@RequestBody DataDictVO dataDictVO) {
         DataDictVO dataDictVOResult = dataDictService.updateDataDict(dataDictVO);
         return ResponseResultBuild.successBuild(dataDictVOResult);
     }
 
     @PostMapping("data-state")
-            @ApiOperationSupport(ignoreParameters ={"dataDictVO.id", "dataDictVO.dataState"})
     ResponseResult<DataDictVO> updateDataDictEnableFlag(@RequestBody DataDictVO dataDictVO) {
         DataDictVO dataDictVOResult = dataDictService.updateDataDict(dataDictVO);
         return ResponseResultBuild.successBuild(dataDictVOResult);

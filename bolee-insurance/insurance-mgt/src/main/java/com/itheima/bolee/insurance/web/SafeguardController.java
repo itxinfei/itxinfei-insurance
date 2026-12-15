@@ -30,7 +30,6 @@ public class SafeguardController {
      * @return: Page<SafeguardVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"safeguardVO.dataState","safeguardVO.safeguardKey","safeguardVO.safeguardKeyName","safeguardVO.safeguardVal","safeguardVO.safeguardType","safeguardVO.sortNo","safeguardVO.remake"})
     public ResponseResult<Page<SafeguardVO>> findSafeguardVOPage(
                                     @RequestBody SafeguardVO safeguardVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -45,7 +44,6 @@ public class SafeguardController {
      * @return SafeguardVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"safeguardVO.dataState","safeguardVO.safeguardKey","safeguardVO.safeguardKeyName","safeguardVO.safeguardVal","safeguardVO.safeguardType","safeguardVO.sortNo","safeguardVO.remake"})
     public ResponseResult<SafeguardVO> createSafeguard(@RequestBody SafeguardVO safeguardVO) {
         SafeguardVO safeguardVOResult = safeguardService.save(safeguardVO);
         return ResponseResultBuild.successBuild(safeguardVOResult);
@@ -57,7 +55,6 @@ public class SafeguardController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"safeguardVO.id","safeguardVO.dataState","safeguardVO.safeguardKey","safeguardVO.safeguardKeyName","safeguardVO.safeguardVal","safeguardVO.safeguardType","safeguardVO.sortNo","safeguardVO.remake"})
     public ResponseResult<Boolean> updateSafeguard(@RequestBody SafeguardVO safeguardVO) {
         Boolean flag = safeguardService.update(safeguardVO);
         return ResponseResultBuild.successBuild(flag);
@@ -69,7 +66,6 @@ public class SafeguardController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"safeguardVO.checkedIds"})
     public ResponseResult<Boolean> deleteSafeguard(@RequestBody SafeguardVO safeguardVO) {
         Boolean flag = safeguardService.delete(safeguardVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -81,7 +77,6 @@ public class SafeguardController {
      * @return List<SafeguardVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"safeguardVO.dataState","safeguardVO.safeguardKey","safeguardVO.safeguardKeyName","safeguardVO.safeguardVal","safeguardVO.safeguardType","safeguardVO.sortNo","safeguardVO.remake"})
     public ResponseResult<List<SafeguardVO>> safeguardList(@RequestBody SafeguardVO safeguardVO) {
         List<SafeguardVO> safeguardVOList = safeguardService.findList(safeguardVO);
         return ResponseResultBuild.successBuild(safeguardVOList);

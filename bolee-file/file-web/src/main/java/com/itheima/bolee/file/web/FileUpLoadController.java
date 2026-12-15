@@ -33,7 +33,6 @@ public class FileUpLoadController {
      * @return: com.itheima.travel.req.FileVO
      */
     @PostMapping(value = "up-load")
-            @ApiOperationSupport(includeParameters = {"fileVO.businessType","fileVO.bucketName","fileVO.storeFlag","fileVO.autoCatalog"})
     public ResponseResult<FileVO> upLoad(
             @RequestParam("file") MultipartFile file,
             FileVO fileVO) throws IOException {

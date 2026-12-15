@@ -17,6 +17,7 @@ package com.itheima.bolee.rule.console.repository;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,7 +25,7 @@ import javax.jcr.Node;
 import javax.jcr.NodeIterator;
 import javax.jcr.RepositoryException;
 
-import org.apache.tika.io.IOUtils;
+import org.apache.commons.io.IOUtils;
 
 import com.itheima.bolee.framework.rule.RuleException;
 import com.itheima.bolee.rule.console.repository.model.FileType;
@@ -45,7 +46,7 @@ public class RepositoryRefactor {
 		for(String nodePath:files){
 			InputStream inputStream=repositoryService.readFile(nodePath,null);
 			try {
-				String content = IOUtils.toString(inputStream);
+				String content = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
 				inputStream.close();
 				boolean containPath=content.contains(path);
 				boolean containText=content.contains(searchText);

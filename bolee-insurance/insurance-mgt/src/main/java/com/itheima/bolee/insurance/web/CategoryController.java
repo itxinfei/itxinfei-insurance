@@ -31,7 +31,6 @@ public class CategoryController {
      * @return: Page<CategoryVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters = {"categoryVO.parentCategoryNo","categoryVO.categoryNo","categoryVO.categoryName","categoryVO.icon","categoryVO.leafNode","categoryVO.showIndex","categoryVO.categoryType","categoryVO.sortNo","categoryVO.remake","categoryVO.insuranceType"})
     public ResponseResult<Page<CategoryVO>> findCategoryVOPage(
                                     @RequestBody CategoryVO categoryVO,
                                     @PathVariable("pageNum") int pageNum,
@@ -46,11 +45,6 @@ public class CategoryController {
      * @return CategoryVO
      */
     @PutMapping
-            @ApiOperationSupport(includeParameters = {"categoryVO.dataState","categoryVO.parentCategoryNo",
-            "categoryVO.categoryName","categoryVO.icon","categoryVO.leafNode","categoryVO.showIndex",
-            "categoryVO.categoryType","categoryVO.sortNo","categoryVO.remake","categoryVO.insuranceType",
-            "categoryVO.categoryClaimVOs.claimKey","categoryVO.categoryConditionVOs.conditionKey",
-            "categoryVO.categoryCoefficentVOs.coefficentKey","categoryVO.categorySafeguardVOs.safeguardKey"})
     public ResponseResult<CategoryVO> createCategory(@RequestBody CategoryVO categoryVO) {
         CategoryVO categoryVOResult = categoryService.save(categoryVO);
         return ResponseResultBuild.successBuild(categoryVOResult);
@@ -62,11 +56,6 @@ public class CategoryController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-            @ApiOperationSupport(includeParameters = {"categoryVO.id","categoryVO.dataState","categoryVO.parentCategoryNo",
-            "categoryVO.categoryNo","categoryVO.categoryName","categoryVO.icon","categoryVO.leafNode",
-            "categoryVO.showIndex","categoryVO.categoryType","categoryVO.sortNo","categoryVO.remake","categoryVO.insuranceType",
-            "categoryVO.categoryClaimVOs.claimKey","categoryVO.categoryConditionVOs.conditionKey",
-            "categoryVO.categoryCoefficentVOs.coefficentKey","categoryVO.categorySafeguardVOs.safeguardKey"})
     public ResponseResult<Boolean> updateCategory(@RequestBody CategoryVO categoryVO) {
         Boolean flag = categoryService.update(categoryVO);
         return ResponseResultBuild.successBuild(flag);
@@ -78,7 +67,6 @@ public class CategoryController {
      * @return
      */
     @DeleteMapping
-            @ApiOperationSupport(includeParameters = {"categoryVO.checkedIds"})
     public ResponseResult<Boolean> deleteCategory(@RequestBody CategoryVO categoryVO) {
         Boolean flag = categoryService.delete(categoryVO.getCheckedIds());
         return ResponseResultBuild.successBuild(flag);
@@ -90,9 +78,6 @@ public class CategoryController {
      * @return List<CategoryVO>
      */
     @PostMapping("list")
-            @ApiOperationSupport(includeParameters = {"categoryVO.parentCategoryNo","categoryVO.categoryNo","categoryVO.categoryName",
-            "categoryVO.icon","categoryVO.leafNode","categoryVO.showIndex","categoryVO.categoryType",
-            "categoryVO.sortNo","categoryVO.remake","categoryVO.insuranceType"})
     public ResponseResult<List<CategoryVO>> categoryList(@RequestBody CategoryVO categoryVO) {
         List<CategoryVO> categoryVOList = categoryService.findList(categoryVO);
         return ResponseResultBuild.successBuild(categoryVOList);
@@ -104,7 +89,6 @@ public class CategoryController {
      * @return
      */
     @PostMapping("tree")
-            @ApiOperationSupport(includeParameters = {"categoryVO.parentCategoryNo","categoryVO.categoryType","categoryVO.checkedCategoryNos"})
     public ResponseResult<TreeVO> categoryTreeVO(@RequestBody CategoryVO categoryVO) {
         TreeVO treeVO = categoryService.categoryTreeVO(categoryVO.getParentCategoryNo(), categoryVO.getCategoryType(),categoryVO.getCheckedCategoryNos());
         return ResponseResultBuild.successBuild(treeVO);

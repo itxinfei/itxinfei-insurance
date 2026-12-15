@@ -27,7 +27,6 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("query")
-            @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.tradeChannel","tradeVO.enterpriseId"})
     TradeVO queryTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.queryTrade(tradeVO);
         return tradeVOResult;
@@ -41,8 +40,6 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("refund")
-            @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.enterpriseId",
-            "tradeVO.operTionRefund","tradeVO.tradeChannel"})
     TradeVO refundTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.refundTrade(tradeVO);
         return tradeVOResult;
@@ -56,8 +53,6 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("query-refund")
-            @ApiOperationSupport(includeParameters ={"refundRecordVO.refundNo","refundRecordVO.tradeChannel",
-            "tradeVO.enterpriseId","refundRecordVO.tradeOrderNo"})
     RefundRecordVO queryRefundDownLineTrade(@RequestBody RefundRecordVO refundRecordVO){
         RefundRecordVO refundRecordVOResult = commonPayFace.queryRefundTrade(refundRecordVO);
         return refundRecordVOResult;
@@ -71,7 +66,6 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("close")
-            @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.enterpriseId","tradeVO.tradeChannel"})
     TradeVO closeTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.closeTrade(tradeVO);
         return tradeVOResult;
@@ -83,7 +77,6 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("down-load-bill")
-            @ApiOperationSupport(includeParameters ={"tradeVO.billType","tradeVO.enterpriseId","tradeVO.billDate","tradeVO.tradeChannel"})
     TradeVO downLoadBill(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.downLoadBill(tradeVO);
         return tradeVOResult;

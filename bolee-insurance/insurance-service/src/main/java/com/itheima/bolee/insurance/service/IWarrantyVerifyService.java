@@ -1,7 +1,7 @@
 package com.itheima.bolee.insurance.service;
 
 import com.itheima.bolee.insurance.pojo.WarrantyVerify;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.WarrantyVerifyVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 

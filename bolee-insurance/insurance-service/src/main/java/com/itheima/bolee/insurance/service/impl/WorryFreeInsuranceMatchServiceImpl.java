@@ -4,7 +4,7 @@ import com.itheima.bolee.insurance.dto.WorryFreeCustomerInfoVO;
 import com.itheima.bolee.insurance.pojo.WorryFreeInsuranceMatch;
 import com.itheima.bolee.insurance.mapper.WorryFreeInsuranceMatchMapper;
 import com.itheima.bolee.insurance.service.IWorryFreeInsuranceMatchService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;

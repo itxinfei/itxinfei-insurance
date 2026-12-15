@@ -6,7 +6,7 @@ import com.itheima.bolee.insurance.constant.CustomerInfoCacheConstant;
 import com.itheima.bolee.insurance.dto.BaiduCloudTokenVO;
 import com.itheima.bolee.insurance.dto.CustomerCardVO;
 import com.itheima.bolee.insurance.pojo.CustomerInfo;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itheima.bolee.insurance.dto.CustomerInfoVO;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.cache.annotation.Cacheable;

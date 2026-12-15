@@ -32,8 +32,6 @@ public class FileBusinessController {
      * @return: Page<FileVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-            @ApiOperationSupport(includeParameters ={"fileVO.businessType","","fileVO.pathUrl",
-            "fileVO.dataState","fileVO.status"} )
     public ResponseResult<Page<FileVO>> findFileVOPage(
         @RequestBody FileVO fileVO,
         @PathVariable("pageNum") int pageNum,
