@@ -1,5 +1,24 @@
 ![](docs/images/logo.png)
 
+# 心飞保险（itxinfei-insurance）
+
+<p>
+  <a href="https://gitee.com/itxinfei/itxinfei-insurance/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-insurance/badge/star.svg?theme=gvp" alt="star" /></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-insurance/members"><img src="https://gitee.com/itxinfei/itxinfei-insurance/badge/fork.svg?theme=gvp" alt="fork" /></a>
+</p>
+
+定位：一套专业互联网保险平台的微服务工程，覆盖从产品购买、保单管理到在线理赔的完整业务流程，配套通用基础服务与规则引擎。
+
+### 痛点与解法
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 投保、保单、理赔各系统割裂，体验差 | 一个平台走完购买 → 投保 → 保单管理 → 在线理赔 |
+| 单体应用变更难，跟不上业务每天变 | 按敏捷 / 解耦 / 复用原则拆成多个小服务 |
+| 风控与个性化定价靠人工 | 大数据 + 规则引擎做风险评估，匹配更精准的保险方案 |
+| 通用能力每个业务重复造 | 抽离加密、鉴权、消息、支付、字典等通用基础服务 |
+| 服务多了注册配置混乱 | Nacos 统一管理注册与配置，Gateway 统一路由鉴权 |
+
 ### 一、背景概述及预演
 
 #### 1、行业背景
@@ -43,7 +62,7 @@
 默认账号：admin@qq.com    密码：pass
 ![](docs/images/管理端演示地址.png)
 
-默认账号：15156403088    默认验证码：123456
+默认账号：13800000000    默认验证码：123456
 ![](docs/images/用户端演示地址.png)
 
 ### 二、系统简介及环境搭建
@@ -132,6 +151,30 @@ knife4j是为Java MVC框架集成Swagger生成Api文档的增强解决方案,前
 
 
 ![](docs/images/管理端测试.png)
+
+## 关键数字
+
+以下来自上文功能清单、系统架构与根 `pom.xml` 的模块声明，是工程结构统计，不是性能压测数据：
+
+- **8 项核心功能**：在线投保、个性化定制、保单管理、在线理赔、风险评估、移动端、数字营销、合作伙伴
+- **12 个 Maven 模块**：dict / framework / file / points / trade / security / sms / task / insurance / gateway / httpclient / rule（规则引擎）
+- **7 类基础服务 + 6 个外部对接**：Nacos / Gateway / Seata / SkyWalking / InfluxDB / Redisson / XXL-Job，支付宝 / 微信支付 / OCR / 核保 / 批单 / 承保
+
+## 启动命令
+
+后端为多模块 Maven 工程，按基础设施 → 通用服务 → 业务服务顺序启动：
+
+```bash
+mvn clean install     # 根目录构建所有模块
+# 起 Nacos / Seata / Redis / MySQL 后，依次启动 bolee-gateway 与各 bolee-* 服务
+# 前端由 Nginx 反向代理，本地需配 host 访问
+```
+
+## 边界
+
+- 这是互联网保险平台的课程学习 / 二次开发工程，演示账号（如 `13800000000`）为虚构号码，不连真实支付与核保平台。
+- 未做生产级压测与安全审计，接真实业务前请自行补齐风控与合规验证。
+- 文中行业数据引自课程资料，用于背景说明，非本项目实测指标。
 
 ## License
 
