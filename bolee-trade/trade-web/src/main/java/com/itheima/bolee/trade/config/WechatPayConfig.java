@@ -25,7 +25,6 @@ public class WechatPayConfig {
     @Autowired
     PayChannelFace payChannelFace;
 
-
     /***
      * @description 获得配置
      * @return

@@ -15,7 +15,6 @@
  ******************************************************************************/
 package com.itheima.bolee.framework.rule.runtime.rete;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年1月9日

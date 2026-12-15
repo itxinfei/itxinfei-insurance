@@ -7,6 +7,5 @@ import java.io.*;
 
 public interface TokenService {
 
-
     TokenDTO getToken() throws IOException;
 }

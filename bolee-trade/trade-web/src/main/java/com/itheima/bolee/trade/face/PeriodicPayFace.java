@@ -15,7 +15,6 @@ public interface PeriodicPayFace {
      */
     TradeVO appPaySign(TradeVO tradeVO);
 
-
     /***
      * @description H5先签约
      * @param tradeVO 交易单信息

@@ -20,7 +20,6 @@ import com.itheima.bolee.framework.rule.model.function.Argument;
 import com.itheima.bolee.framework.rule.model.function.FunctionDescriptor;
 import com.itheima.bolee.framework.rule.runtime.WorkingMemory;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年7月22日

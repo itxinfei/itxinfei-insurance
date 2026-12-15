@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,18 +18,13 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ApiModel(value="家庭人身保障对象", description="家庭人身保障")
 public class HomePeopleVO {
 
-    @ApiModelProperty(value = "姓名(脱敏后)")
-    private String name;
+        private String name;
 
-    @ApiModelProperty(value = "保险信息")
-    private List<InsureTypeOnHomePeopleVO> type;
+        private List<InsureTypeOnHomePeopleVO> type;
 
-    @ApiModelProperty(value = "关系")
-    private String relation;
+        private String relation;
 
-    @ApiModelProperty(value = "性别")
-    private String sex;
+        private String sex;
 }

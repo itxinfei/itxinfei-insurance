@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_self_selection")
-@ApiModel(value="SelfSelection对象", description="自选保险")
 public class SelfSelection extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -29,14 +26,10 @@ public class SelfSelection extends BasePojo {
         this.sortNo=sortNo;
     }
 
-    @ApiModelProperty(value = "保险ID")
-    private Long insuranceId;
+        private Long insuranceId;
 
-    @ApiModelProperty(value = "关系")
-    private String relation;
+        private String relation;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

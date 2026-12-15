@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 @FeignClient(value = "points-web",fallback = CustomerReportHystrix.class)
 public interface CustomerReportFeign {
 
-
     /**
      * 日新增用户数
      * @param reportTime 统计时间
@@ -20,7 +19,6 @@ public interface CustomerReportFeign {
      */
     @PostMapping("customer-report-feign/dnu-job/{reportTime}")
     Boolean dnuJob(@PathVariable("reportTime") String reportTime);
-
 
     /**
      * 日新增注册用户归属城市

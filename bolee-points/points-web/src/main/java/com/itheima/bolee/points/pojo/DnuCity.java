@@ -10,8 +10,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.time.LocalDate;
 import java.util.Date;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,7 +23,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_dnu_city")
-@ApiModel(value="DnuCity对象", description="新增用户所属城市")
 public class DnuCity extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -38,18 +35,14 @@ public class DnuCity extends BasePojo {
         this.reportTime=reportTime;
     }
 
-    @ApiModelProperty(value = "新增用户数")
-    private Long dnu;
+        private Long dnu;
 
-    @ApiModelProperty(value = "市")
-    private String city;
+        private String city;
 
-    @ApiModelProperty(value = "统计时间")
-    @JsonDeserialize(using = LocalDateDeserializer.class)
+        @JsonDeserialize(using = LocalDateDeserializer.class)
     @JsonSerialize(using = LocalDateSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate reportTime;
-
 
 }

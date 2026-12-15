@@ -38,12 +38,10 @@ public class InsurancePlanTimeDTO {
      */
     private BigDecimal amount;
 
-
     /**
      * 对应的类型 医疗 意外 重疾
      */
     private String type;
-
 
     /**
      * 保险建议

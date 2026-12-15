@@ -15,7 +15,6 @@ import java.util.List;
 @Mapper
 public interface WarrantyMapper extends BaseMapper<Warranty> {
 
-
     @Select("SELECT " +
             "  war.warranty_no AS warrantyNo," +
             "  warIn.insured_identity_card AS idCard," +

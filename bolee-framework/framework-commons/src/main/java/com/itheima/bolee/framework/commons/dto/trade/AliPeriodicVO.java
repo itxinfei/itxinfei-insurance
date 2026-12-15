@@ -1,6 +1,5 @@
 package com.itheima.bolee.framework.commons.dto.trade;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -33,39 +32,27 @@ public class AliPeriodicVO implements Serializable {
         this.accessChannel = accessChannel;
     }
 
-    @ApiModelProperty(value = "签约扣款：合同号")
-    private String contractNo;
+        private String contractNo;
 
-    @ApiModelProperty(value = "签约扣款：商户签约号")
-    private String externalAgreementNo;
+        private String externalAgreementNo;
 
-    @ApiModelProperty(value = "支付宝签约号:关联支付")
-    private String agreementNo;
+        private String agreementNo;
 
-    @ApiModelProperty(value = "签约扣款：扣款场景")
-    private String signScene;
+        private String signScene;
 
-    @ApiModelProperty(value = "签约扣款：签约成功异步通知地址")
-    private String signNotifyUrl;
+        private String signNotifyUrl;
 
-    @ApiModelProperty(value = "签约扣款：周期类型")
-    private String rulePeriodType;
+        private String rulePeriodType;
 
-    @ApiModelProperty(value = "签约扣款：周期数")
-    private String rulePeriod;
+        private String rulePeriod;
 
-    @ApiModelProperty(value = "签约扣款：下次扣款的时间")
-    private String ruleExecuteTime;
+        private String ruleExecuteTime;
 
-    @ApiModelProperty(value = "签约扣款：扣款总金额")
-    private String ruleTotalAmount;
+        private String ruleTotalAmount;
 
-    @ApiModelProperty(value = "签约扣款：单次扣款最大金额")
-    private String ruleSingleAmount;
+        private String ruleSingleAmount;
 
-    @ApiModelProperty(value = "签约扣款：总扣款次数")
-    private String ruleTotalPayments;
+        private String ruleTotalPayments;
 
-    @ApiModelProperty(value = "签约扣款：通道")
-    private String accessChannel;
+        private String accessChannel;
 }

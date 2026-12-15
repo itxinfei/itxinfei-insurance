@@ -38,7 +38,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class CategorySafeguardServiceImpl extends ServiceImpl<CategorySafeguardMapper, CategorySafeguard> implements ICategorySafeguardService {
 
-
     /***
     * @description 分类保障项多条件组合
     * @param categorySafeguardVO 分类保障项

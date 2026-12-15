@@ -63,7 +63,6 @@ public interface ICustomerInfoService extends IService<CustomerInfo> {
      */
     List<CustomerInfoVO> findList(CustomerInfoVO customerInfoVO);
 
-
     /**
      * 获取百度云的ocrtoken
      * @param userVO

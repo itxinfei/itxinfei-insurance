@@ -29,7 +29,6 @@ public class OauthConstant {
     public static final String DEFAULT_ROLE_USER = "DEFAULT_ROLE_USER";
     public static final String DEFAULT_ROLE_CUSTOMER = "DEFAULT_ROLE_CUSTOMER";
 
-
     public static final String CLIENT_DETAILS_FIELDS = "client_id, client_secret as client_secret, resource_ids, scope, "
             + "authorized_grant_types, web_server_redirect_uri, authorities, access_token_validity, "
             + "refresh_token_validity, additional_information, autoapprove";

@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="CategoryCoefficent对象", description="分类系数项")
 public class CategoryCoefficentVO extends BaseVO {
 
     @Builder
@@ -36,24 +33,17 @@ public class CategoryCoefficentVO extends BaseVO {
         this.coefficentType = coefficentType;
     }
 
-    @ApiModelProperty(value = "分类编号")
-    private String categoryNo;
+        private String categoryNo;
 
-    @ApiModelProperty(value = "系数项key")
-    private String coefficentKey;
+        private String coefficentKey;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "备注")
-    private String remake;
+        private String remake;
 
-    @ApiModelProperty(value = "系数项名称")
-    private String coefficentKeyName;
+        private String coefficentKeyName;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "系数类型")
-    private String coefficentType;
+        private String coefficentType;
 }

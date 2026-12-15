@@ -14,8 +14,8 @@ import com.itheima.bolee.security.handler.LoginAuthHandler;
 import com.itheima.bolee.security.wechat.WechatService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.oauth2.common.OAuth2AccessToken;
-import org.springframework.security.oauth2.provider.endpoint.TokenEndpoint;
+import com.itheima.bolee.security.token.AccessToken;
+import com.itheima.bolee.security.token.TokenEndpointCompat;
 import org.springframework.stereotype.Component;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 
@@ -29,7 +29,6 @@ import java.util.Map;
 @Component("wechatLoginAuthHandler")
 public class WechatLoginAuthHandlerImpl implements LoginAuthHandler {
 
-
     //调用RPC原创服务
     @Autowired
     UserFeign userFeign;
@@ -39,7 +38,7 @@ public class WechatLoginAuthHandlerImpl implements LoginAuthHandler {
     CustomerFeign customerFeign;
 
     @Autowired
-    TokenEndpoint tokenEndpoint;
+    TokenEndpointCompat tokenEndpoint;
 
     @Autowired
     CacheTokenHandler cacheTokenHandler;
@@ -73,7 +72,7 @@ public class WechatLoginAuthHandlerImpl implements LoginAuthHandler {
         String username = JSONObject.toJSONString(usernameVO);
         parameters.put(OauthConstant.USER_NAME_KEY,username);
         parameters.put(OauthConstant.PASSWORD_KEY,openId);
-        OAuth2AccessToken oAuth2AccessToken = tokenEndpoint.postAccessToken(principal, parameters).getBody();
+        AccessToken oAuth2AccessToken = tokenEndpoint.postAccessToken(principal, parameters).getBody();
         return cacheTokenHandler.cacheToken(oAuth2AccessToken);
     }
 

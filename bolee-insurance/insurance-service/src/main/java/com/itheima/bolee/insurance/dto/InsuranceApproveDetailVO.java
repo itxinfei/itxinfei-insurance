@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="InsuranceApproveDetail对象", description="保批信息")
 public class InsuranceApproveDetailVO extends BaseVO {
 
     @Builder
@@ -39,35 +36,24 @@ public class InsuranceApproveDetailVO extends BaseVO {
         this.sortNo=sortNo;
     }
 
-    @ApiModelProperty(value = "报批id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long approveId;
 
-    @ApiModelProperty(value = "投保人：0  被保人：1")
-    private String type;
+        private String type;
 
-    @ApiModelProperty(value = "修改字段键")
-    private String changeFieldKey;
+        private String changeFieldKey;
 
-    @ApiModelProperty(value = "修改字段名")
-    private String title;
+        private String title;
 
-    @ApiModelProperty(value = "修改前的内容")
-    private String label;
+        private String label;
 
-    @ApiModelProperty(value = "修改后的内容")
-    private String modifyCont;
+        private String modifyCont;
 
-    @ApiModelProperty(value = "原因")
-    private String modifyReason;
+        private String modifyReason;
 
-    @ApiModelProperty(value = "修改时间")
-    private String approveTime;
+        private String approveTime;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 }

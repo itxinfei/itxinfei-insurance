@@ -62,7 +62,6 @@ public class RequestTemplate {
         this.requestConfig = requestConfig;
     }
 
-
     public <T> T doRequest(Object params,Class<T> t) throws URISyntaxException, IOException {
         CloseableHttpClient httpclient = BoleeHttpClientBuilder.create()
                 .withCredentials(appId, privateKey)

@@ -69,7 +69,6 @@ public class WechatPayHttpClient {
         this.domain = domain;
     }
 
-
     /***
      * @description 构建CloseableHttpClient远程请求对象
      * @return: org.apache.http.impl.client.CloseableHttpClient

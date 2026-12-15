@@ -9,7 +9,6 @@ import com.itheima.bolee.framework.commons.enums.basic.IBaseEnum;
 
 public enum CustomerRelationEnum implements IBaseEnum {
 
-
     PAGE_FAIL(53001, "查询客户关系表分页失败"),
     LIST_FAIL(53002, "查询客户关系表列表失败"),
     FIND_ONE_FAIL(53003, "查询客户关系表对象失败"),

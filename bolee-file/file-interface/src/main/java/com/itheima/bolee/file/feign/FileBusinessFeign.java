@@ -47,7 +47,6 @@ public interface FileBusinessFeign {
     @PostMapping(value = "file-feign/replace-bind-batch-file")
     Boolean replaceBindBatchFile(@RequestBody ArrayList<FileVO> fileVOs);
 
-
     /**
      * @Description 按业务ID查询附件【对象传递参数方式】
      * @param  businessIds 业务IDS
@@ -55,7 +54,6 @@ public interface FileBusinessFeign {
      */
     @PostMapping("file-feign/find-in-business-ids")
     List<FileVO> findInBusinessIds(@RequestBody List<Long> businessIds);
-
 
     /**
      * @Description 删除业务相关附件
@@ -78,6 +76,5 @@ public interface FileBusinessFeign {
      */
     @DeleteMapping("file-feign/clear-file-id/{id}")
     Boolean clearFileById(@PathVariable("id") Long id);
-
 
 }

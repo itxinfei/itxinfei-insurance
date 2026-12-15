@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class InsuranceApproveDetailServiceImpl extends ServiceImpl<InsuranceApproveDetailMapper, InsuranceApproveDetail> implements IInsuranceApproveDetailService {
 
-
     /***
     * @description 保批信息多条件组合
     * @param insuranceApproveDetailVO 保批信息

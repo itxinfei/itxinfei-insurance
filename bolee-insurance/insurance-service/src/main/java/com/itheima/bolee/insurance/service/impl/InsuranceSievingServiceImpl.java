@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class InsuranceSievingServiceImpl extends ServiceImpl<InsuranceSievingMapper, InsuranceSieving> implements IInsuranceSievingService {
 
-
     /***
     * @description 初筛结果多条件组合
     * @param insuranceSievingVO 初筛结果

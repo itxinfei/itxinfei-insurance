@@ -9,5 +9,4 @@ import com.itheima.bolee.points.pojo.Duv;
  */
 public interface IDuvService extends IService<Duv> {
 
-
 }

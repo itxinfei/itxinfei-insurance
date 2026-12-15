@@ -49,7 +49,6 @@ public class InsurancePlanServiceImpl extends ServiceImpl<InsurancePlanMapper, I
     @Autowired
     IdentifierGenerator identifierGenerator;
 
-
     /***
     * @description 保险方案多条件组合
     * @param insurancePlanVO 保险方案

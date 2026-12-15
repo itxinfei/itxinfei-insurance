@@ -35,7 +35,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class WorryFreeRiskItemServiceImpl extends ServiceImpl<WorryFreeRiskItemMapper, WorryFreeRiskItem> implements IWorryFreeRiskItemService {
 
-
     /***
     * @description 多条件组合
     * @param worryFreeRiskItemVO 

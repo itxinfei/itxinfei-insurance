@@ -12,7 +12,6 @@ import java.util.List;
  */
 public interface InsureProcessHandler {
 
-
     /***
      * @description 投保对象信息
      * @param insuranceId 保险产品Id
@@ -67,7 +66,6 @@ public interface InsureProcessHandler {
      * @return: Boolean
      */
     Boolean checkPrice(InsurancePlanVO insurancePlanVO,List<InsuranceCoefficentVO> insuranceCoefficentVOs, BigDecimal price);
-
 
     /**
      * @description 保障：保险必填参数检测
@@ -167,7 +165,6 @@ public interface InsureProcessHandler {
      * @return 总周期
      */
     Integer SafeguardPeriods(List<InsuranceCoefficentVO> coefficentVOs);
-
 
     /***
      * @description 犹豫期截止时间、等待期期截止时间、保障截止时间

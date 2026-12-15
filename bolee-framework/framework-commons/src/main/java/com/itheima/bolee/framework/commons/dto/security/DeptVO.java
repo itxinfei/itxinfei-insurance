@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.dto.security;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -31,30 +30,22 @@ public class DeptVO extends BaseVO {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "父部门编号")
-    private String parentDeptNo;
+        private String parentDeptNo;
 
-    @ApiModelProperty(value = "部门编号")
-    private String deptNo;
+        private String deptNo;
 
-    @ApiModelProperty(value = "部门名称")
-    private String deptName;
+        private String deptName;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "负责人Id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long leaderId;
 
-    @ApiModelProperty(value = "TREE结构：选中部门No")
-    private String[] checkedDeptNos;
+        private String[] checkedDeptNos;
 
-    @ApiModelProperty(value = "角色查询部门：部门对应角色id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long roleId;
 
-    @ApiModelProperty(value = "部门No")
-    private String companyNo;
+        private String companyNo;
 
 }

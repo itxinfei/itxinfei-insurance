@@ -56,7 +56,6 @@ public class WorryFreeConstant {
      */
     public static final String RISK_TYPE_SERIOUS = "serious";
 
-
     /**
      * 风险项类型
      */
@@ -87,7 +86,6 @@ public class WorryFreeConstant {
      */
     public static final String CATEGORY_NO_MEDICAL = "100001001000000";
 
-
     /**
      * 重疾分类编号
      */
@@ -97,8 +95,6 @@ public class WorryFreeConstant {
      * 意外分类编号
      */
     public static final String CATEGORY_NO_ACCIDENT = "100001003000000";
-
-
 
     /**
      * 获取所有的风险项类型

@@ -12,7 +12,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class CommonPayHystrix implements CommonPayFeign {
 
-
     @Override
     public String queryQrCode(TradeVO tradeVO) {
         return null;

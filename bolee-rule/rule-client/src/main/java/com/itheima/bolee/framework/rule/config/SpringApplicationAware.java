@@ -27,7 +27,6 @@ public class SpringApplicationAware implements ApplicationContextAware {
         ctx = applicationContext;
     }
 
-
     /**
      * 获取上下文中的内容
      * @return

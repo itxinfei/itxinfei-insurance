@@ -63,5 +63,4 @@ public interface IInsuranceCoefficentService extends IService<InsuranceCoefficen
      */
     List<InsuranceCoefficentVO> findListByIdsAndInsuranceId(List<Long> insuranceCoefficentIds,Long insuranceId );
 
-
 }

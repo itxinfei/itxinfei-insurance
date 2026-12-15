@@ -36,5 +36,4 @@ public interface SmsTemplateAdapter {
      */
     SmsTemplateVO querySmsTemplate(SmsTemplateVO smsTemplateVO);
 
-
 }

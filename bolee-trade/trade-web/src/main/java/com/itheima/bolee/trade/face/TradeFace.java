@@ -11,7 +11,6 @@ import java.util.List;
  */
 public interface TradeFace {
 
-
     /***
      * @description 按交易状态查询最近10分钟内交易单
      * @param tradeState

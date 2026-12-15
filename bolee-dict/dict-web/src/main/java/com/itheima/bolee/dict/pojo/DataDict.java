@@ -2,8 +2,6 @@ package com.itheima.bolee.dict.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_data_dict")
-@ApiModel(value="DataDict对象", description="数据字典表")
 public class DataDict extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -30,17 +27,12 @@ public class DataDict extends BasePojo {
         this.discription = discription;
     }
 
-    @ApiModelProperty(value = "父key")
-    private String parentKey;
+        private String parentKey;
 
-    @ApiModelProperty(value = "数据字典KEY")
-    private String dataKey;
+        private String dataKey;
 
-    @ApiModelProperty(value = "值")
-    private String dataValue;
+        private String dataValue;
 
-    @ApiModelProperty(value = "描述")
-    private String discription;
-
+        private String discription;
 
 }

@@ -9,7 +9,7 @@ import com.itheima.bolee.framework.rule.runtime.service.KnowledgeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,8 +23,6 @@ import java.util.Map;
  */
 @Service
 public class RuleTemplate {
-
-
 
     /**
      * 获取知识库里的包

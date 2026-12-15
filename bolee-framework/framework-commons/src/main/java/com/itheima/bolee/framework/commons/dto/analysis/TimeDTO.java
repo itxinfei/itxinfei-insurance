@@ -16,7 +16,6 @@ import java.time.format.DateTimeFormatter;
 @Data
 public class TimeDTO {
 
-
     /**
      * 目标日期：LocalDate
      */
@@ -46,7 +45,6 @@ public class TimeDTO {
      * 目标日期结束时间
      */
     private LocalDateTime endTime;
-
 
     /**
      * 获取日志格式化

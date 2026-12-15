@@ -61,7 +61,6 @@ public class WenXinConfgInit implements ApplicationContextAware {
         return new TokenManage();
     }
 
-
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
         TotalChain totalChain = applicationContext.getBean(TotalChain.class);

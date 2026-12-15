@@ -264,8 +264,6 @@ public class WarrantyServiceImpl extends ServiceImpl<WarrantyMapper, Warranty> i
         }
     }
 
-
-
     @Override
     @Cacheable(value = WarrantyCacheConstant.BASIC, key = "#warrantyId")
     public WarrantyVO findById(String warrantyId) {

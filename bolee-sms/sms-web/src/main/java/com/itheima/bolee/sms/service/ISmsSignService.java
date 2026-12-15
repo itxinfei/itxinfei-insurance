@@ -49,7 +49,6 @@ public interface ISmsSignService extends IService<SmsSign> {
      */
     SmsSignVO disableEnable(SmsSignVO smsSignVO);
 
-
     /***
      * @description 查询签名审核状态
      * @param smsSignVO 签名

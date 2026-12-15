@@ -14,7 +14,6 @@ import java.util.List;
 @Component
 public class DataDictHystrix implements DataDictFeign {
 
-
     @Override
     public List<DataDictVO> findDataDictVOByParentKey(String parentKey) {
         return null;

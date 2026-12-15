@@ -33,7 +33,6 @@ public class TotalChain implements QuestionService{
         chains.add(questionService);
     }
 
-
     /**
      * 总链路的向文心一眼的调用流程
      * @param params

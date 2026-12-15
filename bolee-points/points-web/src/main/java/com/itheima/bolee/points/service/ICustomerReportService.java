@@ -16,7 +16,6 @@ import java.util.List;
  */
 public interface ICustomerReportService {
 
-
     /**
      * 计划任务：日新增用户数
      * @param reportTime 统计时间

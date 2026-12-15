@@ -49,7 +49,6 @@ public class InsuranceTopServiceImpl extends ServiceImpl<InsuranceTopMapper, Ins
     @Autowired
     private IInsurancePlanService insurancePlanService;
 
-
     @Autowired
     private IWarrantyService iWarrantyService;
 
@@ -212,7 +211,6 @@ public class InsuranceTopServiceImpl extends ServiceImpl<InsuranceTopMapper, Ins
             throw new ProjectException(InsuranceTopEnum.LIST_FAIL);
         }
     }
-
 
     /**
      * 查询保险销售top榜内容

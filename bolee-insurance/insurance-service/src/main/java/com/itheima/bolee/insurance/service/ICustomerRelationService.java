@@ -64,7 +64,6 @@ public interface ICustomerRelationService extends IService<CustomerRelation> {
      */
     List<CustomerRelationVO> findList(CustomerRelationVO customerRelationVO);
 
-
     /**
      * @description 多条件查询客户关系表列表
      * @param customerRelationVO 查询条件

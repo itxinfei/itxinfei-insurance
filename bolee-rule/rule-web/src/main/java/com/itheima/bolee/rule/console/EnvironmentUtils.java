@@ -22,7 +22,6 @@ import org.springframework.context.ApplicationContext;
 import com.itheima.bolee.framework.rule.Utils;
 import com.itheima.bolee.rule.console.servlet.RequestContext;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年1月6日

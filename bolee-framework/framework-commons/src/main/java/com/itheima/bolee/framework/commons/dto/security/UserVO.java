@@ -4,14 +4,13 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
 import com.itheima.bolee.framework.commons.validation.Create;
 import com.itheima.bolee.framework.commons.validation.Update;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
-import javax.validation.constraints.Max;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotNull;
 import java.util.Set;
 
 /**
@@ -50,68 +49,47 @@ public class UserVO extends BaseVO {
         this.onlyAuthenticate = onlyAuthenticate;
     }
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "用户账号")
-    private String username;
+        private String username;
 
-    @ApiModelProperty(value = "密码")
-    private String password;
+        private String password;
 
-    @ApiModelProperty(value = "用户昵称")
-    private String nickName;
+        private String nickName;
 
-    @ApiModelProperty(value = "用户邮箱")
-    private String email;
+        private String email;
 
-    @ApiModelProperty(value = "客户端")
-    private String clientId;
+        private String clientId;
 
-    @ApiModelProperty(value = "真实姓名")
-    private String realName;
+        private String realName;
 
-    @ApiModelProperty(value = "手机号码")
-    private String mobile;
+        private String mobile;
 
-    @ApiModelProperty(value = "用户性别（0男 1女 2未知）")
-    private String sex;
+        private String sex;
 
-    @ApiModelProperty(value = "备注")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "三方openId")
-    private String openId;
+        private String openId;
 
-    @ApiModelProperty(value = "查询用户：用户角色主键集合")
-    private Set<String>  roleVOIds;
+        private Set<String>  roleVOIds;
 
-    @ApiModelProperty(value = "查询用户：所属部门职位")
-    private Set<DeptPostUserVO>  deptPostUserVOs;
+        private Set<DeptPostUserVO>  deptPostUserVOs;
 
-    @ApiModelProperty(value = "构建令牌：用户角色标识")
-    private Set<String> roleLabels;
+        private Set<String> roleLabels;
 
-    @ApiModelProperty(value = "构建令牌：用户权限路径")
-    private Set<String> resourceRequestPaths;
+        private Set<String> resourceRequestPaths;
 
-    @ApiModelProperty(value = "用户令牌")
-    private String userToken;
+        private String userToken;
 
-    @ApiModelProperty(value = "数据权限")
-    private DataSecurityVO dataSecurityVO;
+        private DataSecurityVO dataSecurityVO;
 
-    @ApiModelProperty(value = "部门编号【查询关联】")
-    private String deptNo;
+        private String deptNo;
 
-    @ApiModelProperty(value = "职位编号【查询关联】")
-    private String postNo;
+        private String postNo;
 
-    @ApiModelProperty(value = "角色主键【查询关联】")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long roleId;
 
-    @ApiModelProperty(value = "只做请求认证,客户只需请求认证，员工除请求认证，还需访问授权")
-    private Boolean onlyAuthenticate ;
+        private Boolean onlyAuthenticate ;
 
 }

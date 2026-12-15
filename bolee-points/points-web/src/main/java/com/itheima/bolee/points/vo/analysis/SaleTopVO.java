@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +22,6 @@ import java.time.LocalDate;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="SaleTopVO投保顶部对象", description="统计分析:投保顶部对象")
 public class SaleTopVO {
 
     @Builder
@@ -40,29 +37,24 @@ public class SaleTopVO {
     /**
      * 投保总保费
      */
-    @ApiModelProperty(value = "投保总保费")
-    private BigDecimal totalInsurance= BigDecimal.ZERO;
+        private BigDecimal totalInsurance= BigDecimal.ZERO;
 
     /**
      * 投保总保单
      */
-    @ApiModelProperty(value = "投保总保单")
-    private Long totalInsuranceNum=0L;
+        private Long totalInsuranceNum=0L;
 
     /**
      * 投保件均保费
      */
-    @ApiModelProperty(value = "投保件均保费")
-    private BigDecimal insuranceAvgMoney= BigDecimal.ZERO;
+        private BigDecimal insuranceAvgMoney= BigDecimal.ZERO;
 
     /**
      * 投保人均保费
      */
-    @ApiModelProperty(value = "投保人均保费")
-    private BigDecimal insuranceAvgPerson= BigDecimal.ZERO;
+        private BigDecimal insuranceAvgPerson= BigDecimal.ZERO;
 
-    @ApiModelProperty(value = "统计时间")
-    @JsonDeserialize(using = LocalDateDeserializer.class)
+        @JsonDeserialize(using = LocalDateDeserializer.class)
     @JsonSerialize(using = LocalDateSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd")

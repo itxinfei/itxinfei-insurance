@@ -1,7 +1,5 @@
 package com.itheima.bolee.points.vo.table;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,7 +16,6 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value = "StackingIndexVO对象", description = "统计分析:堆叠元素VO类")
 public class StackingIndexVO {
 
     @Builder
@@ -27,9 +24,7 @@ public class StackingIndexVO {
         this.name=name;
     }
 
-    @ApiModelProperty(value = "元素名称")
-    private String name;
+        private String name;
 
-    @ApiModelProperty(value = "元素值")
-    private List<Long> data;
+        private List<Long> data;
 }

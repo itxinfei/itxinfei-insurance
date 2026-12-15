@@ -4,14 +4,14 @@ import com.itheima.bolee.framework.commons.constant.security.OauthCacheConstant;
 import com.itheima.bolee.framework.commons.properties.SecurityConfigProperties;
 import com.itheima.bolee.framework.commons.constant.security.OauthConstant;
 import com.itheima.bolee.security.handler.CacheTokenHandler;
+import com.itheima.bolee.security.token.RefreshToken;
 import com.itheima.bolee.framework.commons.dto.security.DataSecurityVO;
 import com.itheima.bolee.framework.commons.dto.security.UserVO;
 import org.redisson.api.RBucket;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.security.oauth2.common.OAuth2AccessToken;
-import org.springframework.security.oauth2.common.OAuth2RefreshToken;
+import com.itheima.bolee.security.token.AccessToken;
 import org.springframework.stereotype.Component;
 
 import java.util.Set;
@@ -32,7 +32,7 @@ public class CacheTokenHandlerImpl implements CacheTokenHandler {
     SecurityConfigProperties securityConfigProperties;
 
     @Override
-    public UserVO cacheToken(OAuth2AccessToken oAuth2AccessToken){
+    public UserVO cacheToken(AccessToken oAuth2AccessToken){
         //登录成功后获得oAuth2AccessToken中增强信息
         Long id = Long.valueOf(oAuth2AccessToken.getAdditionalInformation().get(OauthConstant.USER_ID_KEY).toString());
         String userToken =String.valueOf(oAuth2AccessToken.getAdditionalInformation().get(OauthConstant.JTI_KEY));
@@ -55,7 +55,7 @@ public class CacheTokenHandlerImpl implements CacheTokenHandler {
         long accessTokenExpiresIn = Long.valueOf(oAuth2AccessToken.getAdditionalInformation().get(OauthConstant.EXPIRES_IN_KEY).toString());
         accessTokenBucket.set(accessToken,accessTokenExpiresIn, TimeUnit.SECONDS);
         //设置refreshToken到redis，获得时使用userToken获取
-        OAuth2RefreshToken oAuth2RefreshToken = oAuth2AccessToken.getRefreshToken();
+        RefreshToken oAuth2RefreshToken = oAuth2AccessToken.getRefreshToken();
         String refreshToken = oAuth2RefreshToken.getValue();
         long refreshTokenExpiresIn = securityConfigProperties.getRefreshTokenValiditySeconds();
         RBucket<String> refreshTokenBucket = redissonClient.getBucket(OauthCacheConstant.REFRESH_TOKEN + userToken);

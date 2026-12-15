@@ -6,8 +6,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +22,6 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="SaleReportDTO对象", description="销售报表DTO")
 public class SaleReportDTO implements Serializable {
 
     @Builder
@@ -38,23 +35,17 @@ public class SaleReportDTO implements Serializable {
         this.reportTime = reportTime;
     }
 
-    @ApiModelProperty(value = "日投保总额度")
-    private BigDecimal totalAmountDay;
+        private BigDecimal totalAmountDay;
 
-    @ApiModelProperty(value = "日投保件均额度")
-    private BigDecimal avgPieceAmountDay;
+        private BigDecimal avgPieceAmountDay;
 
-    @ApiModelProperty(value = "日投保人均额度")
-    private BigDecimal avgPersonAmountDay;
+        private BigDecimal avgPersonAmountDay;
 
-    @ApiModelProperty(value = "日总合同数")
-    private Long totalWarrantyDay;
+        private Long totalWarrantyDay;
 
-    @ApiModelProperty(value = "投保人数")
-    private Long persons;
+        private Long persons;
 
-    @ApiModelProperty(value = "统计时间")
-    @JsonDeserialize(using = LocalDateDeserializer.class)
+        @JsonDeserialize(using = LocalDateDeserializer.class)
     @JsonSerialize(using = LocalDateSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd")

@@ -16,7 +16,6 @@ import java.util.List;
 @Component
 public class WarrantyHystrix implements WarrantyFeign {
 
-
     @Override
     public Boolean cleanWarranty(String warrantyNo) {
         return null;
@@ -31,6 +30,5 @@ public class WarrantyHystrix implements WarrantyFeign {
     public Boolean syncPayment(String orderNo, String tradeState) {
         return null;
     }
-
 
 }

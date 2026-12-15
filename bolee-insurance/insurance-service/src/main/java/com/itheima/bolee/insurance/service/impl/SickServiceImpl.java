@@ -49,7 +49,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * @Description：疾病表服务实现类
@@ -75,7 +75,6 @@ public class SickServiceImpl extends ServiceImpl<SickMapper, Sick> implements IS
 
     @Autowired
     private IInsuranceSievingService insuranceSievingService;
-
 
     /***
     * @description 疾病表多条件组合
@@ -321,7 +320,6 @@ public class SickServiceImpl extends ServiceImpl<SickMapper, Sick> implements IS
             throw new ProjectException(SickEnum.SICK_TYPE_FAIL);
         }
     }
-
 
     /**
      * 提交答案

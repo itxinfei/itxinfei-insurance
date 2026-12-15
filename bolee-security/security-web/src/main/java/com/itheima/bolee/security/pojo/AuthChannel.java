@@ -2,8 +2,6 @@ package com.itheima.bolee.security.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @TableName("tab_auth_channel")
-@ApiModel(value="AuthChannel对象", description="三方渠道")
 public class AuthChannel extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -34,28 +31,20 @@ public class AuthChannel extends BasePojo {
         this.domain = domain;
     }
 
-    @ApiModelProperty(value = "通道名称")
-    private String channelName;
+        private String channelName;
 
-    @ApiModelProperty(value = "通道唯一标记")
-    private String channelLabel;
+        private String channelLabel;
 
-    @ApiModelProperty(value = "商户appid")
-    private String appId;
+        private String appId;
 
-    @ApiModelProperty(value = "企业三方app秘钥")
-    private String appSecret;
+        private String appSecret;
 
-    @ApiModelProperty(value = "其他配置")
-    private String otherConfig;
+        private String otherConfig;
 
-    @ApiModelProperty(value = "商户编号")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "请求域名")
-    private String domain;
+        private String domain;
 
-    @ApiModelProperty(value = "回调地址")
-    private String notifyUrl;
+        private String notifyUrl;
 
 }

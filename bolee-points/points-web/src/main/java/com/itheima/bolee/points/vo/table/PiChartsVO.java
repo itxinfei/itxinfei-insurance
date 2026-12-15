@@ -1,7 +1,5 @@
 package com.itheima.bolee.points.vo.table;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +15,6 @@ import java.math.BigDecimal;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value = "PiGraphVO对象", description = "统计分析:饼图VO类")
 public class PiChartsVO {
 
     @Builder
@@ -26,9 +23,7 @@ public class PiChartsVO {
         this.name=name;
     }
 
-    @ApiModelProperty(value = "分块比例")
-    private BigDecimal value;
+        private BigDecimal value;
 
-    @ApiModelProperty(value = "分块名")
-    private String name;
+        private String name;
 }

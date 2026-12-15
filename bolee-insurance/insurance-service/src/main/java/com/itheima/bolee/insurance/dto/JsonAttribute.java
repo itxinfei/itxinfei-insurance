@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -15,7 +13,6 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="json属性对象", description="json属性对象")
 public class JsonAttribute implements Serializable {
 
     @Builder
@@ -24,16 +21,12 @@ public class JsonAttribute implements Serializable {
         this.val = val;
     }
 
-    @ApiModelProperty(value = "名称")
-    private String name;
+        private String name;
 
-    @ApiModelProperty(value = "值")
-    private String val;
+        private String val;
 
-    @ApiModelProperty(value = "单位")
-    private String unit;
+        private String unit;
 
-    @ApiModelProperty(value = "计算值：通常用于投入周期时长，保障时长计算")
-    private String calculatedVal;
+        private String calculatedVal;
 
 }

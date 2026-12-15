@@ -14,8 +14,8 @@ import com.itheima.bolee.framework.commons.dto.security.UserVO;
 import com.itheima.bolee.framework.commons.dto.security.UsernameVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.oauth2.common.OAuth2AccessToken;
-import org.springframework.security.oauth2.provider.endpoint.TokenEndpoint;
+import com.itheima.bolee.security.token.AccessToken;
+import com.itheima.bolee.security.token.TokenEndpointCompat;
 import org.springframework.stereotype.Component;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 
@@ -31,7 +31,7 @@ import java.util.Map;
 public class UsernameLoginAuthHandlerImpl implements LoginAuthHandler {
 
     @Autowired
-    TokenEndpoint tokenEndpoint;
+    TokenEndpointCompat tokenEndpoint;
 
     @Autowired
     CacheTokenHandler cacheTokenHandler;
@@ -60,7 +60,7 @@ public class UsernameLoginAuthHandlerImpl implements LoginAuthHandler {
             .build();
         username = JSONObject.toJSONString(usernameVO);
         parameters.put(OauthConstant.USER_NAME_KEY,username);
-        OAuth2AccessToken oAuth2AccessToken = tokenEndpoint.postAccessToken(principal, parameters).getBody();
+        AccessToken oAuth2AccessToken = tokenEndpoint.postAccessToken(principal, parameters).getBody();
         return cacheTokenHandler.cacheToken(oAuth2AccessToken);
     }
 

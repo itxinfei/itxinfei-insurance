@@ -2,8 +2,6 @@ package com.itheima.bolee.sms.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_sms_channel")
-@ApiModel(value="SmsChannel对象", description="短信渠道")
 public class SmsChannel extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -38,34 +35,24 @@ public class SmsChannel extends BasePojo {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "通道名称")
-    private String channelName;
+        private String channelName;
 
-    @ApiModelProperty(value = "通道唯一标记")
-    private String channelLabel;
+        private String channelLabel;
 
-    @ApiModelProperty(value = "通道类型，1：文字，2：语音，3：推送")
-    private String channelType;
+        private String channelType;
 
-    @ApiModelProperty(value = "域名")
-    private String domain;
+        private String domain;
 
-    @ApiModelProperty(value = "秘钥id")
-    private String accessKeyId;
+        private String accessKeyId;
 
-    @ApiModelProperty(value = "秘钥值")
-    private String accessKeySecret;
+        private String accessKeySecret;
 
-    @ApiModelProperty(value = "其他配置")
-    private String otherConfig;
+        private String otherConfig;
 
-    @ApiModelProperty(value = "优先级")
-    private String level;
+        private String level;
 
-    @ApiModelProperty(value = "说明")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
 }

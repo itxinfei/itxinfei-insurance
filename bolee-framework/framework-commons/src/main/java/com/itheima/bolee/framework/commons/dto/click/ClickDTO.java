@@ -1,6 +1,5 @@
 package com.itheima.bolee.framework.commons.dto.click;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
@@ -13,43 +12,30 @@ import lombok.Data;
 @Data
 public class ClickDTO {
 
-    @ApiModelProperty(value = "请求id")
-    private String requestId;
+        private String requestId;
 
-    @ApiModelProperty(value = "域名")
-    private String host;
+        private String host;
 
-    @ApiModelProperty(value = "ip地址")
-    private String hostAddress;
+        private String hostAddress;
 
-    @ApiModelProperty(value = "请求路径")
-    private String requestUri;
+        private String requestUri;
 
-    @ApiModelProperty(value = "请求方式")
-    private String requestMethod;
+        private String requestMethod;
 
-    @ApiModelProperty(value = "请求body")
-    private String requesBody;
+        private String requesBody;
 
-    @ApiModelProperty(value = "应答body")
-    private String responseBody;
+        private String responseBody;
 
-    @ApiModelProperty(value = "应答code")
-    private String responseCode;
+        private String responseCode;
 
-    @ApiModelProperty(value = "应答msg")
-    private String responseMsg;
+        private String responseMsg;
 
-    @ApiModelProperty(value = "用户")
-    private Long userId;
+        private Long userId;
 
-    @ApiModelProperty(value = "用户名称")
-    private String userName;
+        private String userName;
 
-    @ApiModelProperty(value = "设备号")
-    private String deviceNumber;
+        private String deviceNumber;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNO;
+        private String companyNO;
 
 }

@@ -78,8 +78,6 @@ public class RuleServiceImpl implements IRuleService {
     @Autowired
     private IWorryFreeSafeguardQuotaService safeguardQuotaService;
 
-
-
     /**
      * 获取投保人信息
      * @param worryFreeCustomerInfoVO
@@ -171,7 +169,6 @@ public class RuleServiceImpl implements IRuleService {
         riskItemService.cleanCustomerHistry(id);
         safeguardQuotaService.cleanCustomerHistry(id);
     }
-
 
     /**
      * 提交问卷信息到规则引擎
@@ -265,7 +262,6 @@ public class RuleServiceImpl implements IRuleService {
         applicantInfo.setMedicalScore(0);
         return objectToMap(applicantInfo);
     }
-
 
     /**
      * 将Object对象里面的属性和值转化成Map对象
@@ -375,7 +371,6 @@ public class RuleServiceImpl implements IRuleService {
             e.printStackTrace();
         }
     }
-
 
     /**
      * ApplicantInfo

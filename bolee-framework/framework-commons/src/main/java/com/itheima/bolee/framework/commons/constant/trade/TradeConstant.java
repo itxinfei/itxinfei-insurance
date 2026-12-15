@@ -58,7 +58,6 @@ public class TradeConstant {
     //免单
     public static final String TRADE_CHANNEL_CREDIT_PAY = "CREDIT_PAY";
 
-
     //【平台:交易状态】
     //WAIT：待支付(交易创建，等待买家付款)
     public static final String TRADE_WAIT ="0";

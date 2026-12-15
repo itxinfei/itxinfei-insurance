@@ -13,5 +13,4 @@ import org.springframework.stereotype.Service;
 @Service
 public class DauRangeServiceImpl extends ServiceImpl<DauRangeMapper, DauRange> implements IDauRangeService {
 
-
 }

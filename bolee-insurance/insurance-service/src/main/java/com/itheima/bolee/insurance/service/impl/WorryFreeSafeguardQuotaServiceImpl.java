@@ -35,7 +35,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class WorryFreeSafeguardQuotaServiceImpl extends ServiceImpl<WorryFreeSafeguardQuotaMapper, WorryFreeSafeguardQuota> implements IWorryFreeSafeguardQuotaService {
 
-
     /***
      * @description 省心配流程保障配额记录多条件组合
      * @param worryFreeSafeguardQuotaVO 省心配流程保障配额记录

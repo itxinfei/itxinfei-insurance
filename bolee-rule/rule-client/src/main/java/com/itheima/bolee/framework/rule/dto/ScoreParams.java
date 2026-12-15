@@ -14,14 +14,12 @@ public class ScoreParams {
     @Label("得分")
     private String score;
 
-
     public ScoreParams() {
     }
 
     public ScoreParams(String score) {
         this.score = score;
     }
-
 
     public String getScore() {
         return score;

@@ -18,7 +18,6 @@ package com.itheima.bolee.framework.rule.model.flow;
 import com.itheima.bolee.framework.rule.model.flow.ins.FlowContext;
 import com.itheima.bolee.framework.rule.model.flow.ins.FlowInstance;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年2月28日

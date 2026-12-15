@@ -36,7 +36,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class PlanEarningsServiceImpl extends ServiceImpl<PlanEarningsMapper, PlanEarnings> implements IPlanEarningsService {
 
-
     /***
     * @description 方案给付多条件组合
     * @param planEarningsVO 方案给付

@@ -77,7 +77,6 @@ public class BeanConv {
         }
     }
 
-
     /**
      * 分页对象复制
      * @param source      源对象
@@ -124,7 +123,6 @@ public class BeanConv {
             return null;
         }
     }
-
 
     /***
      * @description 复制List

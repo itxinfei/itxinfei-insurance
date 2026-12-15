@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +22,6 @@ import com.itheima.bolee.framework.commons.dto.file.FileVO;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="Banner对象", description="")
 public class BannerVO extends BaseVO {
 
     @Builder
@@ -36,18 +33,13 @@ public class BannerVO extends BaseVO {
         this.bannerType=bannerType;
     }
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "调整路径")
-    private String url;
+        private String url;
 
-    @ApiModelProperty(value = "文件VO对象")
-    private List<FileVO> fileVOs;
+        private List<FileVO> fileVOs;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "导航类型（0首页 1推荐）")
-    private String bannerType;
+        private String bannerType;
 }

@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -20,14 +18,11 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode
-@ApiModel(value = "MyWarrantyInfoVO对象", description = "我的tab页：各保险数量以及我的保单数量")
 public class MyWarrantyInfoVO implements Serializable {
 
-    @ApiModelProperty(value = "保障类型")
-    private List<MyWarrantyInfoItemVO> data;
+        private List<MyWarrantyInfoItemVO> data;
 
-    @ApiModelProperty(value = "总数")
-    private Integer nums;
+        private Integer nums;
 
     @Builder
     public MyWarrantyInfoVO(List<MyWarrantyInfoItemVO> data, Integer nums) {

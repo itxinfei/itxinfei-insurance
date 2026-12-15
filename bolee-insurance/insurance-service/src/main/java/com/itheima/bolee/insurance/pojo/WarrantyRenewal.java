@@ -5,8 +5,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.time.LocalDateTime;
 import java.util.Date;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,7 +17,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_warranty_renewal")
-@ApiModel(value="WarrantyRenewal对象", description="合同续期")
 public class WarrantyRenewal extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -34,20 +31,14 @@ public class WarrantyRenewal extends BasePojo {
         this.companyNo=companyNo;
     }
 
-    @ApiModelProperty(value = "保单编号")
-    private String warrantyNo;
+        private String warrantyNo;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "保障起始时间")
-    private LocalDateTime safeguardStartTime;
+        private LocalDateTime safeguardStartTime;
 
-    @ApiModelProperty(value = "保障截止时间")
-    private LocalDateTime safeguardEndTime;
+        private LocalDateTime safeguardEndTime;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
-
+        private String companyNo;
 
 }

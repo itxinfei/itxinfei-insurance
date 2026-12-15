@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="InsuranceTop对象", description="人气保险")
 public class InsuranceTopVO extends BaseVO {
 
     @Builder
@@ -39,37 +36,26 @@ public class InsuranceTopVO extends BaseVO {
         this.salesVolume=salesVolume;
     }
 
-    @ApiModelProperty(value = "保险ID")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long insuranceId;
 
-    @ApiModelProperty(value = "保险名称")
-    private String insuranceName;
+        private String insuranceName;
 
-    @ApiModelProperty(value = "分类编号")
-    private String categoryNo;
+        private String categoryNo;
 
-    @ApiModelProperty(value = "保障类型： 1推荐分类  2产品分类 ")
-    private String categoryType;
+        private String categoryType;
 
-    @ApiModelProperty(value = "分类名称")
-    private String categoryName;
+        private String categoryName;
 
-    @ApiModelProperty(value = "方案ID")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long palnId;
 
-    @ApiModelProperty(value = "默认定价")
-    private BigDecimal price;
+        private BigDecimal price;
 
-    @ApiModelProperty(value = "默认定价单位：y/d,y/m,y/y")
-    private String priceUnit;
+        private String priceUnit;
 
-    @ApiModelProperty(value = "销量")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long salesVolume;
 
-
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 }

@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class AppPayHystrix implements AppPayFeign {
 
-
     @Override
     public TradeVO appTrade(TradeVO tradeVO) {
         return null;

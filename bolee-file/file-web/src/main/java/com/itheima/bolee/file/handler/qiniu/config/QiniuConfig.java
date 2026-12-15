@@ -71,8 +71,6 @@ public class QiniuConfig {
         return bucketManager;
     }
 
-
-
     /**
      * <p>
      *     七牛服务区域标识

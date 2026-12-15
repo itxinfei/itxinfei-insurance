@@ -36,5 +36,4 @@ public interface SmsSignAdapter {
      */
     SmsSignVO querySmsSign(SmsSignVO smsSign);
 
-
 }

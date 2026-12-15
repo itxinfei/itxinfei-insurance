@@ -13,5 +13,4 @@ public interface Verifier {
 
     boolean verify(byte[] data,byte[] signature);
 
-
 }

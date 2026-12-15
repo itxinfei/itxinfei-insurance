@@ -6,7 +6,6 @@ import java.io.IOException;
 
 public interface Encryptor {
 
-
     /***
      * @description 加密body体消息的方法
      * @param body 请求消息体

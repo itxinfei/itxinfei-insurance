@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -21,7 +19,6 @@ import java.util.Map;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value = "SelfSelection对象", description = "自选保险")
 public class SelfSelectionIndexVO extends BaseVO {
 
     @Builder
@@ -31,10 +28,7 @@ public class SelfSelectionIndexVO extends BaseVO {
         this.insurancePlanVO = insurancePlanVO;
     }
 
-    @ApiModelProperty(value = "自选保险列表")
-    private SelfSelectionVO selections;
+        private SelfSelectionVO selections;
 
-
-    @ApiModelProperty(value = "最便宜保险计划")
-    private InsurancePlanVO insurancePlanVO;
+        private InsurancePlanVO insurancePlanVO;
 }

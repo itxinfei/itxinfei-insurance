@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_browsing_history")
-@ApiModel(value="BrowsingHistory对象", description="浏览记录")
 public class BrowsingHistory extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -28,11 +25,8 @@ public class BrowsingHistory extends BasePojo {
         this.sortNo=sortNo;
     }
 
-    @ApiModelProperty(value = "保险ID")
-    private Long insuranceId;
+        private Long insuranceId;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

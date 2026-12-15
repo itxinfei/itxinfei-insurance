@@ -1,7 +1,6 @@
 
 package com.itheima.bolee.framework.commons.constant.basic;
 
-
 /**
  * @Description 静态变量
  */

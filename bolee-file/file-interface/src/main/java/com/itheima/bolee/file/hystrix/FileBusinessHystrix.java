@@ -14,7 +14,6 @@ import java.util.List;
 @Component
 public class FileBusinessHystrix implements FileBusinessFeign {
 
-
     @Override
     public List<FileVO> bindFile(FileVO fileVO) {
         return null;

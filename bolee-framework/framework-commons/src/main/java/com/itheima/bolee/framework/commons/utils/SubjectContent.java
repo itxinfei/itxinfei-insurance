@@ -11,7 +11,6 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class SubjectContent {
 
-
     /***
      * @description 创建线程局部userVO变量
      */
@@ -51,8 +50,6 @@ public class SubjectContent {
             return null;
         }
     };
-
-
 
     // 提供线程局部companyNo变量set方法
     public static void setCompanyNo(String companyNo) {

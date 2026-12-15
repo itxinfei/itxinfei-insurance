@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class FaceToFacePayHystrix implements FaceToFacePayFeign {
 
-
     @Override
     public TradeVO pay(TradeVO tradeVO) {
         return null;

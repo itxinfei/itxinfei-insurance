@@ -61,7 +61,6 @@ public interface UserFeign {
     @PostMapping(value = "user-feign/user-data-security")
     DataSecurityVO userDataSecurity(@RequestBody QueryDataSecurityVO queryDataSecurityVO);
 
-
     /***
      * @description 查询用户数据权限
      * @param userId 用户id

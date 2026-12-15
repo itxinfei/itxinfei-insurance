@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class WarrantyInsuredServiceImpl extends ServiceImpl<WarrantyInsuredMapper, WarrantyInsured> implements IWarrantyInsuredService {
 
-
     /***
     * @description 合同被保人多条件组合
     * @param warrantyInsuredVO 合同被保人

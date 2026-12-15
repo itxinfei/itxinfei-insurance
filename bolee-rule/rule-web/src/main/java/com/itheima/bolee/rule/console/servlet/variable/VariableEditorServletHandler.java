@@ -24,10 +24,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.fileupload.FileItem;
 import org.apache.commons.fileupload.disk.DiskFileItemFactory;
@@ -71,7 +71,7 @@ public class VariableEditorServletHandler extends RenderPageServletHandler {
 	public void importXml(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		DiskFileItemFactory factory = new DiskFileItemFactory();
 		ServletContext servletContext = req.getSession().getServletContext();
-		File repository = (File) servletContext.getAttribute("javax.servlet.context.tempdir");
+		File repository = (File) servletContext.getAttribute("jakarta.servlet.context.tempdir");
 		factory.setRepository(repository);
 		ServletFileUpload upload = new ServletFileUpload(factory);
 		InputStream inputStream=null;

@@ -8,14 +8,14 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.server.ServerWebExchange;
 
 /**
- * @ClassName SwaggerHeaderFilter.java
- * @Description  解决basepath路径不正确filter
+ * 解决转发后 basePath 不正确的问题（springdoc 文档路径为 /v3/api-docs）。
  */
 @Component
-public class SwaggerHeaderFilter extends AbstractGatewayFilterFactory {
+public class SwaggerHeaderFilter extends AbstractGatewayFilterFactory<Object> {
+
     private static final String HEADER_NAME = "X-Forwarded-Prefix";
 
-    private static final String URI = "/v2/api-docs";
+    private static final String URI = "/v3/api-docs";
 
     @Override
     public GatewayFilter apply(Object config) {

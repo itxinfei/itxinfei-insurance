@@ -158,7 +158,6 @@ public class DerbyPersistenceManager extends DbPersistenceManager {
                 Integer.decode(derbyStoragePageCacheSize).intValue();
     }
 
-
     /**
      * @see #setDerbyStoragePageReservedSpace
      * @return the page reserved space

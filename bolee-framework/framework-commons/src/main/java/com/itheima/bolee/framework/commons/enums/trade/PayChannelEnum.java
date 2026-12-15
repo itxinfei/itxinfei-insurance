@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.enums.trade;
 
 import com.itheima.bolee.framework.commons.enums.basic.IBaseEnum;
 
-
 /**
  * @ClassName PayChannelEnum.java
  * @Description 支付枚举类

@@ -13,7 +13,6 @@ import java.util.List;
  */
 public class CategoryHystrix implements CategoryFeign {
 
-
     @Override
     public List<CategoryReportVO> categoryList(CategoryReportVO categoryVO) {
         return null;

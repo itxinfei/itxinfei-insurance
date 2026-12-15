@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.dto.trade;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -36,35 +35,25 @@ public class RefundRecordVO extends BaseVO {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "交易系统订单号【对于三方来说：商户订单】")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long tradeOrderNo;
 
-    @ApiModelProperty(value = "业务系统订单号")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long productOrderNo;
 
-    @ApiModelProperty(value = "本次退款订单号")
-    private String refundNo;
+        private String refundNo;
 
-    @ApiModelProperty(value = "退款渠道【支付宝、微信、现金】")
-    private String tradeChannel;
+        private String tradeChannel;
 
-    @ApiModelProperty(value = "退款状态【成功：SUCCESS,进行中：SENDING】")
-    private String refundStatus;
+        private String refundStatus;
 
-    @ApiModelProperty(value = "返回编码")
-    private String refundCode;
+        private String refundCode;
 
-    @ApiModelProperty(value = "返回信息")
-    private String refundMsg;
+        private String refundMsg;
 
-    @ApiModelProperty(value = "备注【订单门店，桌台信息】")
-    private String memo;
+        private String memo;
 
-    @ApiModelProperty(value = "本次退款金额")
-    private BigDecimal refundAmount;
+        private BigDecimal refundAmount;
 
-    @ApiModelProperty(value = "商户号")
-    private String companyNo;
+        private String companyNo;
 }

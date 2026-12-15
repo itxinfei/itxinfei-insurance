@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,7 +16,6 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_worry_free_insurance_match")
-@ApiModel(value="WorryFreeInsuranceMatch对象", description="省心配保险推荐记录")
 public class WorryFreeInsuranceMatch extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -38,34 +35,23 @@ public class WorryFreeInsuranceMatch extends BasePojo {
         this.price = price;
     }
 
-    @ApiModelProperty(value = "风险类型（意外：accident 医疗：medical 重疾：serious 身故：die 用户标签：person_title）")
-    private String type;
+        private String type;
 
-    @ApiModelProperty(value = "保费")
-    private BigDecimal price;
+        private BigDecimal price;
 
-    @ApiModelProperty(value = "保险id")
-    private String insuranceId;
-    @ApiModelProperty(value = "保险json")
-    private String insuranceJson;
+        private String insuranceId;
+        private String insuranceJson;
 
-    @ApiModelProperty(value = "保险方案")
-    private String insurancePlan;
+        private String insurancePlan;
 
-    @ApiModelProperty(value = "分配的保额")
-    private Long amount;
+        private Long amount;
 
-    @ApiModelProperty(value = "解决方案")
-    private String solution;
+        private String solution;
 
-    @ApiModelProperty(value = "方案建议")
-    private String planSuggest;
+        private String planSuggest;
 
-    @ApiModelProperty(value = "用户id")
-    private Long customerId;
+        private Long customerId;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

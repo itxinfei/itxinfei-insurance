@@ -1,7 +1,6 @@
 package com.itheima.bolee.trade.web;
 
 import com.itheima.bolee.trade.handler.PayNotifyHandler;
-import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
@@ -10,7 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * @ClassName AliPayNotifyController.java
@@ -19,7 +18,6 @@ import javax.servlet.http.HttpServletRequest;
 @RestController
 @RequestMapping("pay-notify")
 @Slf4j
-@Api(tags = "支付通道回调")
 public class PayNotifyController {
 
     @Autowired

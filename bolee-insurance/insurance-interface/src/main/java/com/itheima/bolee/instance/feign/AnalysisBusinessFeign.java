@@ -1,6 +1,5 @@
 package com.itheima.bolee.instance.feign;
 
-
 import com.itheima.bolee.framework.commons.dto.analysis.AnalysisCustomerInsuranceDTO;
 import com.itheima.bolee.framework.commons.dto.analysis.AnalysisCustomerSexDTO;
 import com.itheima.bolee.framework.commons.dto.analysis.AnalysisInsuranceTypeDTO;
@@ -11,7 +10,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 import java.util.List;
 
-
 /**
  * AnalysisBusinessFeign
  *
@@ -21,7 +19,6 @@ import java.util.List;
  */
 @FeignClient(value = "insurance-mgt",fallback = AnalysisBusinessHystrix.class)
 public interface AnalysisBusinessFeign {
-
 
     /**
      * 统计昨日保单数量DTO
@@ -36,7 +33,6 @@ public interface AnalysisBusinessFeign {
      */
     @PutMapping("analysis-feign/analysis-warranty-sex")
     AnalysisCustomerSexDTO countWarrantySex();
-
 
     /**
      * 投保统计：投保分类类型统计及投保数量统计

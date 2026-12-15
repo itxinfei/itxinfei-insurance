@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +22,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="WarrantyInsured对象", description="合同被保人")
 public class WarrantyInsuredVO extends BaseVO {
 
     @Builder
@@ -36,19 +33,13 @@ public class WarrantyInsuredVO extends BaseVO {
         this.warrantyNos=warrantyNos;
     }
 
-    @ApiModelProperty(value = "保单编号")
-    private String warrantyNo;
+        private String warrantyNo;
 
-    @ApiModelProperty(value = "被投保人姓名")
-    private String insuredName;
+        private String insuredName;
 
-    @ApiModelProperty(value = "被投保人身份证号码")
-    private String insuredIdentityCard;
+        private String insuredIdentityCard;
 
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
-
-    @ApiModelProperty(value = "批量操作：合同编号")
-    private List<String> warrantyNos;
+        private List<String> warrantyNos;
 }

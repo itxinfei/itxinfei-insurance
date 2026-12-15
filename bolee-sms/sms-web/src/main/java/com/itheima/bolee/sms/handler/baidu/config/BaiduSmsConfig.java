@@ -12,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.Async;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -26,7 +26,6 @@ public class BaiduSmsConfig {
 
     @Autowired
     ISmsChannelService smsChannelService;
-
 
     /***
      * @description 获得配置

@@ -32,7 +32,6 @@ public interface IDeptPostUserService extends IService<DeptPostUser> {
      */
     Boolean deleteDeptPostUserInUserId(List<String> userIds);
 
-
     /**
      * @description 用户的默认部门
      * @param userId 查询条件

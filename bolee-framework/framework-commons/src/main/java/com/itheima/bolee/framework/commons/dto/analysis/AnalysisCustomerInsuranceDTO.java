@@ -1,6 +1,5 @@
 package com.itheima.bolee.framework.commons.dto.analysis;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
@@ -13,10 +12,8 @@ import lombok.Data;
 @Data
 public class AnalysisCustomerInsuranceDTO {
 
-    @ApiModelProperty(value = "当日总保费")
-    private Long money;
+        private Long money;
 
-    @ApiModelProperty(value = "当日保单数")
-    private Long insuranceNums;
+        private Long insuranceNums;
 
 }

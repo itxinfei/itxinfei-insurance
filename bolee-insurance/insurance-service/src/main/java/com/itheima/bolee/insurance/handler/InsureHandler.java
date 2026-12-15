@@ -41,5 +41,4 @@ public interface InsureHandler {
      */
     EarningVO doEarnings(DoInsureVo doInsureVo);
 
-
 }

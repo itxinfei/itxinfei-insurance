@@ -22,7 +22,7 @@ public class XxlJobConfig {
         log.info("初始化：xxl-job config init.");
         XxlJobSpringExecutor xxlJobSpringExecutor = new XxlJobSpringExecutor();
         xxlJobSpringExecutor.setAdminAddresses(xxlJobProperties.getAdminAddresses());
-        xxlJobSpringExecutor.setAppName(xxlJobProperties.getAppName());
+        xxlJobSpringExecutor.setAppname(xxlJobProperties.getAppName());
         xxlJobSpringExecutor.setIp(xxlJobProperties.getIp());
         xxlJobSpringExecutor.setPort(xxlJobProperties.getPort());
         xxlJobSpringExecutor.setAccessToken(xxlJobProperties.getAccessToken());

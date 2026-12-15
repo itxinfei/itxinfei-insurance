@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class WarrantyEarningsOrderServiceImpl extends ServiceImpl<WarrantyEarningsOrderMapper, WarrantyEarningsOrder> implements IWarrantyEarningsOrderService {
 
-
     /***
     * @description 给付计划订单多条件组合
     * @param warrantyEarningsOrderVO 给付计划订单

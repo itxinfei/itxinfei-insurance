@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.dto.security;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -32,32 +31,23 @@ public class RoleVO extends BaseVO {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "角色名称")
-    private String roleName;
+        private String roleName;
 
-    @ApiModelProperty(value = "角色标识")
-    private String label;
+        private String label;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "备注")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "TREE结构：选中资源No")
-    private String[] checkedResourceNos;
+        private String[] checkedResourceNos;
 
-    @ApiModelProperty(value = "TREE结构：选中部门No")
-    private String[] checkedDeptNos;
+        private String[] checkedDeptNos;
 
-    @ApiModelProperty(value = "人员查询部门：当前人员Id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long userId;
 
-    @ApiModelProperty(value = "数据范围（0本人  1自定义）")
-    private String dataScope;
+        private String dataScope;
 
-    @ApiModelProperty(value = "企业No")
-    private String companyNo;
+        private String companyNo;
 
 }

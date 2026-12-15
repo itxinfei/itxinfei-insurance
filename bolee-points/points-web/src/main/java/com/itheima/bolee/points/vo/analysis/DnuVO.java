@@ -1,8 +1,6 @@
 package com.itheima.bolee.points.vo.analysis;
 
 import com.itheima.bolee.points.vo.table.LineChartsVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,9 +14,7 @@ import java.math.BigDecimal;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value = "DnuVO对象", description = "日新增用户数")
 public class DnuVO {
-
 
     @Builder
     public DnuVO(Long perNums, BigDecimal qoq, BigDecimal qoqLastWeek, Long total, BigDecimal average, LineChartsVO table) {
@@ -30,22 +26,16 @@ public class DnuVO {
         this.table = table;
     }
 
-    @ApiModelProperty(value = "当日总注册人数")
-    private Long perNums = 0L;
+        private Long perNums = 0L;
 
-    @ApiModelProperty(value = "环比上期")
-    private BigDecimal qoq = BigDecimal.ZERO;
+        private BigDecimal qoq = BigDecimal.ZERO;
 
-    @ApiModelProperty(value = "环比上周")
-    private BigDecimal qoqLastWeek = BigDecimal.ZERO;
+        private BigDecimal qoqLastWeek = BigDecimal.ZERO;
 
-    @ApiModelProperty(value = "合计")
-    private Long total = 0L;
+        private Long total = 0L;
 
-    @ApiModelProperty(value = "均值")
-    private BigDecimal average = BigDecimal.ZERO;
+        private BigDecimal average = BigDecimal.ZERO;
 
-    @ApiModelProperty(value = "折线表格数据")
-    private LineChartsVO table;
+        private LineChartsVO table;
 
 }

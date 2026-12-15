@@ -37,7 +37,6 @@ public interface FileStorageAdapter {
      */
     String uploadPart(FilePartVO filePartVo, InputStream inputStream);
 
-
     /***
      * @description 分片上传-合并所有上传文件
      * @param fileVO  {@link File} 文件信息对象
@@ -60,7 +59,6 @@ public interface FileStorageAdapter {
      * @throws Exception
      */
     void delete(String storeFlag,String bucketName,String pathUrl);
-
 
     /**
      * @Description 批量文件删除

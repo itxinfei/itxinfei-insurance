@@ -15,8 +15,6 @@
  ******************************************************************************/
 package com.itheima.bolee.framework.rule.builder.resource;
 
-
-
 /**
  * @author Jacky.gao
  * @since 2014年12月22日

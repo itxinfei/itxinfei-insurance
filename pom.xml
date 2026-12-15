@@ -2,9 +2,21 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.10</version>
+        <relativePath/>
+    </parent>
+
     <groupId>com.itheima.bolee</groupId>
     <artifactId>bolee-cloud</artifactId>
     <version>2.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>bolee-cloud</name>
+    <description>心飞保险（boloee 保险业务中台，Spring Boot 4 / JDK 25）</description>
 
     <modules>
         <!--数据字典模块-->
@@ -30,223 +42,207 @@
         <!--规则引擎模块-->
         <module>bolee-rule</module>
     </modules>
-    <packaging>pom</packaging>
-
-    <name>bolee-cloud</name>
-    <url>http://www.example.com</url>
 
     <properties>
+        <java.version>25</java.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.proc>full</maven.compiler.proc>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!--easy.version-->
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
         <bolee-cloud.version>2.0-SNAPSHOT</bolee-cloud.version>
-        <!--spring-cloud版本-->
-        <spring-cloud.version>2021.0.6</spring-cloud.version>
-        <!--spring-cloud-alibaba版本-->
-        <spring-cloud-alibaba.version>2021.0.1.0</spring-cloud-alibaba.version>
-        <!--spring-cloud-stream版本-->
-        <stream-rabbit.version>3.1.0</stream-rabbit.version>
-        <!--spring-boot版本-->
-        <spring.boot.version>2.7.10</spring.boot.version>
-        <!--mybatis-plus版本-->
-        <mybatis-plus-boot-starter.version>3.4.0</mybatis-plus-boot-starter.version>
-        <!--druid的springboot版本配置-->
-        <druid-spring-boot-starter>1.1.20</druid-spring-boot-starter>
-        <!--druid版本配置-->
-        <druid.version>1.1.22</druid.version>
-        <!--knife4j版本支持-->
-        <knife4j.version>3.0.3</knife4j.version>
-        <!--orika 拷贝工具 -->
-        <orika-core.version>1.5.4</orika-core.version>
-        <!--hutool工具 -->
-        <hutool.version>5.8.10</hutool.version>
-        <!--lang3-->
-        <commons.lang3.version>3.8.1</commons.lang3.version>
-        <!--kryo-->
-        <kryo.version>4.0.2</kryo.version>
-        <!--阿里easy支付-->
-        <alipay.easysdk.version>2.2.0</alipay.easysdk.version>
-        <!--阿里通用支付-->
+
+        <!-- 基线：Boot 4.0.10 / JDK 25 / Cloud 2025.1.5 / SCA 2025.1.0.0 -->
+        <spring-cloud.version>2025.1.5</spring-cloud.version>
+        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+
+        <!-- 持久层 -->
+        <mybatis-plus-boot-starter.version>3.5.18.1</mybatis-plus-boot-starter.version>
+        <druid.version>1.2.28</druid.version>
+        <shardingsphere.version>5.5.3</shardingsphere.version>
+
+        <!-- 分布式事务 -->
+        <seata.version>2.6.0</seata.version>
+
+        <!-- 接口文档 -->
+        <springdoc.version>3.3.0</springdoc.version>
+
+        <!-- 认证授权 -->
+        <sas.version>7.2.0</sas.version>
+
+        <!-- 中间件客户端 -->
+        <redisson.version>4.9.0</redisson.version>
+        <xxl-job.version>3.5.0</xxl-job.version>
+        <influxdb.version>2.25</influxdb.version>
+        <kryo.version>5.7.1</kryo.version>
+        <hessian.version>4.0.66</hessian.version>
+
+        <!-- 工具与库 -->
+        <okhttp.version>3.14.9</okhttp.version>
+        <hutool.version>5.8.38</hutool.version>
+        <zxing.version>3.5.3</zxing.version>
+        <fastjson.version>2.0.58</fastjson.version>
+        <orika.version>1.5.4</orika.version>
+        <guava.version>33.5.0-jre</guava.version>
+        <httpclient4.version>4.5.14</httpclient4.version>
+        <transmittable.version>2.14.5</transmittable.version>
+
+        <!-- 规则引擎 -->
+        <antlr4.version>4.13.2</antlr4.version>
+        <commons-lang.version>2.6</commons-lang.version>
+        <dom4j.version>2.1.4</dom4j.version>
+        <commons-beanutils.version>1.11.0</commons-beanutils.version>
+        <commons-io.version>2.21.0</commons-io.version>
+        <commons-fileupload.version>1.6.0</commons-fileupload.version>
+        <poi.version>5.4.1</poi.version>
+        <velocity.version>2.4.1</velocity.version>
+        <jackrabbit.version>2.20.15</jackrabbit.version>
+        <jcr.version>2.0</jcr.version>
+
+        <!-- 支付与三方服务 -->
+        <alipay-easysdk.version>2.2.0</alipay-easysdk.version>
         <alipay-sdk-java.version>4.38.61.ALL</alipay-sdk-java.version>
-        <!--微信支付-->
-        <wechatpay.version>0.4.8</wechatpay.version>
-        <!--guava版本 -->
-        <guava.version>23.0</guava.version>
-        <!--fastjson版本-->
-        <fastjson.version>1.2.73</fastjson.version>
-        <!--sharding-jdbc版本-->
-        <sharding-jdbc.version>4.1.1</sharding-jdbc.version>
-        <!--redisson版本-->
-        <redisson-spring-boot>3.11.2</redisson-spring-boot>
-        <!--hessian协议支持-->
-        <hessian.version>4.0.7</hessian.version>
-        <!--xxl-job-->
-        <xxl-job-core.version>2.1.2</xxl-job-core.version>
-        <!--阿里当前线程，解决父子线程间参数传递问题-->
-        <transmittable.version>2.12.2</transmittable.version>
-        <!-- 七牛 sdk 版本 -->
-        <qiniu.version>7.7.0</qiniu.version>
-        <!-- mysql数据库版本 -->
-        <mysql.version>8.0.19</mysql.version>
+        <wechatpay.version>0.6.0</wechatpay.version>
+        <bce.version>0.10.310</bce.version>
+        <aliyun-sms.version>2.0.24</aliyun-sms.version>
+        <tencentcloud-sms.version>3.1.270</tencentcloud-sms.version>
+        <aliyun-oss.version>3.18.3</aliyun-oss.version>
+        <qiniu.version>7.19.0</qiniu.version>
     </properties>
 
-    <!--声明jar-->
     <dependencyManagement>
         <dependencies>
-            <!--基础模块-工具包-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-commons</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-redis支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-redis</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!-- 外部数据源 -->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-out-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!-- 数据字典 -->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>dict-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!-- ai模块 -->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-ai</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!-- rule模块 -->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-rule-base</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-knife4j-web支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-knife4j-web</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>bolee-apache-httpclient</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-knife4j-gateway支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-knife4j-gateway</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-gateway支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-gateway</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-web支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-web</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-feign支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-feign</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-seata支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-seata</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-rabbitmq支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-rabbitmq</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-mybatis支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-mybatis-plus</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-task-executor支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-task-executor</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-xxl-job支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-xxl-job</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-influxdb支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>framework-influxdb</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-权限接口支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>security-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>rule-client</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-文件接口支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>file-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-短信接口支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>sms-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-数据埋点支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>points-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-交易模块支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>trade-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--保险模块-service支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>insurance-service</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!--基础模块-保险模块支持-->
-            <dependency>
+<dependency>
                 <groupId>com.itheima.bolee</groupId>
                 <artifactId>insurance-interface</artifactId>
                 <version>${bolee-cloud.version}</version>
             </dependency>
-            <!---springcould主配置-->
+            <!-- ===== Spring Cloud / Spring Cloud Alibaba（版本来自 BOM） ===== -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
@@ -254,7 +250,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!---spring-cloud-alibaba主配置-->
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-alibaba-dependencies</artifactId>
@@ -262,33 +257,12 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!---springboot主配置-->
+<!-- ===== 外部依赖版本统一（Boot 4.0.10 未管理者） ===== -->
             <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-dependencies</artifactId>
-                <version>${spring.boot.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp</artifactId>
+                <version>${okhttp.version}</version>
             </dependency>
-            <!-- sharding-jdbc -->
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>sharding-jdbc-spring-boot-starter</artifactId>
-                <version>${sharding-jdbc.version}</version>
-            </dependency>
-            <!-- 使用XA事务时，需要引入此模块 -->
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>sharding-transaction-xa-core</artifactId>
-                <version>${sharding-jdbc.version}</version>
-            </dependency>
-            <!-- 使用BASE事务时，需要引入此模块 -->
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>sharding-transaction-base-seata-at</artifactId>
-                <version>${sharding-jdbc.version}</version>
-            </dependency>
-            <!--工具包-->
             <dependency>
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
@@ -297,12 +271,7 @@
             <dependency>
                 <groupId>com.google.zxing</groupId>
                 <artifactId>core</artifactId>
-                <version>3.3.3</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-lang3</artifactId>
-                <version>${commons.lang3.version}</version>
+                <version>${zxing.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.alibaba</groupId>
@@ -312,162 +281,226 @@
             <dependency>
                 <groupId>ma.glasnost.orika</groupId>
                 <artifactId>orika-core</artifactId>
-                <version>${orika-core.version}</version>
+                <version>${orika.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
                 <version>${guava.version}</version>
             </dependency>
-            <!--knife4j版接口文档 访问/doc.html -->
+            <!-- 接口文档：knife4j(springfox) 已替换为 springdoc -->
             <dependency>
-                <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-spring-boot-starter</artifactId>
-                <version>${knife4j.version}</version>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
             </dependency>
-            <!--Mysql支持-->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+            <!-- 数据库 -->
+            <dependency>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
                 <version>${mysql.version}</version>
             </dependency>
-            <!--druid的springboot配置-->
             <dependency>
                 <groupId>com.alibaba</groupId>
-                <artifactId>druid-spring-boot-starter</artifactId>
-                <version>${druid-spring-boot-starter}</version>
+                <artifactId>druid-spring-boot-4-starter</artifactId>
+                <version>${druid.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.alibaba</groupId>
                 <artifactId>druid</artifactId>
                 <version>${druid.version}</version>
             </dependency>
-            <!--springboot关于mybatis-plus-->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
                 <version>${mybatis-plus-boot-starter.version}</version>
             </dependency>
-            <!--代码生成器模板引擎 相关依赖-->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-extension</artifactId>
+                <version>${mybatis-plus-boot-starter.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-generator</artifactId>
                 <version>${mybatis-plus-boot-starter.version}</version>
             </dependency>
-            <!-- 阿里easy支付 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus-boot-starter.version}</version>
+            </dependency>
+            <!-- 分库分表 -->
+            <dependency>
+                <groupId>org.apache.shardingsphere</groupId>
+                <artifactId>shardingsphere-jdbc</artifactId>
+                <version>${shardingsphere.version}</version>
+            </dependency>
+            <!-- 分布式事务：Seata 2.0 起归 Apache -->
+            <dependency>
+                <groupId>org.apache.seata</groupId>
+                <artifactId>seata-spring-boot-starter</artifactId>
+                <version>${seata.version}</version>
+            </dependency>
+            <!-- 缓存 -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+            <!-- 定时任务 -->
+            <dependency>
+                <groupId>com.xuxueli</groupId>
+                <artifactId>xxl-job-core</artifactId>
+                <version>${xxl-job.version}</version>
+            </dependency>
+            <!-- 监控写入 -->
+            <dependency>
+                <groupId>org.influxdb</groupId>
+                <artifactId>influxdb-java</artifactId>
+                <version>${influxdb.version}</version>
+            </dependency>
+            <!-- 序列化 -->
+            <dependency>
+                <groupId>com.esotericsoftware</groupId>
+                <artifactId>kryo</artifactId>
+                <version>${kryo.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.caucho</groupId>
+                <artifactId>hessian</artifactId>
+                <version>${hessian.version}</version>
+            </dependency>
+            <!-- HTTP 客户端 -->
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>${httpclient4.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpmime</artifactId>
+                <version>${httpclient4.version}</version>
+            </dependency>
+            <!-- 支付 -->
             <dependency>
                 <groupId>com.alipay.sdk</groupId>
                 <artifactId>alipay-easysdk</artifactId>
-                <version>${alipay.easysdk.version}</version>
+                <version>${alipay-easysdk.version}</version>
             </dependency>
-            <!-- 阿里通用版本支付- -->
             <dependency>
                 <groupId>com.alipay.sdk</groupId>
                 <artifactId>alipay-sdk-java</artifactId>
                 <version>${alipay-sdk-java.version}</version>
             </dependency>
-            <!-- 微信支付 -->
             <dependency>
                 <groupId>com.github.wechatpay-apiv3</groupId>
                 <artifactId>wechatpay-apache-httpclient</artifactId>
                 <version>${wechatpay.version}</version>
             </dependency>
-            <!--redis缓存客户端-->
-            <dependency>
-                <groupId>org.redisson</groupId>
-                <artifactId>redisson-spring-boot-starter</artifactId>
-                <version>${redisson-spring-boot}</version>
-            </dependency>
-            <!-- xxl-job-core -->
-            <dependency>
-                <groupId>com.xuxueli</groupId>
-                <artifactId>xxl-job-core</artifactId>
-                <version>${xxl-job-core.version}</version>
-            </dependency>
-            <!--使用spring-cloud-starter-stream对rabbitmq的支持-->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-stream-rabbit</artifactId>
-                <version>${stream-rabbit.version}</version>
-            </dependency>
-            <!--百度云短信-->
+            <!-- 短信 / 对象存储 -->
             <dependency>
                 <groupId>com.baidubce</groupId>
                 <artifactId>bce-java-sdk</artifactId>
-                <version>0.10.119</version>
+                <version>${bce.version}</version>
             </dependency>
-            <!--阿里云短信-->
             <dependency>
                 <groupId>com.aliyun</groupId>
                 <artifactId>dysmsapi20170525</artifactId>
-                <version>2.0.24</version>
+                <version>${aliyun-sms.version}</version>
             </dependency>
-            <!--腾讯云短信-->
             <dependency>
                 <groupId>com.tencentcloudapi</groupId>
                 <artifactId>tencentcloud-sdk-java</artifactId>
-                <version>3.1.270</version>
+                <version>${tencentcloud-sms.version}</version>
             </dependency>
-            <!-- 阿里当前线程，解决父子线程间参数传递问题 -->
             <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>transmittable-thread-local</artifactId>
-                <version>${transmittable.version}</version>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun-oss.version}</version>
             </dependency>
-            <!-- 七牛 sdk  -->
             <dependency>
                 <groupId>com.qiniu</groupId>
                 <artifactId>qiniu-java-sdk</artifactId>
                 <version>${qiniu.version}</version>
             </dependency>
-            <!---spring-cloud-alibaba-oss配置-->
+            <!-- 线程上下文 -->
             <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alicloud-oss</artifactId>
-                <version>2.2.0.RELEASE</version>
+                <groupId>com.alibaba</groupId>
+                <artifactId>transmittable-thread-local</artifactId>
+                <version>${transmittable.version}</version>
+            </dependency>
+            <!-- 规则引擎 -->
+            <dependency>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4-runtime</artifactId>
+                <version>${antlr4.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.aliyun.oss</groupId>
-                <artifactId>aliyun-sdk-oss</artifactId>
-                <version>3.10.2</version>
+                <groupId>commons-lang</groupId>
+                <artifactId>commons-lang</artifactId>
+                <version>${commons-lang.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.dom4j</groupId>
+                <artifactId>dom4j</artifactId>
+                <version>${dom4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>${commons-beanutils.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-fileupload</groupId>
+                <artifactId>commons-fileupload</artifactId>
+                <version>${commons-fileupload.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.velocity</groupId>
+                <artifactId>velocity-engine-core</artifactId>
+                <version>${velocity.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.jackrabbit</groupId>
+                <artifactId>jackrabbit-core</artifactId>
+                <version>${jackrabbit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>javax.jcr</groupId>
+                <artifactId>jcr</artifactId>
+                <version>${jcr.version}</version>
+            </dependency>
+            <!-- OAuth2 授权服务器（Security 7） -->
+            <dependency>
+                <groupId>org.springframework.security</groupId>
+                <artifactId>spring-security-oauth2-authorization-server</artifactId>
+                <version>${sas.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
 
     <build>
         <plugins>
-            <!--jdk插件-->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
-                <configuration>
-                    <source>11</source>
-                    <target>11</target>
-                </configuration>
-            </plugin>
-
-            <!--springboot的打包插件-->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>2.3.0.RELEASE</version>
             </plugin>
-
-            <!-- maven-surefire-plugin 测试包 -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>2.4.2</version>
-                <configuration>
-                    <!-- 全局是否执行maven生命周期中的测试：是否跳过测试 -->
-                    <skipTests>true</skipTests>
-                    <!-- 解决测试中文乱码-->
-                    <forkMode>once</forkMode>
-                    <argLine>-Dfile.encoding=UTF-8</argLine>
-                </configuration>
-            </plugin>
-
         </plugins>
     </build>
 </project>

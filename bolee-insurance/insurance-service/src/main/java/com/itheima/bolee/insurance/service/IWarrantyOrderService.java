@@ -77,7 +77,6 @@ public interface IWarrantyOrderService extends IService<WarrantyOrder>{
      */
     TradeVO doPayment(String warrantyOrderId, String tradingChannel);
 
-
     /***
      * @description 关闭支付
      * @param tradeOrderNo 交易订单号

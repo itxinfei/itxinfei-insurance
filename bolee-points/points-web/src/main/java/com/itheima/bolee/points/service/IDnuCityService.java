@@ -9,5 +9,4 @@ import com.itheima.bolee.points.pojo.DnuCity;
  */
 public interface IDnuCityService extends IService<DnuCity> {
 
-
 }

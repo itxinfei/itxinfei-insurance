@@ -146,7 +146,6 @@ public class OssFileStorageHandlerImpl extends AbsFileStorageHandler implements 
         return completeMultipartUploadResult.getETag();
     }
 
-
     @Override
     public InputStream downloadFile(String bucketName,String pathUrl) throws IOException {
         GetObjectRequest request = new GetObjectRequest(bucketName, pathUrl);

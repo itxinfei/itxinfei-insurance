@@ -38,7 +38,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class CategoryCoefficentServiceImpl extends ServiceImpl<CategoryCoefficentMapper, CategoryCoefficent> implements ICategoryCoefficentService {
 
-
     /***
     * @description 分类系数项多条件组合
     * @param categoryCoefficentVO 分类系数项

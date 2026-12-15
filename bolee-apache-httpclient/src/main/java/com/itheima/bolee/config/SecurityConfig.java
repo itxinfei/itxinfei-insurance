@@ -27,7 +27,6 @@ public class SecurityConfig {
     @Value("${itheima.security.client.privateKey}")
     private String privateKey;
 
-
     /**
      * 服务端公钥
      */

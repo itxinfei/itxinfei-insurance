@@ -22,5 +22,4 @@ public class DuvCacheConstant extends CacheConstant {
     //list下拉框
     public static final String LIST= PREFIX+"list";
 
-
 }

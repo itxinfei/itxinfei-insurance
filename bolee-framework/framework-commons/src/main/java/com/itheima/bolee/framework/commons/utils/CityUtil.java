@@ -83,7 +83,6 @@ public class CityUtil {
         return !secondTierCities.contains(city)&&!firstTierCities.contains(city);
     }
 
-
     public static void handlerCity(LogBusinessVO logBusinessVO) {
         try {
 //            生产中需要根据IP获得省份

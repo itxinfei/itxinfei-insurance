@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
 import com.itheima.bolee.framework.commons.dto.file.FileVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="CustomerCard对象", description="绑卡信息")
 public class CustomerCardVO extends BaseVO {
 
     @Builder
@@ -30,27 +27,19 @@ public class CustomerCardVO extends BaseVO {
         this.fileVOs=fileVOs;
     }
 
-    @ApiModelProperty(value = "系统账号编号")
-    private String customerId;
+        private String customerId;
 
-    @ApiModelProperty(value = "银行名称")
-    private String bankName;
+        private String bankName;
 
-    @ApiModelProperty(value = "开户行地址")
-    private String bankAddress;
+        private String bankAddress;
 
-    @ApiModelProperty(value = "银行卡号")
-    private String bankCardNo;
+        private String bankCardNo;
 
-    @ApiModelProperty(value = "是否默认（0是 1否）")
-    private String isDefault;
+        private String isDefault;
 
-    @ApiModelProperty(value = "文件VO对象")
-    private List<FileVO> fileVOs;
+        private List<FileVO> fileVOs;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "银行预留手机号")
-    private String bankReservedPhoneNum;
+        private String bankReservedPhoneNum;
 }

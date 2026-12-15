@@ -9,7 +9,6 @@ import com.itheima.bolee.points.feign.BusinessLogFeign;
  */
 public class SaleReportFeignHystrix implements BusinessLogFeign {
 
-
     @Override
     public Boolean createBusinessLog(LogBusinessVO logBusinessVO) {
         return null;

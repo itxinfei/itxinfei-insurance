@@ -119,7 +119,6 @@ public class RuleParserLexer extends Lexer {
 		return VOCABULARY;
 	}
 
-
 	public RuleParserLexer(CharStream input) {
 		super(input);
 		_interp = new LexerATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);

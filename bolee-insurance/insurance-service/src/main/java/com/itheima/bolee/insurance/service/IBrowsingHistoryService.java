@@ -57,7 +57,6 @@ public interface IBrowsingHistoryService extends IService<BrowsingHistory> {
      */
     List<BrowsingHistoryVO> findList(BrowsingHistoryVO browsingHistoryVO);
 
-
     /**
      * 找到我近半年的历史记录
      * @return

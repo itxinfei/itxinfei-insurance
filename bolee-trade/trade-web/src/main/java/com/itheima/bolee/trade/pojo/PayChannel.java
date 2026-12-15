@@ -2,8 +2,6 @@ package com.itheima.bolee.trade.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_pay_channel")
-@ApiModel(value="PayChannel对象", description="交易渠道表")
 public class PayChannel extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -37,37 +34,26 @@ public class PayChannel extends BasePojo {
         this.notifyUrl = notifyUrl;
     }
 
-    @ApiModelProperty(value = "通道名称")
-    private String channelName;
+        private String channelName;
 
-    @ApiModelProperty(value = "通道唯一标记")
-    private String channelLabel;
+        private String channelLabel;
 
-    @ApiModelProperty(value = "域名")
-    private String domain;
+        private String domain;
 
-    @ApiModelProperty(value = "商户appid")
-    private String appId;
+        private String appId;
 
-    @ApiModelProperty(value = "支付公钥")
-    private String publicKey;
+        private String publicKey;
 
-    @ApiModelProperty(value = "商户私钥")
-    private String merchantPrivateKey;
+        private String merchantPrivateKey;
 
-    @ApiModelProperty(value = "其他配置")
-    private String otherConfig;
+        private String otherConfig;
 
-    @ApiModelProperty(value = "AES混淆密钥")
-    private String encryptKey;
+        private String encryptKey;
 
-    @ApiModelProperty(value = "说明")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "商户ID【系统内部识别使用】")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "回调地址")
-    private String notifyUrl;
+        private String notifyUrl;
 
 }

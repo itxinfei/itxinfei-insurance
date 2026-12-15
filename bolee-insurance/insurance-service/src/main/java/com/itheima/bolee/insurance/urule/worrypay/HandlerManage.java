@@ -23,7 +23,6 @@ public class HandlerManage implements ApplicationContextAware {
     //策略Map
     private static Map<String,FlowNodeAction> strategyMap = new HashMap<>();
 
-
     /**
      * 策略类初始化  key为自定义注解中的value  value为对应的策略类
      * @param applicationContext

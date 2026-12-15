@@ -207,7 +207,6 @@ public class ReportHandlerJob {
         return ReturnT.FAIL;
     }
 
-
     /**
      * 日新增注册用户归属城市
      * @param param 统计时间

@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="WorryFreeInsuranceMatch对象", description="省心配保险推荐记录")
 public class WorryFreeInsuranceMatchVO extends BaseVO {
 
     @Builder
@@ -40,38 +37,26 @@ public class WorryFreeInsuranceMatchVO extends BaseVO {
         this.price = price;
     }
 
-    @ApiModelProperty(value = "风险类型（意外：accident 医疗：medical 重疾：serious 身故：die 用户标签：person_title）")
-    private String type;
+        private String type;
 
-    @ApiModelProperty(value = "保险json")
-    private String insuranceJson;
+        private String insuranceJson;
 
-    @ApiModelProperty(value = "保险id")
-    private String insuranceId;
-    @ApiModelProperty(value = "保险方案")
-    private String insurancePlan;
+        private String insuranceId;
+        private String insurancePlan;
 
-    @ApiModelProperty(value = "分配的保额")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long amount;
 
-    @ApiModelProperty(value = "解决方案")
-    private String solution;
+        private String solution;
 
-    @ApiModelProperty(value = "方案建议")
-    private String planSuggest;
+        private String planSuggest;
 
-    @ApiModelProperty(value = "用户id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long customerId;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
-
-    @ApiModelProperty(value = "保费")
-    private BigDecimal price;
+        private BigDecimal price;
 }

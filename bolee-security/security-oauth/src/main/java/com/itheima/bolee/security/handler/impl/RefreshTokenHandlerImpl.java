@@ -13,9 +13,8 @@ import org.redisson.api.RBucket;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
-import org.springframework.security.oauth2.common.OAuth2AccessToken;
-import org.springframework.security.oauth2.provider.endpoint.TokenEndpoint;
+import com.itheima.bolee.security.token.AccessToken;
+import com.itheima.bolee.security.token.TokenEndpointCompat;
 import org.springframework.stereotype.Component;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 
@@ -35,7 +34,7 @@ public class RefreshTokenHandlerImpl implements RefreshTokenHandler {
     RedissonClient redissonClient;
 
     @Autowired
-    TokenEndpoint tokenEndpoint;
+    TokenEndpointCompat tokenEndpoint;
 
     @Autowired
     CacheTokenHandler cacheTokenHandler;
@@ -56,9 +55,9 @@ public class RefreshTokenHandlerImpl implements RefreshTokenHandler {
         if (EmptyUtil.isNullOrEmpty(refreshToken)){
             return null;
         }
-        //使用refreshToken再次获得OAuth2AccessToken
+        //使用refreshToken再次获得AccessToken
         parameters.put("refresh_token",refreshToken);
-        OAuth2AccessToken oAuth2AccessToken = null;
+        AccessToken oAuth2AccessToken = null;
         try {
             oAuth2AccessToken = tokenEndpoint.postAccessToken(principal, parameters).getBody();
         } catch (HttpRequestMethodNotSupportedException e) {
@@ -66,7 +65,7 @@ public class RefreshTokenHandlerImpl implements RefreshTokenHandler {
             return null;
         }
         //重新构建jwt增强信息
-        DefaultOAuth2AccessToken defaultOAuth2AccessToken = (DefaultOAuth2AccessToken) oAuth2AccessToken;
+        AccessToken defaultAccessToken = oAuth2AccessToken;
         RBucket<UserVO> jtiUserBucket = redissonClient.getBucket(OauthCacheConstant.USER_TOKEN + userToken);
         UserVO userVO = jtiUserBucket.get();
         Map<String, Object> map = new HashMap<>(11);
@@ -83,8 +82,8 @@ public class RefreshTokenHandlerImpl implements RefreshTokenHandler {
         map.put(OauthConstant.DATA_SECURITY_KEY,userVO.getDataSecurityVO());
         //令牌自定过期时间
         map.put(OauthConstant.EXPIRES_IN_KEY,securityConfigProperties.getAccessTokenValiditySeconds());
-        defaultOAuth2AccessToken.setAdditionalInformation(map);
+        defaultAccessToken.setAdditionalInformation(map);
         //处理缓存信息
-        return cacheTokenHandler.cacheToken(defaultOAuth2AccessToken);
+        return cacheTokenHandler.cacheToken(defaultAccessToken);
     }
 }

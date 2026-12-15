@@ -12,8 +12,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.time.LocalDate;
 import java.util.Date;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -27,7 +25,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_dau")
-@ApiModel(value="Dau对象", description="用户日活跃数")
 public class Dau extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -41,21 +38,16 @@ public class Dau extends BasePojo {
         this.reportTime=reportTime;
     }
 
-    @ApiModelProperty(value = "总用户活跃数")
-    private Long allDau;
+        private Long allDau;
 
-    @ApiModelProperty(value = "老用户活跃数")
-    private Long newDau;
+        private Long newDau;
 
-    @ApiModelProperty(value = "新用户活跃数")
-    private Long oldDau;
+        private Long oldDau;
 
-    @ApiModelProperty(value = "统计时间")
-    @JsonDeserialize(using = LocalDateDeserializer.class)
+        @JsonDeserialize(using = LocalDateDeserializer.class)
     @JsonSerialize(using = LocalDateSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate reportTime;
-
 
 }

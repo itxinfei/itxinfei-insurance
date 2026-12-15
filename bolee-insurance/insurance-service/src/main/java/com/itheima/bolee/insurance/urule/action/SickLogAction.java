@@ -20,7 +20,6 @@ import java.util.List;
 @Slf4j
 public class SickLogAction {
 
-
     @ActionMethod(name = "记录规审核疾病")
     @ActionMethodParameter(names = {"疾病列表"})
     public void saveSickLog(List sicks) {

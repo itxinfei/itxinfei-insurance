@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.rule.action;
 
-
-
 import com.itheima.bolee.framework.rule.action.ActionId;
 import com.itheima.bolee.framework.rule.model.ExposeAction;
 import com.itheima.bolee.framework.rule.model.library.action.annotation.ActionMethodParameter;
@@ -19,7 +17,6 @@ import java.util.Date;
  */
 @Slf4j
 public class InsuranceAction {
-
 
     @ActionId("helloKey")
     @ActionMethodParameter(names={"用户ID","key","value"})

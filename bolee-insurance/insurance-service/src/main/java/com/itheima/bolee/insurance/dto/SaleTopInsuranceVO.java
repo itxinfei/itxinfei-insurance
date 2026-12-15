@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -15,7 +13,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value = "SaleTopInsurance对象", description = "")
 public class SaleTopInsuranceVO extends BaseVO {
 
     @Builder
@@ -31,33 +28,23 @@ public class SaleTopInsuranceVO extends BaseVO {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "保险类型")
-    private String checkRule;
+        private String checkRule;
 
-    @ApiModelProperty(value = "保险id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long insuranceId;
 
-    @ApiModelProperty(value = "保险名称")
-    private String insuranceName;
+        private String insuranceName;
 
-    @ApiModelProperty(value = "保险详情")
-    private String insuranceDetail;
+        private String insuranceDetail;
 
-    @ApiModelProperty(value = "产品点评")
-    private String comment;
+        private String comment;
 
-    @ApiModelProperty(value = "产品描述")
-    private String remake;
+        private String remake;
 
-    @ApiModelProperty(value = "分类编号")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long categoryNo;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
-
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 }

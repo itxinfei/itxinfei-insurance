@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -95,7 +95,6 @@ public class InitCompany {
         webSiteBucket.delete();
         appSiteBucket.delete();
     }
-
 
     /***
      * @description 更新缓存中的站点

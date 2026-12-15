@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 @FeignClient(value = "points-web",fallback = BusinessLogHystrix.class)
 public interface BusinessLogFeign {
 
-
     /**
      * 持久化日志信息
      * @param logBusinessVO 日志对象

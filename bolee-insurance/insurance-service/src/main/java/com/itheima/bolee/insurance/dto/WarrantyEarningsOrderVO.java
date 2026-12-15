@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,7 +21,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="WarrantyEarningsOrder对象", description="给付计划订单")
 public class WarrantyEarningsOrderVO extends BaseVO {
 
     @Builder
@@ -41,45 +38,33 @@ public class WarrantyEarningsOrderVO extends BaseVO {
         this.sortNo=sortNo;
     }
 
-    @ApiModelProperty(value = "订单编号")
-    private String orderNo;
+        private String orderNo;
 
-    @ApiModelProperty(value = "当期赔付")
-    private BigDecimal premium;
+        private BigDecimal premium;
 
-    @ApiModelProperty(value = "保单编号")
-    private String warrantyNo;
+        private String warrantyNo;
 
-    @ApiModelProperty(value = "当前期数")
-    private String currentPeriod;
+        private String currentPeriod;
 
-    @ApiModelProperty(value = "计划时间")
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+        @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime scheduleTime;
 
-    @ApiModelProperty(value = "实际时间")
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+        @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime actualTime;
 
-    @ApiModelProperty(value = "状态（0未赔付 1已赔付 2 断保中止 3断保终止）")
-    private String orderState;
+        private String orderState;
 
-    @ApiModelProperty(value = "投保人姓名")
-    private String applicantName;
+        private String applicantName;
 
-    @ApiModelProperty(value = "投保人身份证号码")
-    private String applicantIdentityCard;
+        private String applicantIdentityCard;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 }

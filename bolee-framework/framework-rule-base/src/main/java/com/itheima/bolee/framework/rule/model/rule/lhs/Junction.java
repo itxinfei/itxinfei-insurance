@@ -18,7 +18,6 @@ package com.itheima.bolee.framework.rule.model.rule.lhs;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * @author Jacky.gao
  * @since 2014年12月25日

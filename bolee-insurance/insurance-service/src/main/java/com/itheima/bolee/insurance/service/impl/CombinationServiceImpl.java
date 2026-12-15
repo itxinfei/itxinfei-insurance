@@ -49,8 +49,6 @@ public class CombinationServiceImpl extends ServiceImpl<CombinationMapper, Combi
     @Autowired
     FileBusinessFeign fileBusinessFeign;
 
-
-
     /***
     * @description 组合方案多条件组合
     * @param combinationVO 组合方案

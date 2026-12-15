@@ -9,5 +9,4 @@ import com.itheima.bolee.points.pojo.DauTime;
  */
 public interface IDauTimeService extends IService<DauTime> {
 
-
 }

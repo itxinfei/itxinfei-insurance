@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 @FeignClient(value = "points-web",fallback = SaleReportFeignHystrix.class)
 public interface SaleReportFeign {
 
-
     /**
      * 日投保额度明细
      * @param reportTime 统计时间

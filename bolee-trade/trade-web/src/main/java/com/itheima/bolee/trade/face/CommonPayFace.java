@@ -53,7 +53,6 @@ public interface CommonPayFace {
      */
     TradeVO closeTrade(TradeVO tradeVO);
 
-
     /***
      * @description 为方便商户快速查账，支持商户通过本接口获取商户离线账单下载地址
      * @param tradeVO 退款交易单

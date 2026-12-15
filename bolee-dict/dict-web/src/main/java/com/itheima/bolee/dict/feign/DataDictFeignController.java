@@ -2,9 +2,6 @@ package com.itheima.bolee.dict.feign;
 
 import com.itheima.bolee.dict.service.IDataDictService;
 import com.itheima.bolee.framework.commons.dto.dict.DataDictVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +15,6 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequestMapping("data-dict-feign")
-@Api(tags = "数字字典feign")
 public class DataDictFeignController {
 
     @Autowired
@@ -29,9 +25,7 @@ public class DataDictFeignController {
      * @return List<DataDictVO>
      */
     @PostMapping("parent-key/{parentKey}")
-    @ApiOperation(value = "父项键查询",notes = "父项键查询")
-    @ApiImplicitParam(paramType = "path",name = "parentKey",value = "字典parentKey",example = "URGE_TYPE",dataType = "String")
-    List<DataDictVO> findDataDictVOByParentKey(@PathVariable("parentKey") String parentKey) {
+            List<DataDictVO> findDataDictVOByParentKey(@PathVariable("parentKey") String parentKey) {
         return dataDictService.findDataDictVOByParentKey(parentKey);
     }
 
@@ -40,9 +34,7 @@ public class DataDictFeignController {
      * @return DataDictVO
      */
     @PostMapping("data-key/{dataKey}")
-    @ApiOperation(value = "子项键查询",notes = "子项键查询")
-    @ApiImplicitParam(paramType = "path",name = "dataKey",value = "字典dataKey",example = "URGE_TYPE",dataType = "String")
-    DataDictVO findDataDictVOByDataKey(@PathVariable("dataKey")String dataKey){
+            DataDictVO findDataDictVOByDataKey(@PathVariable("dataKey")String dataKey){
         return dataDictService.findDataDictVOByDataKey(dataKey);
     }
 

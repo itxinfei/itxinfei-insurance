@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_insurance_sieving")
-@ApiModel(value="InsuranceSieving对象", description="初筛结果")
 public class InsuranceSieving extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -31,20 +28,14 @@ public class InsuranceSieving extends BasePojo {
         this.sortNo=sortNo;
     }
 
-    @ApiModelProperty(value = "姓名")
-    private String name;
+        private String name;
 
-    @ApiModelProperty(value = "疾病列表")
-    private String sicksName;
+        private String sicksName;
 
-    @ApiModelProperty(value = "疾病key列表")
-    private String sicksKey;
+        private String sicksKey;
 
-    @ApiModelProperty(value = "初筛结果")
-    private Boolean result;
+        private Boolean result;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

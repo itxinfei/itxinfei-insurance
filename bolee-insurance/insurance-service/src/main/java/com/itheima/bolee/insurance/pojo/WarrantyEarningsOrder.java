@@ -11,8 +11,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.time.LocalDateTime;
 import java.util.Date;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,7 +24,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_warranty_earnings_order")
-@ApiModel(value="WarrantyEarningsOrder对象", description="给付计划订单")
 public class WarrantyEarningsOrder extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -46,43 +43,32 @@ public class WarrantyEarningsOrder extends BasePojo {
         this.sortNo=sortNo;
     }
 
-    @ApiModelProperty(value = "订单编号")
-    private String orderNo;
+        private String orderNo;
 
-    @ApiModelProperty(value = "当期赔付")
-    private BigDecimal premium;
+        private BigDecimal premium;
 
-    @ApiModelProperty(value = "保单编号")
-    private String warrantyNo;
+        private String warrantyNo;
 
-    @ApiModelProperty(value = "当前期数")
-    private String currentPeriod;
+        private String currentPeriod;
 
-    @ApiModelProperty(value = "计划时间")
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+        @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")//set
     private LocalDateTime scheduleTime;
 
-    @ApiModelProperty(value = "实际时间")
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+        @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")//set
     private LocalDateTime actualTime;
 
-    @ApiModelProperty(value = "状态（0未赔付 1已赔付 2 断保中止 3断保终止）")
-    private String orderState;
+        private String orderState;
 
-    @ApiModelProperty(value = "投保人姓名")
-    private String applicantName;
+        private String applicantName;
 
-    @ApiModelProperty(value = "投保人身份证号码")
-    private String applicantIdentityCard;
+        private String applicantIdentityCard;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

@@ -8,5 +8,4 @@ import com.itheima.bolee.points.pojo.DoInsureDpv;
  */
 public interface IDoInsureDpvService extends IService<DoInsureDpv> {
 
-
 }

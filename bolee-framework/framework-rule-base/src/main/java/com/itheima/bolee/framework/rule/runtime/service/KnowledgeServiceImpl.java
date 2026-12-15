@@ -15,7 +15,6 @@
  ******************************************************************************/
 package com.itheima.bolee.framework.rule.runtime.service;
 
-
 import com.itheima.bolee.framework.rule.RuleException;
 import com.itheima.bolee.framework.rule.runtime.KnowledgePackage;
 import com.itheima.bolee.framework.rule.runtime.cache.CacheUtils;

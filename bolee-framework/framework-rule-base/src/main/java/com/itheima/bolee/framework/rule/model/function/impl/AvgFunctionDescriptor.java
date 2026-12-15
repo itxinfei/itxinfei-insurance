@@ -24,7 +24,6 @@ import com.itheima.bolee.framework.rule.runtime.WorkingMemory;
 import java.math.BigDecimal;
 import java.util.Collection;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年7月22日

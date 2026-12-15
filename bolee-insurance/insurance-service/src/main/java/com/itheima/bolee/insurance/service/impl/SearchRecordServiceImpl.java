@@ -45,7 +45,6 @@ import java.util.stream.Collectors;
 @Service
 public class SearchRecordServiceImpl extends ServiceImpl<SearchRecordMapper, SearchRecord> implements ISearchRecordService {
 
-
     @Autowired
     private IInsuranceService insuranceService;
 
@@ -179,7 +178,6 @@ public class SearchRecordServiceImpl extends ServiceImpl<SearchRecordMapper, Sea
             throw new ProjectException(SearchRecordEnum.LIST_FAIL);
         }
     }
-
 
     /**
      * 查询排名前10的记录

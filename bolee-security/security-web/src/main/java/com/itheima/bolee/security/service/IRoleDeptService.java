@@ -11,7 +11,6 @@ import java.util.List;
  */
 public interface IRoleDeptService extends IService<RoleDept> {
 
-
     /***
      * @description 删除角色对应数据权限
      * @param roleId
@@ -25,6 +24,5 @@ public interface IRoleDeptService extends IService<RoleDept> {
      * @return
      */
     Boolean deleteRoleDeptInRoleId(List<Long> roleIds);
-
 
 }

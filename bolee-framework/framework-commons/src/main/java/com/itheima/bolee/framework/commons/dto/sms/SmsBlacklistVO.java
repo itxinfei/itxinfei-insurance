@@ -1,7 +1,6 @@
 package com.itheima.bolee.framework.commons.dto.sms;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -24,9 +23,7 @@ public class SmsBlacklistVO extends BaseVO {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "手机号码")
-    private String mobile;
+        private String mobile;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 }

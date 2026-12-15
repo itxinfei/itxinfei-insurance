@@ -55,7 +55,6 @@ public class InsuranceMatchIng implements FlowNodeAction {
     @Autowired
     private IWorryFreeInsuranceMatchService worryFreeInsuranceMatchService;
 
-
     //进行产品匹配
     @Override
     public void execute(FlowContext flowContext) {

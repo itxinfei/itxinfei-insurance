@@ -2,8 +2,6 @@ package com.itheima.bolee.framework.commons.dto.trade;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,7 +16,6 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="SignContract对象", description="签约合同")
 public class SignContractVO extends BaseVO {
 
     private static final long serialVersionUID = 1L;
@@ -38,35 +35,25 @@ public class SignContractVO extends BaseVO {
         this.agreementNo = agreementNo;
     }
 
-    @ApiModelProperty(value = "合同编号:关联业务")
-    private String contractNo;
+        private String contractNo;
 
-    @ApiModelProperty(value = "商户签约号")
-    private String externalAgreementNo;
+        private String externalAgreementNo;
 
-    @ApiModelProperty(value = "支付宝签约号:关联支付")
-    private String agreementNo;
+        private String agreementNo;
 
-    @ApiModelProperty(value = "签约状态：1. TEMP：暂存，协议未生效过；2. NORMAL：正常；3. STOP：暂停")
-    private String signState;
+        private String signState;
 
-    @ApiModelProperty(value = "支付渠道【支付宝、微信】")
-    private String tradeChannel;
+        private String tradeChannel;
 
-    @ApiModelProperty(value = "周期类型")
-    private String rulePeriodType;
+        private String rulePeriodType;
 
-    @ApiModelProperty(value = "周期数")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long rulePeriod;
 
-    @ApiModelProperty(value = "总金额")
-    private BigDecimal ruleTotalAmount;
+        private BigDecimal ruleTotalAmount;
 
-    @ApiModelProperty(value = "总金额")
-    private BigDecimal ruleSingleAmount;
+        private BigDecimal ruleSingleAmount;
 
-    @ApiModelProperty(value = "扣款总次数")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long ruleTotalPayments;
 }

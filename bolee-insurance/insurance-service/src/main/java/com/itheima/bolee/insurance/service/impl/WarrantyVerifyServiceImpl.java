@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class WarrantyVerifyServiceImpl extends ServiceImpl<WarrantyVerifyMapper, WarrantyVerify> implements IWarrantyVerifyService {
 
-
     /***
     * @description 合同核保多条件组合
     * @param warrantyVerifyVO 合同核保

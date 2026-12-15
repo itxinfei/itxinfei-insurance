@@ -34,7 +34,6 @@ import org.springframework.cache.annotation.Caching;
 @Service
 public class BrowsingHistoryServiceImpl extends ServiceImpl<BrowsingHistoryMapper, BrowsingHistory> implements IBrowsingHistoryService {
 
-
     /***
     * @description 浏览记录多条件组合
     * @param browsingHistoryVO 浏览记录

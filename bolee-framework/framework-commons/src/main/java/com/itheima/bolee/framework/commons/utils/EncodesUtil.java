@@ -10,7 +10,6 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 
-
 /**
  * @Description 封装各种格式的编码解码工具类
  */

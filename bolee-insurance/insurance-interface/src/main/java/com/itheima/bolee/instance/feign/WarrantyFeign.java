@@ -1,6 +1,5 @@
 package com.itheima.bolee.instance.feign;
 
-
 import com.itheima.bolee.framework.commons.basic.ResponseResult;
 import com.itheima.bolee.framework.commons.dto.analysis.AnalysisCustomerInsuranceDTO;
 import com.itheima.bolee.framework.commons.dto.analysis.AnalysisCustomerSexDTO;
@@ -13,13 +12,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 import java.util.List;
 
-
 /**
  * WarrantyFeign
  */
 @FeignClient(value = "insurance-mgt",fallback = WarrantyHystrix.class)
 public interface WarrantyFeign {
-
 
     /**
      * 系统监听：清理合同保单

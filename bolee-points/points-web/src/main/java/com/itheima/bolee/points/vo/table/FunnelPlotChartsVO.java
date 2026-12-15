@@ -1,7 +1,5 @@
 package com.itheima.bolee.points.vo.table;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +15,6 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="FunnelPlotGraphVO对象", description="统计分析:漏斗图VO类")
 public class FunnelPlotChartsVO {
 
     @Builder
@@ -26,10 +23,8 @@ public class FunnelPlotChartsVO {
         this.label=label;
     }
 
-    @ApiModelProperty(value = "阶段名")
-    private List<String> label;
+        private List<String> label;
 
-    @ApiModelProperty(value = "每个具体阶段")
-    private List<FunnelPlotChartsIndexVO> value;
+        private List<FunnelPlotChartsIndexVO> value;
 
 }

@@ -18,6 +18,4 @@ public class FileConstant {
     //状态：发送中
     public static final String STATUS_SENDING = "SENDING";
 
-
-
 }

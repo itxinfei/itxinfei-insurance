@@ -16,13 +16,11 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "baidu")
 public class OutInterfaceSourceConfig {
 
-
     /**
      * 当前应用的ak
      */
     @Value("${baidu.apikey}")
     private String apiKey;
-
 
     /**
      * 当前应用的sk

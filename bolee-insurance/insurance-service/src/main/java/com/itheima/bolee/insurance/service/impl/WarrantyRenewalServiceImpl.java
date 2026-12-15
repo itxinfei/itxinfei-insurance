@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class WarrantyRenewalServiceImpl extends ServiceImpl<WarrantyRenewalMapper, WarrantyRenewal> implements IWarrantyRenewalService {
 
-
     /***
     * @description 合同续期多条件组合
     * @param warrantyRenewalVO 合同续期

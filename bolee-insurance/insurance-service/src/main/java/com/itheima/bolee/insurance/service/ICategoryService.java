@@ -24,7 +24,6 @@ public interface ICategoryService extends IService<Category> {
      */
     Page<CategoryVO> findPage(CategoryVO categoryVO, int pageNum, int pageSize);
 
-
     /**
      * @Description 保险分类新增
      * @param categoryVO 保险分类查询条件
@@ -52,7 +51,6 @@ public interface ICategoryService extends IService<Category> {
      * @return: List<CategoryVO>
      */
     List<CategoryVO> findList(CategoryVO categoryVO);
-
 
     /**
      * @description 分类树形

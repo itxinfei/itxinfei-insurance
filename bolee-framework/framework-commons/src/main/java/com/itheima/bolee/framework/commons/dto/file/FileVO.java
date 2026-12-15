@@ -3,7 +3,6 @@ package com.itheima.bolee.framework.commons.dto.file;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.constant.file.FileConstant;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -40,50 +39,35 @@ public class FileVO extends BaseVO {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "业务ID")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long businessId;
 
-    @ApiModelProperty(value = "业务类型")
-    private String businessType;
+        private String businessType;
 
-    @ApiModelProperty(value = "后缀名")
-    private String suffix;
+        private String suffix;
 
-    @ApiModelProperty(value = "文件名")
-    private String fileName;
+        private String fileName;
 
-    @ApiModelProperty(value = "访问路径")
-    private String pathUrl;
+        private String pathUrl;
 
-    @ApiModelProperty(value = "存储标识（不同的存储标识参考FileConstant）,现支持 aliyunoss、qiniu ")
-    private String storeFlag;
+        private String storeFlag;
 
-    @ApiModelProperty(value = "存储空间名称")
-    private String bucketName;
+        private String bucketName;
 
-    @ApiModelProperty(value = "base64图片")
-    private String base64Image;
+        private String base64Image;
 
-    @ApiModelProperty(value = "分片上传文件Id")
-    private String uploadId;
+        private String uploadId;
 
-    @ApiModelProperty(value = "是否自动生成文件存储目录,如果在storeFilename指定了目录，此值设置为false")
-    private Boolean autoCatalog;
+        private Boolean autoCatalog;
 
-    @ApiModelProperty(value = "md5值")
-    private String md5;
+        private String md5;
 
-    @ApiModelProperty(value = "分片上传分片信息")
-    private List<String> partETags;
+        private List<String> partETags;
 
-    @ApiModelProperty(value = "上传状态")
-    private String status;
+        private String status;
 
-    @ApiModelProperty(value = "企业号")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "历史上传:0 历史有此文件 1、历史无此文件")
-    private String isHistory;
+        private String isHistory;
 
 }

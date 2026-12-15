@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_category_condition")
-@ApiModel(value="CategoryCondition对象", description="分类筛选项")
 public class CategoryCondition extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -31,18 +28,13 @@ public class CategoryCondition extends BasePojo {
         this.remake=remake;
     }
 
-    @ApiModelProperty(value = "分类编号")
-    private String categoryNo;
+        private String categoryNo;
 
-    @ApiModelProperty(value = "条件项key")
-    private String conditionKey;
+        private String conditionKey;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "备注")
-    private String remake;
+        private String remake;
 
-    @ApiModelProperty(value = "条件项名称")
-    private String conditionKeyName;
+        private String conditionKeyName;
 }

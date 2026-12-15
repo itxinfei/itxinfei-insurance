@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -17,15 +15,11 @@ import java.util.Map;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="问卷详情", description="每个疾病的问卷详情信息")
 public class QuestionVO {
 
-    @ApiModelProperty(value = "问卷唯一标识")
-    private String questionKey;
+        private String questionKey;
 
-    @ApiModelProperty(value = "标题")
-    private String title;
+        private String title;
 
-    @ApiModelProperty(value = "用户选项")
-    private List<ChosesVO> choses;
+        private List<ChosesVO> choses;
 }

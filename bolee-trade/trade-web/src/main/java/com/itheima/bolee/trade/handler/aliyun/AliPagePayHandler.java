@@ -26,7 +26,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class AliPagePayHandler  extends AliCommonPayHandler implements PagePayHandler {
 
-
     @Override
     public TradeVO pageTrade(TradeVO tradeVO) {
         //1、交易前置处理：检测交易单参数

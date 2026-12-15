@@ -14,7 +14,6 @@ import java.util.List;
 @Mapper
 public interface InsuranceTopMapper extends BaseMapper<InsuranceTop> {
 
-
     /**
      * SELECT top.* FROM `tab_insurance_top` top LEFT JOIN `tab_insurance` insure ON insure.id = top.`insurance_id` WHERE insure.`data_state` = 0 AND top.`create_time`>= DATE_SUB(CURDATE(), INTERVAL 30 DAY) ORDER BY top.sales_volume DESC LIMIT 3;
      * @param dataState 数据状态

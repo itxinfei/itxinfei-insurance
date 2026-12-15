@@ -1,6 +1,5 @@
 package com.itheima.bolee.framework.commons.dto.analysis;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 
@@ -14,10 +13,8 @@ import lombok.Data;
 @Data
 public class AnalysisCustomerSexDTO {
 
-    @ApiModelProperty(value = "保单男性数量")
-    private Integer sexManNums;
+        private Integer sexManNums;
 
-    @ApiModelProperty(value = "保单女性数量")
-    private Integer sexWomanNums;
+        private Integer sexWomanNums;
 
 }

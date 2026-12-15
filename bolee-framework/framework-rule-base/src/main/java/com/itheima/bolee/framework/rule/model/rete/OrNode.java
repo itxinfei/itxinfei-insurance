@@ -20,7 +20,6 @@ import com.itheima.bolee.framework.rule.runtime.rete.OrActivity;
 
 import java.util.Map;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年1月6日

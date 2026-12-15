@@ -1,7 +1,6 @@
 package com.itheima.bolee.framework.commons.dto.dict;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -27,16 +26,12 @@ public class DataDictVO extends BaseVO {
         this.discription = discription;
     }
 
-    @ApiModelProperty(value = "父key")
-    private String parentKey;
+        private String parentKey;
 
-    @ApiModelProperty(value = "数据字典KEY")
-    private String dataKey;
+        private String dataKey;
 
-    @ApiModelProperty(value = "值")
-    private String dataValue;
+        private String dataValue;
 
-    @ApiModelProperty(value = "描述")
-    private String discription;
+        private String discription;
 
 }

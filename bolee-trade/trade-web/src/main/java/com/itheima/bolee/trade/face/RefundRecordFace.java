@@ -10,7 +10,6 @@ import java.util.List;
  */
 public interface RefundRecordFace {
 
-
     /***
      * @description 按退款状态查询退款记录
      * @param refundStatus

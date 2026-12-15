@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,7 +19,6 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="InsureCategoryDTO对象", description="投保分类报表DTO")
 public class InsureCategoryDTO {
 
     @Builder
@@ -31,14 +28,11 @@ public class InsureCategoryDTO {
         this.reportTime = reportTime;
     }
 
-    @ApiModelProperty(value = "保险分类名称")
-    private String categoryName;
+        private String categoryName;
 
-    @ApiModelProperty(value = "投保次数")
-    private Long doInsureNums;
+        private Long doInsureNums;
 
-    @ApiModelProperty(value = "统计时间")
-    @JsonDeserialize(using = LocalDateDeserializer.class)
+        @JsonDeserialize(using = LocalDateDeserializer.class)
     @JsonSerialize(using = LocalDateSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd")

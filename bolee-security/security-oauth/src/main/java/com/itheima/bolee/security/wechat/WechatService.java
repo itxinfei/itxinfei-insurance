@@ -15,5 +15,4 @@ public interface WechatService {
      */
      String openId(String appId,String appSecret,String code);
 
-
 }

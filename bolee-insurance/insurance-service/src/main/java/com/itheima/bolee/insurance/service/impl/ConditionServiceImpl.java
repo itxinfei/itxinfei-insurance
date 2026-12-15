@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class ConditionServiceImpl extends ServiceImpl<ConditionMapper, Condition> implements IConditionService {
 
-
     /***
     * @description 筛选项多条件组合
     * @param conditionVO 筛选项

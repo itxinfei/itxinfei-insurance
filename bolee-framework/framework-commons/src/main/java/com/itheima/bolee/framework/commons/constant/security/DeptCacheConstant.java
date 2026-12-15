@@ -24,5 +24,4 @@ public class DeptCacheConstant extends CacheConstant {
 
     public static final String TREE= PREFIX+"tree";
 
-
 }

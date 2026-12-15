@@ -13,7 +13,6 @@ import java.util.List;
 @Component
 public class UserHtstrix implements UserFeign {
 
-
     @Override
     public UserVO usernameLogin(String username, String company) {
         return null;
@@ -48,6 +47,5 @@ public class UserHtstrix implements UserFeign {
     public UserVO findUserById(Long userId) {
         return null;
     }
-
 
 }

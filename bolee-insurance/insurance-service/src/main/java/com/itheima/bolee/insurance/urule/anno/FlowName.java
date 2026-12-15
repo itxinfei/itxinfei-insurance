@@ -1,6 +1,5 @@
 package com.itheima.bolee.insurance.urule.anno;
 
-
 import org.springframework.stereotype.Component;
 
 import java.lang.annotation.*;

@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class FileDownLoadHystrix implements FileDownLoadFeign {
 
-
     @Override
     public FileVO downLoad(Long fileId) {
         return null;

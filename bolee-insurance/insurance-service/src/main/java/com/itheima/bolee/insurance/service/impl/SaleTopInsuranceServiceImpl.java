@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class SaleTopInsuranceServiceImpl extends ServiceImpl<SaleTopInsuranceMapper, SaleTopInsurance> implements ISaleTopInsuranceService {
 
-
     /***
     * @description 多条件组合
     * @param saleTopInsuranceVO 

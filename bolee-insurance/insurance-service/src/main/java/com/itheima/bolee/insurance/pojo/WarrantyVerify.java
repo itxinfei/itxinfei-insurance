@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_warranty_verify")
-@ApiModel(value="WarrantyVerify对象", description="合同核保")
 public class WarrantyVerify extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -31,20 +28,14 @@ public class WarrantyVerify extends BasePojo {
         this.verifyMsg=verifyMsg;
     }
 
-    @ApiModelProperty(value = "保单编号")
-    private String warrantyNo;
+        private String warrantyNo;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "核保结果")
-    private String verifyCode;
+        private String verifyCode;
 
-    @ApiModelProperty(value = "核保信息")
-    private String verifyMsg;
-
+        private String verifyMsg;
 
 }

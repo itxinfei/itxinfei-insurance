@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +22,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="InsuranceCondition对象", description="保险筛选项")
 public class InsuranceConditionVO extends BaseVO {
 
     @Builder
@@ -40,27 +37,19 @@ public class InsuranceConditionVO extends BaseVO {
         this.insuranceIds= insuranceIds;
     }
 
-    @ApiModelProperty(value = "保险产品ID")
-    private String insuranceId;
+        private String insuranceId;
 
-    @ApiModelProperty(value = "条件项key")
-    private String conditionKey;
+        private String conditionKey;
 
-    @ApiModelProperty(value = "条件项名称")
-    private String conditionKeyName;
+        private String conditionKeyName;
 
-    @ApiModelProperty(value = "条件项值")
-    private String conditionVal;
+        private String conditionVal;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "备注")
-    private String remake;
+        private String remake;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "批量操作：保险id")
-    private Long[] insuranceIds;
+        private Long[] insuranceIds;
 }

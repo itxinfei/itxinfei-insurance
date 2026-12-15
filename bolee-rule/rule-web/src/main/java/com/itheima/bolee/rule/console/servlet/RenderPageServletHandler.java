@@ -26,7 +26,6 @@ import org.springframework.context.ApplicationContextAware;
 
 import com.itheima.bolee.framework.rule.Utils;
 
-
 /**
  * @author Jacky.gao
  * @since 2016年6月6日

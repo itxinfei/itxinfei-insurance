@@ -86,5 +86,4 @@ public interface IPlanSafeguardService extends IService<PlanSafeguard> {
      */
     List<PlanSafeguardVO> findByPlanId(Long planId);
 
-
 }

@@ -1,6 +1,5 @@
 package com.itheima.bolee.framework.commons.dto.security;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,12 +19,9 @@ public class MenuMetaVO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "标题")
-    private String title;
+        private String title;
 
-    @ApiModelProperty(value = "图标")
-    private String icon;
+        private String icon;
 
-    @ApiModelProperty(value = "角色")
-    private List<String> roles;
+        private List<String> roles;
 }

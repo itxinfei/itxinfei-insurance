@@ -36,7 +36,6 @@ public class InsureConstant extends SuperConstant{
     //是否有问题（是0 否1）
     public static final String IS_PROBLEM_0 = "0";
 
-
     //校验规则：0医疗 1重疾 2意外 3养老 4年金 5旅游 6宠物 7定寿
     public static final String CHECK_RULE_0  = "0";
     public static final String CHECK_RULE_1  = "1";
@@ -101,7 +100,6 @@ public class InsureConstant extends SuperConstant{
     public static boolean checkIsInsureType(String type) {
         return HOT_INSURANCE_TYPE_INSURE.equals(type);
     }
-
 
     /**
      * 判断是否是理财险

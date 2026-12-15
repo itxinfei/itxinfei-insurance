@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.dto.sms;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
 import com.itheima.bolee.framework.commons.dto.basic.OtherConfigVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -37,40 +36,28 @@ public class SmsChannelVO extends BaseVO {
         this.otherConfigs = otherConfigs;
     }
 
-    @ApiModelProperty(value = "通道名称")
-    private String channelName;
+        private String channelName;
 
-    @ApiModelProperty(value = "通道唯一标记")
-    private String channelLabel;
+        private String channelLabel;
 
-    @ApiModelProperty(value = "通道类型，1：文字，2：语音，3：推送")
-    private String channelType;
+        private String channelType;
 
-    @ApiModelProperty(value = "域名")
-    private String domain;
+        private String domain;
 
-    @ApiModelProperty(value = "秘钥id")
-    private String accessKeyId;
+        private String accessKeyId;
 
-    @ApiModelProperty(value = "秘钥值")
-    private String accessKeySecret;
+        private String accessKeySecret;
 
-    @ApiModelProperty(value = "其他配置")
-    private String otherConfig;
+        private String otherConfig;
 
-    @ApiModelProperty(value = "优先级")
-    private String level;
+        private String level;
 
-    @ApiModelProperty(value = "短信申请说明")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "选中节点")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "扩展配置",dataType = "OtherConfigVO")
-    private List<OtherConfigVO> otherConfigs;
+        private List<OtherConfigVO> otherConfigs;
 
 }

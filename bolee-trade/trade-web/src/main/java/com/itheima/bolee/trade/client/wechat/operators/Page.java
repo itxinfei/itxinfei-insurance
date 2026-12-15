@@ -69,5 +69,4 @@ public class Page {
         return pagePayResponse;
     }
 
-
 }

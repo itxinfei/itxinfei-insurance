@@ -35,7 +35,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class CoefficentServiceImpl extends ServiceImpl<CoefficentMapper, Coefficent> implements ICoefficentService {
 
-
     /***
     * @description 系数项多条件组合
     * @param coefficentVO 系数项

@@ -15,7 +15,6 @@
  ******************************************************************************/
 package com.itheima.bolee.framework.rule.model.flow;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年4月20日

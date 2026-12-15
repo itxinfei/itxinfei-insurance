@@ -1,7 +1,6 @@
 package com.itheima.bolee.insurance.web;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.google.common.collect.Lists;
 import com.itheima.bolee.framework.commons.basic.ResponseResult;
 import com.itheima.bolee.framework.commons.constant.basic.SuperConstant;
@@ -16,10 +15,6 @@ import com.itheima.bolee.insurance.dto.CategoryVO;
 import com.itheima.bolee.insurance.dto.CombinationVO;
 import com.itheima.bolee.insurance.dto.InsuranceVO;
 import com.itheima.bolee.insurance.service.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +26,6 @@ import java.util.List;
  * @Description 销售平台首页
  */
 @Slf4j
-@Api(tags = "销售平台首页")
 @RestController
 @RequestMapping("index")
 public class IndexController {
@@ -57,9 +51,7 @@ public class IndexController {
      * @return
      */
     @PostMapping("tree")
-    @ApiOperation(value = "分类树形",notes = "分类树形")
-    @ApiImplicitParam(name = "categoryVO",value = "分类对象",required = false,dataType = "CategoryVO")
-    @ApiOperationSupport(includeParameters = {"categoryVO.parentCategoryNo","categoryVO.categoryType","categoryVO.checkedCategoryNos"})
+            @ApiOperationSupport(includeParameters = {"categoryVO.parentCategoryNo","categoryVO.categoryType","categoryVO.checkedCategoryNos"})
     public ResponseResult<TreeVO> categoryTreeVO(@RequestBody CategoryVO categoryVO) {
         TreeVO treeVO = categoryService.categoryTreeVO(categoryVO.getParentCategoryNo(), categoryVO.getCategoryType(),categoryVO.getCheckedCategoryNos());
         return ResponseResultBuild.successBuild(treeVO);
@@ -71,8 +63,7 @@ public class IndexController {
      * @return List<CategoryVO>
      * @description 获取首页分类-->tab_category-->category_type:1
      */
-    @ApiOperation(value = "产品分类", notes = "产品分类")
-    @PostMapping("/find-index-category-product")
+        @PostMapping("/find-index-category-product")
     public ResponseResult<List<CategoryVO>> findIndexCategory() {
         List<Long> nodeFloors = Lists.newArrayList(2L);
         CategoryVO categoryVO = CategoryVO.builder().
@@ -90,8 +81,7 @@ public class IndexController {
      * @return: Page<InsureVO>
      */
     @PostMapping("find-hotspot-insurePage")
-    @ApiOperation(value = "热点保险推荐", notes = "APP首页热点保险推荐分页")
-    public ResponseResult<List<InsuranceVO>> findHotspotInsurePage() {
+        public ResponseResult<List<InsuranceVO>> findHotspotInsurePage() {
         InsuranceVO insuranceVO = InsuranceVO.builder().
                 showIndex(InsureConstant.SHOW_INDEX_STATE_0).
                 dataState(InsureConstant.DATA_STATE_0).
@@ -104,8 +94,7 @@ public class IndexController {
      * 获取所有的产品分类
      * 产品分类-->tab_category-->category_type:1
      */
-    @ApiOperation(value = "推荐分类", notes = "推荐分类")
-    @PostMapping("/find-index-category-recommend")
+        @PostMapping("/find-index-category-recommend")
     public ResponseResult<List<CategoryVO>> findCategoryRecommend() {
         CategoryVO categoryVO = CategoryVO.builder().
             categoryType(CategoryConstant.RECOMMEND_TYPE).
@@ -123,9 +112,7 @@ public class IndexController {
      * @return: Page<InsureVO>
      */
     @PostMapping("recommend-insure-list")
-    @ApiOperation(value = "推荐保险列表", notes = "推荐保险列表")
-    @ApiImplicitParam(name = "recommendCategoryNo", value = "保险类型", required = false, dataType = "String")
-    public ResponseResult<List<InsuranceVO>> recommendInsureList(@RequestParam(value = "recommendCategoryNo",required = false) String recommendCategoryNo) {
+            public ResponseResult<List<InsuranceVO>> recommendInsureList(@RequestParam(value = "recommendCategoryNo",required = false) String recommendCategoryNo) {
         InsuranceVO insuranceVO = InsuranceVO.builder().
                 showIndex(InsureConstant.SHOW_INDEX_STATE_0).
                 dataState(InsureConstant.DATA_STATE_0).
@@ -144,9 +131,7 @@ public class IndexController {
      * -->tab_insurance-->optimization 或者 relieved
      */
     @PostMapping("glod-insurance-list/{category}")
-    @ApiOperation(value = "金牌好品", notes = "金牌好品")
-    @ApiImplicitParam(name = "category", value = "保险分类编号", required = true, dataType = "Long", paramType = "path", example = "分类接口中获得的内容")
-    public ResponseResult<List<InsuranceVO>> glodInsurancelist(@PathVariable("category") String category) {
+            public ResponseResult<List<InsuranceVO>> glodInsurancelist(@PathVariable("category") String category) {
         InsuranceVO insuranceVO = InsuranceVO.builder().
                 dataState(SuperConstant.DATA_STATE_0).
                 categoryNo(Long.valueOf(category)).
@@ -160,8 +145,7 @@ public class IndexController {
      * @description 保险方案
      */
     @PostMapping("insurance-plan")
-    @ApiOperation(value = "保险方案", notes = "保险方案")
-    public ResponseResult<List<CombinationVO>> insurancePlan() {
+        public ResponseResult<List<CombinationVO>> insurancePlan() {
         Page<CombinationVO> page = combinationService.findPage(CombinationVO.builder().dataState(SuperConstant.DATA_STATE_0).build(), 0, 6);
         return ResponseResultBuild.successBuild(page.getRecords());
     }
@@ -171,8 +155,7 @@ public class IndexController {
      * @return List<BannerVO>
      */
     @GetMapping("list")
-    @ApiOperation(value = "banner查询列表",notes = "banner查询列表")
-    public ResponseResult<List<BannerVO>> bannerList() {
+        public ResponseResult<List<BannerVO>> bannerList() {
         BannerVO bannerVO = BannerVO.builder()
             .dataState(SuperConstant.DATA_STATE_0)
             .build();

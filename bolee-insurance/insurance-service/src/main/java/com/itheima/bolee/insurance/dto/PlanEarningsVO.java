@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="PlanEarnings对象", description="方案给付")
 public class PlanEarningsVO extends BaseVO {
 
     @Builder
@@ -34,19 +31,14 @@ public class PlanEarningsVO extends BaseVO {
         this.earningsJson=earningsJson;
     }
 
-    @ApiModelProperty(value = "保险方案id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long palnId;
 
-    @ApiModelProperty(value = "给付类型:0终身领取 1固定领取")
-    private String earningsType;
+        private String earningsType;
 
-    @ApiModelProperty(value = "周期数")
-    private Integer periods;
+        private Integer periods;
 
-    @ApiModelProperty(value = "领取计划")
-    private String earningsJson;
+        private String earningsJson;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 }

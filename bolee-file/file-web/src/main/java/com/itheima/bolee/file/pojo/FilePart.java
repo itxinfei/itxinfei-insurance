@@ -2,8 +2,6 @@ package com.itheima.bolee.file.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_file_part")
-@ApiModel(value="FilePart对象", description="分片上传")
 public class FilePart extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -34,28 +31,20 @@ public class FilePart extends BasePojo {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "唯一上传id")
-    private String uploadId;
+        private String uploadId;
 
-    @ApiModelProperty(value = "当前片数")
-    private Integer partNumber;
+        private Integer partNumber;
 
-    @ApiModelProperty(value = "分片上传结果(json)")
-    private String uploadResult;
+        private String uploadResult;
 
-    @ApiModelProperty(value = "md5值")
-    private String md5;
+        private String md5;
 
-    @ApiModelProperty(value = "存储空间名称")
-    private String bucketName;
+        private String bucketName;
 
-    @ApiModelProperty(value = "文件名")
-    private String fileName;
+        private String fileName;
 
-    @ApiModelProperty(value = "存储源标识，参考FileConstant")
-    private String storeFlag;
+        private String storeFlag;
 
-    @ApiModelProperty(value = "企业号")
-    private String companyNo;
+        private String companyNo;
 
 }

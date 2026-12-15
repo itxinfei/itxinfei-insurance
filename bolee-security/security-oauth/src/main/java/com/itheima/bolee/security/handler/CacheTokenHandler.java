@@ -1,7 +1,7 @@
 package com.itheima.bolee.security.handler;
 
 import com.itheima.bolee.framework.commons.dto.security.UserVO;
-import org.springframework.security.oauth2.common.OAuth2AccessToken;
+import com.itheima.bolee.security.token.AccessToken;
 
 /**
  * @ClassName CacheTokenHandler.java
@@ -9,13 +9,12 @@ import org.springframework.security.oauth2.common.OAuth2AccessToken;
  */
 public interface CacheTokenHandler {
 
-
     /***
      * @description 缓存token
      * @param oAuth2AccessToken
      * @return
      */
-    UserVO cacheToken(OAuth2AccessToken oAuth2AccessToken);
+    UserVO cacheToken(AccessToken oAuth2AccessToken);
 
     /***
      * @description 缓存token

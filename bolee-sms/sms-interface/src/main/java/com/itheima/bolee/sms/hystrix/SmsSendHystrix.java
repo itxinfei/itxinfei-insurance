@@ -12,7 +12,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class SmsSendHystrix implements SmsSendFeign {
 
-
     @Override
     public Boolean sendSmsForMq(SendMessageVO sendMessageVO) {
         return null;

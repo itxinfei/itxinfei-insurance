@@ -23,7 +23,6 @@ public class DataDictCacheConstant extends CacheConstant {
     //page分页
     public static final String PAGE= PREFIX+"page";
 
-
     public static final String QUESTION = PREFIX+"question";
 
 }

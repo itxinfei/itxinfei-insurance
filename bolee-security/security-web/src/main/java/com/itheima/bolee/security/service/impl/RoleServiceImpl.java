@@ -205,7 +205,6 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements IR
         }
     }
 
-
     @Transactional
     @Caching(evict = {@CacheEvict(value = RoleCacheConstant.PAGE,allEntries = true),
             @CacheEvict(value = RoleCacheConstant.LIST,allEntries = true),

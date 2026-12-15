@@ -13,7 +13,6 @@ import java.util.List;
 @Component
 public class SmsSendRecordHystrix implements SmsSendRecordFegin {
 
-
     @Override
     public List<SmsSendRecordVO> callBackSmsSendRecords() {
         return null;

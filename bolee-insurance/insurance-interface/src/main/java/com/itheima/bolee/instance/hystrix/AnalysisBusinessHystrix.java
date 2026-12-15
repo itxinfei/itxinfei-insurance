@@ -19,7 +19,6 @@ import java.util.List;
 @Component
 public class AnalysisBusinessHystrix implements AnalysisBusinessFeign {
 
-
     @Override
     public AnalysisCustomerInsuranceDTO countCustomerInstance() {
         return null;

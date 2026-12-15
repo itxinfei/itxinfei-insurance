@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_banner")
-@ApiModel(value="Banner对象", description="")
 public class Banner extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -29,12 +26,9 @@ public class Banner extends BasePojo {
         this.bannerType=bannerType;
     }
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "调整路径")
-    private String url;
+        private String url;
 
-    @ApiModelProperty(value = "导航类型（0首页 1推荐）")
-    private String bannerType;
+        private String bannerType;
 }

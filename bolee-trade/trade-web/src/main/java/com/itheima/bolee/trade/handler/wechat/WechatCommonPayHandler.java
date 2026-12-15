@@ -263,5 +263,4 @@ public class WechatCommonPayHandler implements CommonPayHandler {
         throw  new RuntimeException("未支持：微信关下载账单!");
     }
 
-
 }

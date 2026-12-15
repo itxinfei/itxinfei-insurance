@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
 import com.itheima.bolee.framework.commons.dto.file.FileVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -21,7 +19,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="百度云Token对象", description="")
 public class BaiduCloudTokenVO extends BaseVO {
 
     @Builder
@@ -35,22 +32,15 @@ public class BaiduCloudTokenVO extends BaseVO {
         this.scope = scope;
     }
 
-    @ApiModelProperty(value = "百度云刷新Token")
-    private String refreshToken;
+        private String refreshToken;
 
-    @ApiModelProperty(value = "百度云超时时间")
-    private String expiresIn;
+        private String expiresIn;
 
-    @ApiModelProperty(value = "百度云session_key")
-    private String sessionKey;
+        private String sessionKey;
 
-    @ApiModelProperty(value = "百度云session_secret")
-    private String sessionSecret;
-    @ApiModelProperty(value = "百度云访问token")
-    private String accessToken;
+        private String sessionSecret;
+        private String accessToken;
 
-    @ApiModelProperty(value = "百度云scope")
-    private String scope;
-
+        private String scope;
 
 }

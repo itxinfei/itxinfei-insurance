@@ -20,7 +20,6 @@ public class PrivateKeySigner implements Signer {
         this.privateKey = privateKey;
     }
 
-
     @Override
     public String sign(byte[] message) {
         Sign sign = SecureUtil.sign(SignAlgorithm.SHA256withRSA,Base64.decodeBase64(privateKey),null);

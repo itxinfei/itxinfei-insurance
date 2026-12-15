@@ -42,8 +42,6 @@ public class CredentialsDTO {
      */
     private String nonce;
 
-
-
     /**
      * 构建签名字符串
      *  return request.getRequestLine().getMethod() + "\n"

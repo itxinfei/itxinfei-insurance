@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -24,18 +22,13 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode
-@ApiModel(value="PeriodicVo对象", description="领取周期计划")
 public class PeriodicVo implements Serializable {
 
-    @ApiModelProperty(value = "第几期")
-    private String periodic;
+        private String periodic;
 
-    @ApiModelProperty(value = "领取金额")
-    private BigDecimal receivedAmount;
+        private BigDecimal receivedAmount;
 
-
-    @ApiModelProperty(value = "领取时间")
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+        @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")//set

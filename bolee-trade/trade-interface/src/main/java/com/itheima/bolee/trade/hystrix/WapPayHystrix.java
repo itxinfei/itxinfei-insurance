@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class WapPayHystrix implements WapPayFeign {
 
-
     @Override
     public TradeVO wapTrade(TradeVO tradeVO) {
         return null;

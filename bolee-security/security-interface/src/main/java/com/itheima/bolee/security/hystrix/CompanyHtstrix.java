@@ -14,7 +14,6 @@ import java.util.List;
 @Component
 public class CompanyHtstrix implements CompanyFeign {
 
-
     @Override
     public CompanyVO findCompanyByNo(String companyNo) {
         return null;

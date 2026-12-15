@@ -68,5 +68,4 @@ public class Wap {
         return wapPayResponse;
     }
 
-
 }

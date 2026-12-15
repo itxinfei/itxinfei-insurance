@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,7 +16,6 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_customer_relation")
-@ApiModel(value="CustomerRelation对象", description="客户关系表")
 public class CustomerRelation extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -35,31 +32,22 @@ public class CustomerRelation extends BasePojo {
         this.customerId = customerId;
     }
 
-    @ApiModelProperty(value = "关系")
-    private String relation;
+        private String relation;
 
-    @ApiModelProperty(value = "名称")
-    private String name;
+        private String name;
 
-    @ApiModelProperty(value = "身份证号码")
-    private String identityCard;
+        private String identityCard;
 
-    @ApiModelProperty(value = "城市编号")
-    private String cityNo;
+        private String cityNo;
 
-    @ApiModelProperty(value = "收入")
-    private BigDecimal income;
+        private BigDecimal income;
 
-    @ApiModelProperty(value = "公司")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "社保状态（0有 1无）")
-    private String socialSecurity;
+        private String socialSecurity;
 
-    @ApiModelProperty("系统账号编号")
-    private String customerId;
+        private String customerId;
 
 }

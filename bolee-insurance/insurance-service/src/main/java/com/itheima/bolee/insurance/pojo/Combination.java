@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_combination")
-@ApiModel(value="Combination对象", description="组合方案")
 public class Combination extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -29,14 +26,10 @@ public class Combination extends BasePojo {
         this.riskScenario=riskScenario;
     }
 
-    @ApiModelProperty(value = "组合名称")
-    private String combinationName;
+        private String combinationName;
 
-    @ApiModelProperty(value = "风险分析")
-    private String riskAnalysis;
+        private String riskAnalysis;
 
-    @ApiModelProperty(value = "主要分析场景json")
-    private String riskScenario;
-
+        private String riskScenario;
 
 }

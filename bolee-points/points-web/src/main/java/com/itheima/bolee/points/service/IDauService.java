@@ -9,5 +9,4 @@ import com.itheima.bolee.points.pojo.Dnu;
  */
 public interface IDauService extends IService<Dau> {
 
-
 }

@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,7 +12,6 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="范围json属性对象", description="范围json属性对象")
 public class RangJsonAttribute implements Serializable {
 
     @Builder
@@ -25,17 +22,12 @@ public class RangJsonAttribute implements Serializable {
         this.endUnit = endUnit;
     }
 
-    @ApiModelProperty(value = "起始")
-    private String start;
+        private String start;
 
-    @ApiModelProperty(value = "起始单位")
-    private String startUnit;
+        private String startUnit;
 
-    @ApiModelProperty(value = "结束")
-    private String end;
+        private String end;
 
-    @ApiModelProperty(value = "结束单位")
-    private String endUnit;
-
+        private String endUnit;
 
 }

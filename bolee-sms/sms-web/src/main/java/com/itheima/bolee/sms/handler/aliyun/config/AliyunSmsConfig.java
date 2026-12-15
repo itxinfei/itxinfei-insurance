@@ -21,7 +21,6 @@ public class AliyunSmsConfig {
     @Autowired
     ISmsChannelService smsChannelService;
 
-
     /***
      * @description 获得配置
      * @return

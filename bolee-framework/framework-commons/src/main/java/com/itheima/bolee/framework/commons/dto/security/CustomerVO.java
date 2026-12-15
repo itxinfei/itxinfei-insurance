@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.dto.security;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
 import com.itheima.bolee.framework.commons.dto.file.FileVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -40,46 +39,32 @@ public class CustomerVO extends BaseVO {
         this.dataSecurityVO = dataSecurityVO;
     }
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "客户账号")
-    private String username;
+        private String username;
 
-    @ApiModelProperty(value = "密码")
-    private String password;
+        private String password;
 
-    @ApiModelProperty(value = "客户昵称")
-    private String nickName;
+        private String nickName;
 
-    @ApiModelProperty(value = "客户邮箱")
-    private String email;
+        private String email;
 
-    @ApiModelProperty(value = "客户端")
-    private String clientId;
+        private String clientId;
 
-    @ApiModelProperty(value = "真实姓名")
-    private String realName;
+        private String realName;
 
-    @ApiModelProperty(value = "手机号码")
-    private String mobile;
+        private String mobile;
 
-    @ApiModelProperty(value = "客户性别（0男 1女 2未知）")
-    private String sex;
+        private String sex;
 
-    @ApiModelProperty(value = "备注")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "三方openId")
-    private String openId;
+        private String openId;
 
-    @ApiModelProperty(value = "客户令牌")
-    private String userToken;
+        private String userToken;
 
-    @ApiModelProperty(value = "客户数据权限")
-    private DataSecurityVO dataSecurityVO;
+        private DataSecurityVO dataSecurityVO;
 
-    @ApiModelProperty(value = "文件VO对象")
-    private List<FileVO> fileVOs;
+        private List<FileVO> fileVOs;
 
 }

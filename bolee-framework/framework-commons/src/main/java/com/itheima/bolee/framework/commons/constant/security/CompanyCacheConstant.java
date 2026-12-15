@@ -25,5 +25,4 @@ public class CompanyCacheConstant extends CacheConstant {
     //站点
     public static final String WEBSITE = PREFIX+ "web-site:";
 
-
 }

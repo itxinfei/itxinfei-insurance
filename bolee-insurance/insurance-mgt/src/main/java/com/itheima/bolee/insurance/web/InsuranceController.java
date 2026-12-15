@@ -1,15 +1,10 @@
 package com.itheima.bolee.insurance.web;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.itheima.bolee.framework.commons.basic.ResponseResult;
 import com.itheima.bolee.framework.commons.utils.ResponseResultBuild;
 import com.itheima.bolee.insurance.dto.InsuranceVO;
 import com.itheima.bolee.insurance.service.IInsuranceService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +15,6 @@ import java.util.List;
  * @Description：保险产品响应接口
  */
 @Slf4j
-@Api(tags = "保险产品")
 @RestController
 @RequestMapping("insurance")
 public class InsuranceController {
@@ -36,13 +30,7 @@ public class InsuranceController {
      * @return: Page<InsuranceVO>
      */
     @PostMapping("page/{pageNum}/{pageSize}")
-    @ApiOperation(value = "保险产品分页",notes = "保险产品分页")
-    @ApiImplicitParams({
-        @ApiImplicitParam(name = "insuranceVO",value = "保险产品VO对象",required = true,dataType = "InsuranceVO"),
-        @ApiImplicitParam(paramType = "path",name = "pageNum",value = "页码",example = "1",dataType = "Integer"),
-        @ApiImplicitParam(paramType = "path",name = "pageSize",value = "每页条数",example = "10",dataType = "Integer")
-    })
-    @ApiOperationSupport(includeParameters = {"insuranceVO.categoryNo","insurance.checkRule",
+            @ApiOperationSupport(includeParameters = {"insuranceVO.categoryNo","insurance.checkRule",
         "insuranceVO.publishNumber","insuranceVO.categoryNo","insuranceVO.recommendCategoryNo",
         "insuranceVO.insuranceName","insuranceVO.optimization","insuranceVO.relieved",
         "insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson","insuranceVO.timeStart",
@@ -64,9 +52,7 @@ public class InsuranceController {
      * @return InsuranceVO
      */
     @PutMapping
-    @ApiOperation(value = "保存Insurance",notes = "添加Insurance")
-    @ApiImplicitParam(name = "insuranceVO",value = "保险产品VO对象",required = true,dataType = "InsuranceVO")
-    @ApiOperationSupport(includeParameters = {"insuranceVO.publishNumber","insuranceVO.categoryNo",
+            @ApiOperationSupport(includeParameters = {"insuranceVO.publishNumber","insuranceVO.categoryNo",
         "insuranceVO.recommendCategoryNo","insuranceVO.insuranceName","insuranceVO.goldSelection",
         "insuranceVO.carefree","insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson",
         "insuranceVO.timeStart","insuranceVO.timeStartUnit","insuranceVO.timeEnd",
@@ -87,9 +73,7 @@ public class InsuranceController {
      * @return Boolean 是否修改成功
      */
     @PatchMapping
-    @ApiOperation(value = "修改保险产品",notes = "修改保险产品")
-    @ApiImplicitParam(name = "insuranceVO",value = "保险产品VO对象",required = true,dataType = "InsuranceVO")
-    @ApiOperationSupport(includeParameters = {"insuranceVO.id","insuranceVO.publishNumber","insuranceVO.categoryNo",
+            @ApiOperationSupport(includeParameters = {"insuranceVO.id","insuranceVO.publishNumber","insuranceVO.categoryNo",
         "insuranceVO.recommendCategoryNo","insuranceVO.insuranceName","insuranceVO.goldSelection",
         "insuranceVO.carefree","insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson",
         "insuranceVO.timeStart","insuranceVO.timeStartUnit","insuranceVO.timeEnd",
@@ -109,9 +93,7 @@ public class InsuranceController {
      * @return List<InsuranceVO>
      */
     @PostMapping("list")
-    @ApiOperation(value = "多条件查询保险产品列表",notes = "多条件查询保险产品列表")
-    @ApiImplicitParam(name = "insuranceVO",value = "保险产品VO对象",required = true,dataType = "InsuranceVO")
-    @ApiOperationSupport(includeParameters = {"insuranceVO.publishNumber","insuranceVO.categoryNo",
+            @ApiOperationSupport(includeParameters = {"insuranceVO.publishNumber","insuranceVO.categoryNo",
             "insuranceVO.recommendCategoryNo","insuranceVO.insuranceName","insuranceVO.goldSelection",
             "insuranceVO.carefree","insuranceVO.showIndex","insuranceVO.labelsJson","insuranceVO.remakeJson",
             "insuranceVO.timeStart","insuranceVO.timeStartUnit","insuranceVO.timeEnd",
@@ -131,9 +113,7 @@ public class InsuranceController {
      * @return
      */
     @PostMapping("insurance/{insuranceId}")
-    @ApiOperation(value = "保险产品详情",notes = "保险产品详情")
-    @ApiImplicitParam(name = "insuranceId",value = "保险id",required = true,dataType = "String")
-    public ResponseResult<InsuranceVO> findInsuranceDetails(@PathVariable("insuranceId")String insuranceId){
+            public ResponseResult<InsuranceVO> findInsuranceDetails(@PathVariable("insuranceId")String insuranceId){
         InsuranceVO insuranceVO = insuranceService.findById(insuranceId);
         return ResponseResultBuild.successBuild(insuranceVO);
     }

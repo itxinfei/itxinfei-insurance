@@ -1,7 +1,6 @@
 
 package com.itheima.bolee.framework.mybatisplus.constant;
 
-
 /**
  * @Description 静态变量
  */

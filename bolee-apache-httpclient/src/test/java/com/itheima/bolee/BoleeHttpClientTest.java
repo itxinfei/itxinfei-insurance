@@ -57,9 +57,6 @@ public class BoleeHttpClientTest {
         System.out.println(map);
     }
 
-
-
-
     @Test
     public void BoleeHttpClientBuilderTest(){
         CloseableHttpClient httpclient = BoleeHttpClientBuilder.create()

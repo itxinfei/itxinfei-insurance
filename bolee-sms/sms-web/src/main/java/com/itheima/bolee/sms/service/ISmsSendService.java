@@ -35,5 +35,4 @@ public interface ISmsSendService {
      */
     Boolean retrySendSms(SmsSendRecordVO smsSendRecordVO) ;
 
-
 }

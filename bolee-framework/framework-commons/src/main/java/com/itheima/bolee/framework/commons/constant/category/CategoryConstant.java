@@ -17,7 +17,6 @@ public class CategoryConstant extends SuperConstant {
     //常量:首页不展示
     public static final String SHOW_INDEX_STATE_1 = "1";
 
-
     //分类类型：0推荐分类
     public static final String RECOMMEND_TYPE = "0";
 

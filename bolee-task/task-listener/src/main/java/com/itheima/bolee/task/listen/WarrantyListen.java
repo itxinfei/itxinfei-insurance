@@ -26,7 +26,6 @@ import java.io.IOException;
 @Slf4j
 public class WarrantyListen {
 
-
     @Autowired
     WarrantyFeign warrantyFeign;
 

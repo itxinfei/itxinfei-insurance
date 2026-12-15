@@ -3,8 +3,6 @@ package com.itheima.bolee.insurance.pojo;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,7 +15,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_worry_free_safeguard_quota")
-@ApiModel(value = "WorryFreeSafeguardQuota对象", description = "省心配流程保障配额记录")
 public class WorryFreeSafeguardQuota extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -34,30 +31,22 @@ public class WorryFreeSafeguardQuota extends BasePojo {
         this.sortNo = sortNo;
     }
 
-    @ApiModelProperty(value = "保障项列表 json")
-    private String safeguards;
+        private String safeguards;
 
-    @ApiModelProperty(value = "医疗配额")
-    @TableField("medicalAmount")
+        @TableField("medicalAmount")
     private Long medicalAmount;
 
-    @ApiModelProperty(value = "意外配额")
-    @TableField("accidentAmount")
+        @TableField("accidentAmount")
     private Long accidentAmount;
 
-    @ApiModelProperty(value = "医疗配额")
-    @TableField("dieAmount")
+        @TableField("dieAmount")
     private Long dieAmount;
 
-    @ApiModelProperty(value = "重疾配额")
-    @TableField("seriousAmount")
+        @TableField("seriousAmount")
     private Long seriousAmount;
 
-    @ApiModelProperty(value = "用户id")
-    private Long customerId;
+        private Long customerId;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

@@ -3,8 +3,6 @@ package com.itheima.bolee.insurance.pojo;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import java.math.BigDecimal;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +15,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_insurance_plan")
-@ApiModel(value="InsurancePlan对象", description="保险方案")
 public class InsurancePlan extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -38,38 +35,26 @@ public class InsurancePlan extends BasePojo {
         this.planNo=planNo;
     }
 
-    @ApiModelProperty(value = "保险商品id")
-    private Long insuranceId;
+        private Long insuranceId;
 
-    @ApiModelProperty(value = "保险方案名称")
-    private String palnName;
+        private String palnName;
 
-    @ApiModelProperty(value = "保险方案编号")
-    private Long planNo;
+        private Long planNo;
 
-    @ApiModelProperty(value = "保险方案名称补充")
-    private String palnRemake;
+        private String palnRemake;
 
-    @ApiModelProperty(value = "默认定价")
-    private BigDecimal price;
+        private BigDecimal price;
 
-    @ApiModelProperty(value = "默认定价单位：y/d,y/m,y/y")
-    private String priceUnit;
+        private String priceUnit;
 
-    @ApiModelProperty(value = "每年最高")
-    private BigDecimal maxPriceYear;
+        private BigDecimal maxPriceYear;
 
-    @ApiModelProperty(value = "每月最高")
-    private BigDecimal maxPriceMonth;
+        private BigDecimal maxPriceMonth;
 
-    @ApiModelProperty(value = "每周最高")
-    private BigDecimal maxPriceWeek;
+        private BigDecimal maxPriceWeek;
 
-    @ApiModelProperty(value = "一次性投入最高")
-    private BigDecimal maxPriceAllIn;
+        private BigDecimal maxPriceAllIn;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

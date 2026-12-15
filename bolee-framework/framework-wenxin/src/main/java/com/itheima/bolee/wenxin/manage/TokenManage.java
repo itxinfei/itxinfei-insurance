@@ -18,7 +18,6 @@ public class TokenManage implements CommandLineRunner {
     @Autowired
     private TokenChain tokenChain;
 
-
     public static String getAccessToken(){
         return accessToken;
     }

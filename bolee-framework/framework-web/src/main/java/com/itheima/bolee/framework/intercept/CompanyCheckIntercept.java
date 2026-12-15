@@ -4,8 +4,8 @@ import com.itheima.bolee.framework.commons.constant.security.SecurityConstant;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * @ClassName CompanyCheckIntercept.java
@@ -13,7 +13,6 @@ import javax.servlet.http.HttpServletResponse;
  */
 @Component
 public class CompanyCheckIntercept implements HandlerInterceptor {
-
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {

@@ -1,7 +1,5 @@
 package com.itheima.bolee.framework.commons.dto.sms;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -26,10 +24,8 @@ public class ProofVO implements Serializable {
         this.proofType = proofType;
     }
 
-    @ApiModelProperty(value = "签名对应的资质证明图片需先进行 base64编码格式转换")
-    private String proofImage;
+        private String proofImage;
 
-    @ApiModelProperty(value = "签名证明文件类型")
-    private String proofType;
+        private String proofType;
 
 }

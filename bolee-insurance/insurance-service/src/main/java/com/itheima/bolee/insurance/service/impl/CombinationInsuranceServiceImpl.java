@@ -42,7 +42,6 @@ public class CombinationInsuranceServiceImpl extends ServiceImpl<CombinationInsu
     @Autowired
     private IInsuranceService insuranceService;
 
-
     /***
     * @description 组合保险多条件组合
     * @param combinationInsuranceVO 组合保险

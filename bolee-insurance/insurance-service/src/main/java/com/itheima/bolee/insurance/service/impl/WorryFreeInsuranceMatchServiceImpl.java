@@ -35,7 +35,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class WorryFreeInsuranceMatchServiceImpl extends ServiceImpl<WorryFreeInsuranceMatchMapper, WorryFreeInsuranceMatch> implements IWorryFreeInsuranceMatchService {
 
-
     /***
     * @description 省心配保险推荐记录多条件组合
     * @param worryFreeInsuranceMatchVO 省心配保险推荐记录

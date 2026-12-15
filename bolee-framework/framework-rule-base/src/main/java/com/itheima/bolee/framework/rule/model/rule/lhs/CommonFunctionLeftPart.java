@@ -24,7 +24,6 @@ import org.codehaus.jackson.annotate.JsonIgnore;
 
 import java.util.List;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年7月28日

@@ -1,6 +1,5 @@
 package com.itheima.bolee.framework.commons.exception;
 
-
 import com.itheima.bolee.framework.commons.enums.basic.IBaseEnum;
 import lombok.Builder;
 import lombok.Data;

@@ -21,7 +21,6 @@ public class BoleeHttpClientBuilder extends HttpClientBuilder {
     //校验者
     private Validator validator;
 
-
     public static BoleeHttpClientBuilder create() {
         return new BoleeHttpClientBuilder();
     }
@@ -35,7 +34,6 @@ public class BoleeHttpClientBuilder extends HttpClientBuilder {
         this.credentials = new BoleeCredentials(appId, new PrivateKeySigner(privateKey));
         return this;
     }
-
 
     public BoleeHttpClientBuilder withValidator(String publicKey) {
         this.validator = new BoleeValidator(new PublicKeyVerifier(publicKey));

@@ -16,13 +16,11 @@ import com.itheima.bolee.insurance.rule.advice.AdviceHealthDTO;
  */
 public interface IRuleService {
 
-
     /**
      * 省心配规则
      * @param customerInfoVO
      */
     WorryFreeCustomerInfoVO worryFreePairing(WorryFreeCustomerInfoVO customerInfoVO);
-
 
     void testRule(String id);
 

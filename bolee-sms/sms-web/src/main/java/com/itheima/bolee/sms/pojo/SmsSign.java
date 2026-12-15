@@ -2,8 +2,6 @@ package com.itheima.bolee.sms.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_sms_sign")
-@ApiModel(value="SmsSign对象", description="短信签名")
 public class SmsSign extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -42,47 +39,32 @@ public class SmsSign extends BasePojo {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "通道唯一标识")
-    private String channelLabel;
+        private String channelLabel;
 
-    @ApiModelProperty(value = "签名名称")
-    private String signName;
+        private String signName;
 
-    @ApiModelProperty(value = "三方签名code:发送短信需要用到")
-    private String signCode;
+        private String signCode;
 
-    @ApiModelProperty(value = "签名类型")
-    private String signType;
+        private String signType;
 
-    @ApiModelProperty(value = "证明类型")
-    private String documentType;
+        private String documentType;
 
-    @ApiModelProperty(value = "是否国际/港澳台短信")
-    private String international;
+        private String international;
 
-    @ApiModelProperty(value = "签名用途：0：自用。1：他用。")
-    private String signPurpose;
+        private String signPurpose;
 
-    @ApiModelProperty(value = "短信申请说明")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "是否受理成功")
-    private String acceptStatus;
+        private String acceptStatus;
 
-    @ApiModelProperty(value = "受理返回信息")
-    private String acceptMsg;
+        private String acceptMsg;
 
-    @ApiModelProperty(value = "审核状态")
-    private String auditStatus;
+        private String auditStatus;
 
-    @ApiModelProperty(value = "审核信息")
-    private String auditMsg;
+        private String auditMsg;
 
-    @ApiModelProperty(value = "应用签名编号：签名编号相同则认为是一个签名多个通道公用")
-    private String signNo;
+        private String signNo;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
-
+        private String companyNo;
 
 }

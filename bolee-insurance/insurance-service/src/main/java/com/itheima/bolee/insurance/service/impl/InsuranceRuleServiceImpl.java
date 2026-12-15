@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class InsuranceRuleServiceImpl extends ServiceImpl<InsuranceRuleMapper, InsuranceRule> implements IInsuranceRuleService {
 
-
     /***
     * @description 保险规则多条件组合
     * @param insuranceRuleVO 保险规则

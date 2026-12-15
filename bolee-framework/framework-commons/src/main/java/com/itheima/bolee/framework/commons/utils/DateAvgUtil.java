@@ -21,7 +21,6 @@ import java.util.regex.Pattern;
  */
 public class DateAvgUtil {
 
-
     /**
      * 获取本月的第一天的00:00:00
      * 和本月最后一天的 23:59:59

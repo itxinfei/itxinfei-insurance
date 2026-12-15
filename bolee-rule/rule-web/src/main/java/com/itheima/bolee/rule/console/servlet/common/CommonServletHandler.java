@@ -22,9 +22,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -362,7 +362,6 @@ public class CommonServletHandler extends RenderPageServletHandler{
 			functionDescriptors.add(fun);
 		}
 	}
-
 
 	public static String getStringByInputStream_1(InputStream inputStream) {
 		ByteArrayOutputStream outputStream = new ByteArrayOutputStream();

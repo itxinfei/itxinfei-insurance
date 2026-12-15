@@ -15,7 +15,6 @@
  ******************************************************************************/
 package com.itheima.bolee.framework.rule.model.scorecard;
 
-
 /**
  * @author Jacky.gao
  * @since 2016年9月22日

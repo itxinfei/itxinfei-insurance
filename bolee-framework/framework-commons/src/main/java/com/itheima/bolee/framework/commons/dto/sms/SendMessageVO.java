@@ -1,7 +1,5 @@
 package com.itheima.bolee.framework.commons.dto.sms;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -20,20 +18,15 @@ import java.util.Set;
 @EqualsAndHashCode
 public class SendMessageVO implements Serializable {
 
-    @ApiModelProperty(value = "模板编号")
-    String templateNo;
+        String templateNo;
 
-    @ApiModelProperty(value = "签名编号")
-    String sginNo;
+        String sginNo;
 
-    @ApiModelProperty(value = "均衡算法")
-    String loadBalancerType;
+        String loadBalancerType;
 
-    @ApiModelProperty(value = "手机号码组")
-    Set<String> mobiles;
+        Set<String> mobiles;
 
-    @ApiModelProperty(value = "模板参数")
-    LinkedHashMap<String, String> templateParam;
+        LinkedHashMap<String, String> templateParam;
 
     @Builder
     public SendMessageVO(String templateNo, String sginNo, String loadBalancerType, Set<String> mobiles, LinkedHashMap<String, String> templateParam) {

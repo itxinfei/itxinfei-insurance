@@ -13,7 +13,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class CustomerHtstrix implements CustomerFeign {
 
-
     @Override
     public UserVO usernameLogin(String username, String company) {
         return null;

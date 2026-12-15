@@ -9,5 +9,4 @@ package com.itheima.bolee.insurance.matching;
  */
 public class SafeguardMatching {
 
-
 }

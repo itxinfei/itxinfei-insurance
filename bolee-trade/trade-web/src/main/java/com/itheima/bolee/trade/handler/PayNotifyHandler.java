@@ -2,7 +2,7 @@ package com.itheima.bolee.trade.handler;
 
 import org.springframework.http.HttpEntity;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * @ClassName NotifyHandler.java

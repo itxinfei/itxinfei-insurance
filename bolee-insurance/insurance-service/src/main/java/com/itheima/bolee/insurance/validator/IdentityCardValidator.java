@@ -9,8 +9,8 @@ package com.itheima.bolee.insurance.validator;
  */
 import com.itheima.bolee.insurance.validator.anno.IdentityCard;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.regex.Pattern;

@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.dto.security;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -27,17 +26,13 @@ public class DeptPostUserVO extends BaseVO {
         this.companyNo=companyNo;
     }
 
-    @ApiModelProperty(value = "用户ID")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long userId;
 
-    @ApiModelProperty(value = "部门编号")
-    private String deptNo;
+        private String deptNo;
 
-    @ApiModelProperty(value = "岗位编码")
-    private String postNo;
+        private String postNo;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
 }

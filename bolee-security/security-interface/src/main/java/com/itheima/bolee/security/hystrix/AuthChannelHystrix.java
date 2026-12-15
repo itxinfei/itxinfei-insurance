@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
  */
 public class AuthChannelHystrix implements AuthChannelFeign {
 
-
     @Override
     public AuthChannelVO findAuthChannelByCompanyNoAndChannelLabel(String companyNo, String channelLabel) {
         return null;

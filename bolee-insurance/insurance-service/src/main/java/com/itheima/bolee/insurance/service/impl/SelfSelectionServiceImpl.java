@@ -133,8 +133,6 @@ public class SelfSelectionServiceImpl extends ServiceImpl<SelfSelectionMapper, S
         }
     }
 
-
-
     @Override
     @Transactional
     @Caching(evict = {@CacheEvict(value = SelfSelectionCacheConstant.PAGE, allEntries = true),
@@ -189,7 +187,6 @@ public class SelfSelectionServiceImpl extends ServiceImpl<SelfSelectionMapper, S
             throw new ProjectException(SelfSelectionEnum.LIST_FAIL);
         }
     }
-
 
     /**
      * 查询我的自选列表方法

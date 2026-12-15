@@ -8,7 +8,6 @@ import com.itheima.bolee.points.feign.BusinessReportFeign;
  */
 public class BusinessReportHystrix implements BusinessReportFeign {
 
-
     @Override
     public Boolean doInsureDpvJob(String reportTime) {
         return null;

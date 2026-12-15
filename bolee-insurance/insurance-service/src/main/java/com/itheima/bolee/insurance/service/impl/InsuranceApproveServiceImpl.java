@@ -49,7 +49,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * @Description：保批信息服务实现类
@@ -57,7 +57,6 @@ import javax.annotation.Resource;
 @Slf4j
 @Service
 public class InsuranceApproveServiceImpl extends ServiceImpl<InsuranceApproveMapper, InsuranceApprove> implements IInsuranceApproveService {
-
 
     @Autowired
     private IInsuranceApproveDetailService insuranceApproveDetailService;
@@ -70,7 +69,6 @@ public class InsuranceApproveServiceImpl extends ServiceImpl<InsuranceApproveMap
 
     @Autowired
     private AuthChannelFeign authChannelFeign;
-
 
     /***
     * @description 保批信息多条件组合

@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -17,12 +15,9 @@ import java.util.Map;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="问卷对象", description="健康咨询问卷对象")
 public class QuestionTemplateVO {
 
-    @ApiModelProperty(value = "疾病列表")
-    private List<SickVO> sicks;
+        private List<SickVO> sicks;
 
-    @ApiModelProperty(value = "问卷列表,key为疾病key value为对应的问卷")
-    private Map<String,List<QuestionVO>> questions;
+        private Map<String,List<QuestionVO>> questions;
 }

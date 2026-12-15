@@ -40,7 +40,6 @@ import org.springframework.cache.annotation.Caching;
 @Service
 public class CustomerRelationServiceImpl extends ServiceImpl<CustomerRelationMapper, CustomerRelation> implements ICustomerRelationService {
 
-
     /***
     * @description 客户关系表多条件组合
     * @param customerRelationVO 客户关系表
@@ -227,7 +226,6 @@ public class CustomerRelationServiceImpl extends ServiceImpl<CustomerRelationMap
             throw new ProjectException(CustomerRelationEnum.LIST_FAIL);
         }
     }
-
 
     @Override
     @SensitiveResponse

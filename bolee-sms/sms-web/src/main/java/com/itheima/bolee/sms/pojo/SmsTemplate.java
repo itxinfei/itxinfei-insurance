@@ -2,8 +2,6 @@ package com.itheima.bolee.sms.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_sms_template")
-@ApiModel(value="SmsTemplate对象", description="模板表")
 public class SmsTemplate extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -43,45 +40,31 @@ public class SmsTemplate extends BasePojo {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "通道唯一标识")
-    private String channelLabel;
+        private String channelLabel;
 
-    @ApiModelProperty(value = "魔板名称")
-    private String templateName;
+        private String templateName;
 
-    @ApiModelProperty(value = "短信类型")
-    private String smsType;
+        private String smsType;
 
-    @ApiModelProperty(value = "应用模板编号：多通道编号相同则认为是一个模板多个通道公用")
-    private String templateNo;
+        private String templateNo;
 
-    @ApiModelProperty(value = "三方应用模板code")
-    private String templateCode;
+        private String templateCode;
 
-    @ApiModelProperty(value = "模板内容")
-    private String content;
+        private String content;
 
-    @ApiModelProperty(value = "变量配置")
-    private String otherConfig;
+        private String otherConfig;
 
-    @ApiModelProperty(value = "是否国际/港澳台短信")
-    private String international;
+        private String international;
 
-    @ApiModelProperty(value = "短信申请说明")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "是否受理成功")
-    private String acceptStatus;
+        private String acceptStatus;
 
-    @ApiModelProperty(value = "受理返回信息")
-    private String acceptMsg;
+        private String acceptMsg;
 
-    @ApiModelProperty(value = "审核状态")
-    private String auditStatus;
+        private String auditStatus;
 
-    @ApiModelProperty(value = "审核信息")
-    private String auditMsg;
+        private String auditMsg;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 }

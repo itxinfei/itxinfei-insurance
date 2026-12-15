@@ -8,5 +8,4 @@ import com.itheima.bolee.points.pojo.Dpv;
  */
 public interface IDpvService extends IService<Dpv> {
 
-
 }

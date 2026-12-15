@@ -7,31 +7,41 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.security.web.SecurityFilterChain;
+
+import java.util.List;
 
 /**
- * @ClassName ReactiveSecurityConfig.java
- * @Description 支持web的权限配置
+ * 支持 web 的权限配置（Spring Security 7）。
+ *
+ * <p>WebSecurityConfigurerAdapter 已在 Security 6/7 移除，改为声明 SecurityFilterChain
+ * 与 DaoAuthenticationProvider。</p>
  */
 @Configuration
 @EnableWebSecurity
 @EnableConfigurationProperties(SecurityConfigProperties.class)
-public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+public class WebSecurityConfig {
 
     @Autowired
-    SecurityConfigProperties securityConfigProperties;
+    private SecurityConfigProperties securityConfigProperties;
 
     @Autowired
-    UserDetailsService oauth2UserDetailsService;
+    private UserDetailsService oauth2UserDetailsService;
+
+    @Autowired
+    private AuthenticationEntryPoint authenticationEntryPoint;
 
     /**
-     * BCrypt密码编码
-     * @return
+     * BCrypt 密码编码
      */
     @Bean
     public BCryptPasswordEncoder bcryptPasswordEncoder() {
@@ -39,45 +49,41 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 
     /**
-     * 自定义身份认证逻辑
-     * @return
+     * 指定用户明细查询及密码处理者
      */
-    @Override
-    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        //指定用户明细查询及密码处理者
-        auth.userDetailsService(oauth2UserDetailsService).passwordEncoder(bcryptPasswordEncoder());
-        super.configure(auth);
+    @Bean
+    public DaoAuthenticationProvider daoAuthenticationProvider() {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(oauth2UserDetailsService);
+        provider.setPasswordEncoder(bcryptPasswordEncoder());
+        return provider;
     }
 
     /**
      * 认证管理器
-     * @return
      */
     @Bean
-    @Override
-    public AuthenticationManager authenticationManagerBean() throws Exception {
-        //使用默认的认证管理器
-        return super.authenticationManagerBean();
+    public AuthenticationManager authenticationManager() {
+        return new ProviderManager(List.of(daoAuthenticationProvider()));
     }
 
-    /***
-     * @description 过滤器链定义
-     * @param http
-     * @return
+    /**
+     * 过滤器链定义
      */
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
-        http.cors()
-            .and()
-            .authorizeRequests().requestMatchers(EndpointRequest.toAnyEndpoint()).permitAll()//站点请求处理
-            .and()
-            .authorizeRequests()
-            .antMatchers(securityConfigProperties.getIgnoreUrl()
-            .toArray(new String[securityConfigProperties.getIgnoreUrl().size()]))//忽略配置
-            .permitAll()
-            .anyRequest().authenticated()//其他请求都需要校验
-            .and()
-            .csrf().disable();
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        String[] ignoreUrls = securityConfigProperties.getIgnoreUrl().toArray(new String[0]);
+        http
+            .csrf(AbstractHttpConfigurer::disable)
+            .cors(cors -> { })
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(registry -> registry
+                // 站点请求放行
+                .requestMatchers(EndpointRequest.toAnyEndpoint()).permitAll()
+                // 忽略配置放行
+                .requestMatchers(ignoreUrls).permitAll()
+                // 其他请求都需要校验
+                .anyRequest().authenticated())
+            .exceptionHandling(handling -> handling.authenticationEntryPoint(authenticationEntryPoint));
+        return http.build();
     }
-
 }

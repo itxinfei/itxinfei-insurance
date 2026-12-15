@@ -320,8 +320,6 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
         }
     }
 
-
-
     @Override
     @Cacheable(value = CategoryCacheConstant.TREE,key ="#parentCategoryNo+'-'+#categoryType+'-'+#checkedCategoryNos")
     public TreeVO categoryTreeVO(String parentCategoryNo, String categoryType,String[] checkedCategoryNos) {

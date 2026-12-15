@@ -39,7 +39,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class SafeguardServiceImpl extends ServiceImpl<SafeguardMapper, Safeguard> implements ISafeguardService {
 
-
     /***
     * @description 保障项多条件组合
     * @param safeguardVO 保障项
@@ -183,7 +182,6 @@ public class SafeguardServiceImpl extends ServiceImpl<SafeguardMapper, Safeguard
             throw new ProjectException(SafeguardEnum.LIST_FAIL);
         }
     }
-
 
     @Override
     @Cacheable(value = SafeguardCacheConstant.LIST,key ="#safeguardKeyList.hashCode()")

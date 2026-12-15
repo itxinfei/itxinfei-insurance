@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="CategorySafeguard对象", description="分类保障项")
 public class CategorySafeguardVO extends BaseVO {
 
     @Builder
@@ -35,22 +32,16 @@ public class CategorySafeguardVO extends BaseVO {
         this.remake=remake;
     }
 
-    @ApiModelProperty(value = "分类编号")
-    private String categoryNo;
+        private String categoryNo;
 
-    @ApiModelProperty(value = "保障项维度")
-    private String safeguardKey;
+        private String safeguardKey;
 
-    @ApiModelProperty(value = "保障项名称：门诊医疗")
-    private String safeguardKeyName;
+        private String safeguardKeyName;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "补充说明")
-    private String remake;
+        private String remake;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
 }

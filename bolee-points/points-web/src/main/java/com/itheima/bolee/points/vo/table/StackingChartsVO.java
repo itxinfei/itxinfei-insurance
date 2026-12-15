@@ -1,7 +1,5 @@
 package com.itheima.bolee.points.vo.table;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +15,6 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value = "StackingChartsVO对象", description = "统计分析:堆叠图VO类")
 public class StackingChartsVO {
 
     @Builder
@@ -26,9 +23,7 @@ public class StackingChartsVO {
         this.label=label;
     }
 
-    @ApiModelProperty(value = "x轴")
-    private List<String> label;
+        private List<String> label;
 
-    @ApiModelProperty(value = "y轴数据")
-    private List<StackingIndexVO> value;
+        private List<StackingIndexVO> value;
 }

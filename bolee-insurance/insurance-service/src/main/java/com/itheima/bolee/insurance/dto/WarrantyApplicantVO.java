@@ -3,8 +3,6 @@ package com.itheima.bolee.insurance.dto;
 import cn.hutool.core.util.StrUtil;
 import com.itheima.bolee.framework.commons.utils.BeanConv;
 import com.itheima.bolee.framework.commons.utils.CustomerInfoUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -21,28 +19,19 @@ import java.util.List;
  */
 @Data
 @EqualsAndHashCode
-@ApiModel(value="WarrantyInsured对象", description="合同投保人")
 public class WarrantyApplicantVO {
 
-    @ApiModelProperty(value = "客户基本信息")
-    private CustomerBackInfoVO customerInfoVO;
+        private CustomerBackInfoVO customerInfoVO;
 
-    @ApiModelProperty(value = "绑卡信息")
-    private List<CustomerCardVO> customerCardVO;
+        private List<CustomerCardVO> customerCardVO;
 
-    @ApiModelProperty(value = "生日")
-    private String birthday;
+        private String birthday;
 
-    @ApiModelProperty(value = "性别")
-    private String sex;
+        private String sex;
 
-    @ApiModelProperty(value = "真实姓名")
-    private String realName;
+        private String realName;
 
-    @ApiModelProperty(value = "年龄")
-    private Integer age;
-
-
+        private Integer age;
 
     /**
      * 构造方法私有

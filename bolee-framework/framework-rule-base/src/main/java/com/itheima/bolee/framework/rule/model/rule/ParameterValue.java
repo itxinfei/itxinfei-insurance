@@ -31,21 +31,17 @@ public class ParameterValue extends AbstractValue {
 		return variableName;
 	}
 
-
 	public void setVariableName(String variableName) {
 		this.variableName = variableName;
 	}
-
 
 	public String getVariableLabel() {
 		return variableLabel;
 	}
 
-
 	public void setVariableLabel(String variableLabel) {
 		this.variableLabel = variableLabel;
 	}
-
 
 	@Override
 	public String getId() {

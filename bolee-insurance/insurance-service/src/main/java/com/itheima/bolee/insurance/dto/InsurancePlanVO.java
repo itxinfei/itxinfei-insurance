@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +22,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="InsurancePlan对象", description="保险方案")
 public class InsurancePlanVO extends BaseVO {
 
     @Builder
@@ -44,49 +41,34 @@ public class InsurancePlanVO extends BaseVO {
         this.planNo=planNo;
     }
 
-    @ApiModelProperty(value = "保险商品id")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long insuranceId;
 
-    @ApiModelProperty(value = "保险方案名称")
-    private String palnName;
+        private String palnName;
 
-    @ApiModelProperty(value = "保险方案编号")
-    private Long planNo;
+        private Long planNo;
 
-    @ApiModelProperty(value = "保险方案名称补充")
-    private String palnRemake;
+        private String palnRemake;
 
-    @ApiModelProperty(value = "默认定价")
-    private BigDecimal price;
+        private BigDecimal price;
 
-    @ApiModelProperty(value = "默认定价单位：y/d,y/m,y/y")
-    private String priceUnit;
+        private String priceUnit;
 
-    @ApiModelProperty(value = "每年最高")
-    private BigDecimal maxPriceYear;
+        private BigDecimal maxPriceYear;
 
-    @ApiModelProperty(value = "每月最高")
-    private BigDecimal maxPriceMonth;
+        private BigDecimal maxPriceMonth;
 
-    @ApiModelProperty(value = "每周最高")
-    private BigDecimal maxPriceWeek;
+        private BigDecimal maxPriceWeek;
 
-    @ApiModelProperty(value = "一次性投入最高")
-    private BigDecimal maxPriceAllIn;
+        private BigDecimal maxPriceAllIn;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
+        private Integer sortNo;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "保险方案保障项")
-    private List<PlanSafeguardVO> planSafeguardVOs;
+        private List<PlanSafeguardVO> planSafeguardVOs;
 
-    @ApiModelProperty(value = "方案给付计划")
-    private PlanEarningsVO planEarningsVO;
+        private PlanEarningsVO planEarningsVO;
 
-    @ApiModelProperty(value = "批量操作：保险id")
-    private Long[] insuranceIds;
+        private Long[] insuranceIds;
 }

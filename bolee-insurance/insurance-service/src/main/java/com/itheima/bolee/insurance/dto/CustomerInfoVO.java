@@ -3,8 +3,6 @@ package com.itheima.bolee.insurance.dto;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
 import com.itheima.bolee.framework.commons.dto.file.FileVO;
 import com.itheima.bolee.insurance.validator.anno.IdentityCard;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,7 +16,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="CustomerInfo对象", description="客户信息表")
 public class CustomerInfoVO extends BaseVO {
 
     @Builder
@@ -36,38 +33,27 @@ public class CustomerInfoVO extends BaseVO {
         this.name = name;
     }
 
-    @ApiModelProperty(value = "系统账号编号")
-    private String customerId;
+        private String customerId;
 
-    @ApiModelProperty(value = "备注")
-    private String remark;
+        private String remark;
 
-    @ApiModelProperty(value = "常驻城市")
-    private String cityName;
+        private String cityName;
 
-    @ApiModelProperty(value = "收入")
-    private BigDecimal income;
+        private BigDecimal income;
 
-    @ApiModelProperty(value = "负债")
-    private BigDecimal liabilities;
+        private BigDecimal liabilities;
 
-    @ApiModelProperty(value = "实名认证（0是 1否）")
-    private String realNameAuthentication;
+        private String realNameAuthentication;
 
-    @ApiModelProperty(value = "绑卡（0是 1否）")
-    private String bindingCard;
+        private String bindingCard;
 
-    @ApiModelProperty(value = "文件VO对象")
-    private List<FileVO> fileVOs;
+        private List<FileVO> fileVOs;
 
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 
-    @ApiModelProperty(value = "姓名")
-    private String name;
+        private String name;
 
-    @ApiModelProperty(value = "身份证号码")
-    @IdentityCard(message = "身份证号格式错误")
+        @IdentityCard(message = "身份证号格式错误")
     private String identityCard;
 
 }

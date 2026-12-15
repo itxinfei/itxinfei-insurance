@@ -1,7 +1,5 @@
 package com.itheima.bolee.insurance.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,9 +14,7 @@ import lombok.NoArgsConstructor;
  */
 @Data
 @NoArgsConstructor
-@ApiModel(value="个人保险数据对象", description="个人保险数据对象")
 public class SelfWarrantyVO{
-
 
     @Builder
     public SelfWarrantyVO(Integer insureNums, Integer insureIngNums,Integer notRenewalNums) {
@@ -27,13 +23,10 @@ public class SelfWarrantyVO{
         this.notRenewalNums = notRenewalNums;
     }
 
-    @ApiModelProperty(value = "保单数量")
-    private Integer insureNums;
+        private Integer insureNums;
 
-    @ApiModelProperty(value = "持续中的保单数量")
-    private Integer insureIngNums;
+        private Integer insureIngNums;
 
-    @ApiModelProperty(value = "待续保单数量")
-    private Integer notRenewalNums;
+        private Integer notRenewalNums;
 
 }

@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.rule.model.Label;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -23,72 +21,55 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ApiModel(value="省心配数据传输对象", description="省心配传输对象")
 public class WorryFreeCustomerInfoVO {
 
     @Label("用户id")
-    @ApiModelProperty(value = "用户id")
-    private String id;
+        private String id;
 
     @Label("客户编号")
-    @ApiModelProperty(value = "申请人姓名")
-    private String name;
+        private String name;
 
     @Label("年龄")
-    @ApiModelProperty(value = "年龄")
-    private int age;
+        private int age;
 
     @Label("性别")
-    @ApiModelProperty(value = "性别")
-    private String sex;
+        private String sex;
 
     @Label("职业")
-    @ApiModelProperty(value = "职业")
-    private String jobNo;
+        private String jobNo;
 
     @Label("身份证号")
-    @ApiModelProperty(value = "身份证号")
-    private String idCard;
+        private String idCard;
 
     @Label("每月收入")
-    @ApiModelProperty(value = "每月收入")
-    private BigDecimal income;
+        private BigDecimal income;
 
     @Label("子女数量")
-    @ApiModelProperty(value = "子女数量")
-    private int childNum;
+        private int childNum;
 
     @Label("赡养父母数量")
-    @ApiModelProperty(value = "赡养父母数量")
-    private int parentNum;
+        private int parentNum;
 
     @Label("常驻城市")
-    @ApiModelProperty(value = "常驻城市")
-    private String cityNo;
+        private String cityNo;
 
     @Label("医疗风险总分")
-    @ApiModelProperty(value = "医疗风险总分")
-    private Integer medicalScore=0;
+        private Integer medicalScore=0;
 
     @Label("意外风险总分")
-    @ApiModelProperty(value = "意外风险总分")
-    private Integer accidentScore=0;
+        private Integer accidentScore=0;
 
     @Label("身故风险总分")
-    @ApiModelProperty(value = "身故风险总分")
-    private Integer dieScore=0;
+        private Integer dieScore=0;
 
     @Label("重疾风险总分")
-    @ApiModelProperty(value = "重疾风险总分")
-    private Integer seriousScore=0;
+        private Integer seriousScore=0;
 
     @Label("风险项结果")
-    @ApiModelProperty(value = "风险项结果")
-    private List riskItem = new ArrayList();
+        private List riskItem = new ArrayList();
 
     @Label("风险结果")
-    @ApiModelProperty(value = "风险结果")
-    private List risks = new ArrayList();
+        private List risks = new ArrayList();
 
     @Label("保障项列表")
     private List safeguardList = new ArrayList();

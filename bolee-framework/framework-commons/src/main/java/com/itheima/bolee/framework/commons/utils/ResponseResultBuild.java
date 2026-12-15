@@ -72,7 +72,6 @@ public class ResponseResultBuild {
         return ResponseResultBuild.build(BaseEnum.VALID_EXCEPTION, t);
     }
 
-
     private static String getClassName(Object obj) {
         if (obj == null) {
             return "null";

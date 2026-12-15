@@ -31,7 +31,6 @@ public class BoleeEncryptor implements Encryptor {
     //私钥签名
     protected String privateKeyBase64;
 
-
     public BoleeEncryptor(String privateKey) {
         this.privateKeyBase64 = privateKey;
     }

@@ -269,7 +269,6 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
         }
     }
 
-
     @Override
     public BaiduCloudTokenVO getOcrToken(UserVO userVO) {
         try {
@@ -386,6 +385,5 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
             throw new ProjectException(CustomerInfoEnum.FIND_ONE_FAIL);
         }
     }
-
 
 }

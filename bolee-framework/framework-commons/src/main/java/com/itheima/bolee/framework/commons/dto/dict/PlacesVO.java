@@ -2,7 +2,6 @@ package com.itheima.bolee.framework.commons.dto.dict;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -25,12 +24,9 @@ public class PlacesVO extends BaseVO {
         this.cityName = cityName;
     }
 
-    @ApiModelProperty(value = "父ID")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long parentId;
 
-    @ApiModelProperty(value = "名称")
-    private String cityName;
-
+        private String cityName;
 
 }

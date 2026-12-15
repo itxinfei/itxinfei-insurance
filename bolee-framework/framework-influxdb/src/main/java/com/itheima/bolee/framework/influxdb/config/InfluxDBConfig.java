@@ -1,6 +1,5 @@
 package com.itheima.bolee.framework.influxdb.config;
 
-
 import com.itheima.bolee.framework.influxdb.core.Executor;
 import com.itheima.bolee.framework.influxdb.core.ParameterHandler;
 import com.itheima.bolee.framework.influxdb.core.ResultSetHandler;

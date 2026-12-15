@@ -1,6 +1,5 @@
 package com.itheima.bolee.wenxin.chains;
 
-
 import com.itheima.bolee.wenxin.dto.ParamsDTO;
 import com.itheima.bolee.wenxin.dto.RequestResultDTO;
 

@@ -53,7 +53,6 @@ public interface CustomerFeign {
     @PostMapping("reset-passwords/{customerId}")
     Boolean resetPasswords(@PathVariable("customerId") String customerId);
 
-
     /**
      * 修改用户真实姓名
      * @param userId

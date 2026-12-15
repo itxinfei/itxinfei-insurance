@@ -42,7 +42,6 @@ public class CategoryConditionServiceImpl extends ServiceImpl<CategoryConditionM
     @Autowired
     private IConditionService conditionService;
 
-
     /***
     * @description 分类筛选项多条件组合
     * @param categoryConditionVO 分类筛选项
@@ -266,6 +265,5 @@ public class CategoryConditionServiceImpl extends ServiceImpl<CategoryConditionM
             throw new ProjectException(CategoryConditionEnum.DEL_FAIL);
         }
     }
-
 
 }

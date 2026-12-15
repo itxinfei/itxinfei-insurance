@@ -19,7 +19,6 @@ import java.net.URLEncoder;
 @Service
 public class BankCardServiceImpl implements BankCardService {
 
-
     @Autowired
     OutInterfaceSourceConfig outInterfaceSourceConfig;
 

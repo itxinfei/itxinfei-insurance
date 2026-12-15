@@ -15,7 +15,6 @@
  ******************************************************************************/
 package com.itheima.bolee.rule.console.repository.model;
 
-
 /**
  * @author Jacky.gao
  * @since 2015年1月7日

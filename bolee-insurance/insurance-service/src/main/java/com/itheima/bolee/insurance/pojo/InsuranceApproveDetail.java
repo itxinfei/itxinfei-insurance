@@ -2,8 +2,6 @@ package com.itheima.bolee.insurance.pojo;
 
 import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +14,6 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_insurance_approve_detail")
-@ApiModel(value="InsuranceApproveDetail对象", description="保批信息")
 public class InsuranceApproveDetail extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -35,32 +32,22 @@ public class InsuranceApproveDetail extends BasePojo {
         this.sortNo=sortNo;
     }
 
-    @ApiModelProperty(value = "报批id")
-    private Long approveId;
+        private Long approveId;
 
-    @ApiModelProperty(value = "投保人：0  被保人：1")
-    private String type;
+        private String type;
 
-    @ApiModelProperty(value = "修改字段键")
-    private String changeFieldKey;
+        private String changeFieldKey;
 
-    @ApiModelProperty(value = "修改字段名")
-    private String title;
+        private String title;
 
-    @ApiModelProperty(value = "修改前的内容")
-    private String label;
+        private String label;
 
-    @ApiModelProperty(value = "修改后的内容")
-    private String modifyCont;
+        private String modifyCont;
 
-    @ApiModelProperty(value = "原因")
-    private String modifyReason;
+        private String modifyReason;
 
-    @ApiModelProperty(value = "修改时间")
-    private String approveTime;
+        private String approveTime;
 
-    @ApiModelProperty(value = "排序")
-    private Integer sortNo;
-
+        private Integer sortNo;
 
 }

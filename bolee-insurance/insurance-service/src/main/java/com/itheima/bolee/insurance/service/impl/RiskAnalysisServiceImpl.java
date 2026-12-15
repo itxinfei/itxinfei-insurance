@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class RiskAnalysisServiceImpl extends ServiceImpl<RiskAnalysisMapper, RiskAnalysis> implements IRiskAnalysisService {
 
-
     /***
     * @description 风险类目多条件组合
     * @param riskAnalysisVO 风险类目

@@ -95,7 +95,6 @@ public class ScorecardResourceBuilder implements ResourceBuilder<ScoreRule> {
 		return scoreRule;
 	}
 
-
 	private Rule buildRule(List<CardCell> cells, List<CustomCol> customCols,String attributeVariableCategory, int attributeRowNumber,int rowNumber) {
 		Rule scoreRule=buildScoreRule(cells, attributeVariableCategory,attributeRowNumber,rowNumber);
 		scoreRule.getRhs().getActions().addAll(buildCustomColActions(cells, customCols, attributeRowNumber));

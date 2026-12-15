@@ -21,7 +21,6 @@ import org.dom4j.Element;
 
 import java.util.List;
 
-
 /**
  * @author Jacky.gao
  * @since 2014年12月23日

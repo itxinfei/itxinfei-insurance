@@ -11,7 +11,6 @@ import com.itheima.bolee.framework.commons.dto.trade.TradeVO;
 
 public interface BeforePayHandler {
 
-
     /***
      * @description CreateTrade交易幂等性
      * @param tradeVO 交易订单
@@ -67,7 +66,6 @@ public interface BeforePayHandler {
      * @return
      */
     Boolean checkeRefundTrade(TradeVO tradeVO);
-
 
     /***
      * @description QueryRefundTrade交易单参数校验

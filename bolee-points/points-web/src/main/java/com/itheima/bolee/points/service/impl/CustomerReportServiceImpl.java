@@ -19,7 +19,6 @@ import com.itheima.bolee.points.vo.table.LineChartsVO;
 import com.itheima.bolee.points.vo.table.PiChartsVO;
 import com.itheima.bolee.points.vo.table.StackingChartsVO;
 import com.itheima.bolee.points.vo.table.StackingIndexVO;
-import io.swagger.annotations.ApiModelProperty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

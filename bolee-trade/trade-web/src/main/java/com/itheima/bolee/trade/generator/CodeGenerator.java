@@ -138,7 +138,6 @@ public class CodeGenerator {
             });
         }
 
-
         cfg.setFileOutConfigList(focList);
         mpg.setCfg(cfg);
 

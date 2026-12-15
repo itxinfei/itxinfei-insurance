@@ -37,7 +37,6 @@ public class CacheServerHttpRequestDecorator extends ServerHttpRequestDecorator 
             .doOnComplete(() -> addHeaders(getDelegate(),bytes));//读取请求体放入当前请求头便于后续处理
     }
 
-
     private DataBuffer cache(DataBuffer dataBuffer) {
         //先构建一个与dataBuffer长度相同的byty数组
         bytes = new byte[dataBuffer.readableByteCount()];

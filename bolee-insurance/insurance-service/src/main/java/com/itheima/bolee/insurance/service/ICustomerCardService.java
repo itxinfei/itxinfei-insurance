@@ -57,7 +57,6 @@ public interface ICustomerCardService extends IService<CustomerCard> {
      */
     List<CustomerCardVO> findList(CustomerCardVO customerCardVO);
 
-
     /**
      * @description 多条件查询绑卡信息列表
      * @param customerCardVO 查询条件

@@ -20,7 +20,6 @@ public class WenXinGptConstants {
      */
     public final static String ERNIE_BOT = "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/completions";
 
-
     /**
      * 获取基础的文心一言大模型请求的的url
      * @param accessToken

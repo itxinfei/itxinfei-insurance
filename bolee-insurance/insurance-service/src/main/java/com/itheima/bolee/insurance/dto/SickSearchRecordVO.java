@@ -1,8 +1,6 @@
 package com.itheima.bolee.insurance.dto;
 
 import com.itheima.bolee.framework.commons.dto.basic.BaseVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="SickSearchRecord对象", description="疾病搜索记录")
 public class SickSearchRecordVO extends BaseVO {
 
     @Builder
@@ -31,10 +28,7 @@ public class SickSearchRecordVO extends BaseVO {
         this.content=content;
     }
 
-    @ApiModelProperty(value = "搜索内容")
-    private String content;
+        private String content;
 
-
-    @ApiModelProperty(value = "批量操作：主键ID")
-    private String[] checkedIds;
+        private String[] checkedIds;
 }

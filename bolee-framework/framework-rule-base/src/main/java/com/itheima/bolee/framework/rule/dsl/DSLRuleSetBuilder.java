@@ -67,7 +67,6 @@ public class DSLRuleSetBuilder implements ApplicationContextAware{
 		this.rulesRebuilder = rulesRebuilder;
 	}
 
-
 	public boolean support(Resource resource){
 		String path=resource.getPath();
 		return path.toLowerCase().endsWith(Constant.UL_SUFFIX);

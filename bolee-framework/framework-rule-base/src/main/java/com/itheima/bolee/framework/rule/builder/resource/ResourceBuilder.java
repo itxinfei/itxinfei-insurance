@@ -17,7 +17,6 @@ package com.itheima.bolee.framework.rule.builder.resource;
 
 import org.dom4j.Element;
 
-
 /**
  * @author Jacky.gao
  * @since 2014年12月22日

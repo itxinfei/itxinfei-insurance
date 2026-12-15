@@ -45,7 +45,6 @@ public interface FileStorageHandler {
      */
     String uploadPart(String upLoadId,String filename,int partNumber,long partSize,String bucketName,InputStream inputStream);
 
-
     /***
      * @description 分片上传-合并所有上传文件
      *

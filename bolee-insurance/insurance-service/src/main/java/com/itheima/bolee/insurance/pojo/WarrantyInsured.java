@@ -6,8 +6,6 @@ import com.itheima.bolee.framework.mybatisplus.basic.BasePojo;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.itheima.bolee.insurance.dto.CustomerCardVO;
 import com.itheima.bolee.insurance.dto.CustomerInfoVO;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +20,6 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("tab_warranty_insured")
-@ApiModel(value="WarrantyInsured对象", description="合同被保人")
 public class WarrantyInsured extends BasePojo {
 
     private static final long serialVersionUID = 1L;
@@ -36,28 +33,21 @@ public class WarrantyInsured extends BasePojo {
         this.companyNo = companyNo;
     }
 
-    @ApiModelProperty(value = "保单编号")
-    private String warrantyNo;
+        private String warrantyNo;
 
-    @ApiModelProperty(value = "被投保人姓名")
-    private String insuredName;
+        private String insuredName;
 
-    @ApiModelProperty(value = "被投保人身份证号码")
-    private String insuredIdentityCard;
+        private String insuredIdentityCard;
 
-    @ApiModelProperty(value = "企业编号")
-    private String companyNo;
+        private String companyNo;
 
-    @ApiModelProperty(value = "年龄")
-    @TableField(exist = false)
+        @TableField(exist = false)
     private Integer age;
 
-    @ApiModelProperty(value = "出生日期")
-    @TableField(exist = false)
+        @TableField(exist = false)
     private String birthday;
 
-    @ApiModelProperty(value = "性别")
-    @TableField(exist = false)
+        @TableField(exist = false)
     private String sex;
 
     public WarrantyInsured(String warrantyNo, String insuredName, String insuredIdentityCard, String companyNo) {

@@ -1,12 +1,8 @@
 package com.itheima.bolee.trade.webfeign;
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.itheima.bolee.trade.face.CommonPayFace;
 import com.itheima.bolee.framework.commons.dto.trade.RefundRecordVO;
 import com.itheima.bolee.framework.commons.dto.trade.TradeVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RequestMapping("trade-common-feign")
 @RestController
-@Api(tags = "支付基础服务feign-controller")
 public class CommonPayFeignController {
 
     @Autowired
@@ -32,9 +27,7 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("query")
-    @ApiOperation(value = "支付结果查询",notes = "支付结果查询")
-    @ApiImplicitParam(name = "tradeVO",value = "交易单",required = true,dataType = "TradeVO")
-    @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.tradeChannel","tradeVO.enterpriseId"})
+            @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.tradeChannel","tradeVO.enterpriseId"})
     TradeVO queryTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.queryTrade(tradeVO);
         return tradeVOResult;
@@ -48,9 +41,7 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("refund")
-    @ApiOperation(value = "申请退款",notes = "申请退款")
-    @ApiImplicitParam(name = "tradeVO",value = "交易单",required = true,dataType = "TradeVO")
-    @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.enterpriseId",
+            @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.enterpriseId",
             "tradeVO.operTionRefund","tradeVO.tradeChannel"})
     TradeVO refundTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.refundTrade(tradeVO);
@@ -65,9 +56,7 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("query-refund")
-    @ApiOperation(value = "退款结果查询",notes = "退款结果查询")
-    @ApiImplicitParam(name = "refundRecordVO",value = "退款交易单",required = true,dataType = "RefundRecordVO")
-    @ApiOperationSupport(includeParameters ={"refundRecordVO.refundNo","refundRecordVO.tradeChannel",
+            @ApiOperationSupport(includeParameters ={"refundRecordVO.refundNo","refundRecordVO.tradeChannel",
             "tradeVO.enterpriseId","refundRecordVO.tradeOrderNo"})
     RefundRecordVO queryRefundDownLineTrade(@RequestBody RefundRecordVO refundRecordVO){
         RefundRecordVO refundRecordVOResult = commonPayFace.queryRefundTrade(refundRecordVO);
@@ -82,9 +71,7 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("close")
-    @ApiOperation(value = "统一关闭订单",notes = "统一关闭订单")
-    @ApiImplicitParam(name = "tradeVO",value = "交易单",required = true,dataType = "TradeVO")
-    @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.enterpriseId","tradeVO.tradeChannel"})
+            @ApiOperationSupport(includeParameters ={"tradeVO.tradeOrderNo","tradeVO.enterpriseId","tradeVO.tradeChannel"})
     TradeVO closeTrade(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.closeTrade(tradeVO);
         return tradeVOResult;
@@ -96,9 +83,7 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("down-load-bill")
-    @ApiOperation(value = "下载交易单",notes = "下载交易单")
-    @ApiImplicitParam(name = "tradeVO",value = "交易单",required = true,dataType = "TradeVO")
-    @ApiOperationSupport(includeParameters ={"tradeVO.billType","tradeVO.enterpriseId","tradeVO.billDate","tradeVO.tradeChannel"})
+            @ApiOperationSupport(includeParameters ={"tradeVO.billType","tradeVO.enterpriseId","tradeVO.billDate","tradeVO.tradeChannel"})
     TradeVO downLoadBill(@RequestBody TradeVO tradeVO){
         TradeVO tradeVOResult = commonPayFace.downLoadBill(tradeVO);
         return tradeVOResult;
@@ -109,8 +94,7 @@ public class CommonPayFeignController {
      * @return
      */
     @PostMapping("sync-payment-job")
-    @ApiOperation(value = "计划任务：同步交易单结果",notes = "计划任务：同步交易单结果")
-    Boolean syncPaymentJob(){
+        Boolean syncPaymentJob(){
         return commonPayFace.syncPaymentJob();
     }
 

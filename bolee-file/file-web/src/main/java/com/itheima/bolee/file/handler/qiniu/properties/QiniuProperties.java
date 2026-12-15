@@ -25,9 +25,7 @@ public class QiniuProperties {
     //上传限流,超过后上传会自动转为分片上传
     private int uplimitSpeed = 1024 * 1024 * 8;
 
-
     private KodoProperties kodo;
-
 
     public static class KodoProperties {
 

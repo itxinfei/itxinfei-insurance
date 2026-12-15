@@ -162,7 +162,6 @@ public class DeptServiceImpl extends ServiceImpl<DeptMapper, Dept> implements ID
         }
     }
 
-
     @Override
     @Cacheable(value = DeptCacheConstant.TREE,key ="#parentDeptNo+'-'+#checkedDeptNos")
     public TreeVO deptTreeVO(String parentDeptNo, String[] checkedDeptNos) {
