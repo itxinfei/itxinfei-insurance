@@ -172,6 +172,34 @@ mvn clean install     # 根目录构建所有模块
 # 前端由 Nginx 反向代理，本地需配 host 访问
 ```
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin.png" alt="运营后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-narrow-01.png" alt="运营后台 · 1024 窄屏适配" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 1024 窄屏适配</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-login.png" alt="运营后台 · 登录页" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 登录页</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-portal.png" alt="演示入口页" width="100%">
+</div>
+
+<p align="center"><sub>演示入口页</sub></p>
+
 ## 边界
 
 - 这是互联网保险平台的课程学习 / 二次开发工程，演示账号（如 `13800000000`）为虚构号码，不连真实支付与核保平台。
