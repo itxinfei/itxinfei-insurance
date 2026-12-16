@@ -79,11 +79,11 @@
 
         <!-- 工具与库 -->
         <okhttp.version>3.14.9</okhttp.version>
-        <hutool.version>5.8.38</hutool.version>
+        <hutool.version>5.8.48</hutool.version>
         <zxing.version>3.5.3</zxing.version>
-        <fastjson.version>2.0.58</fastjson.version>
+        <fastjson.version>2.0.66</fastjson.version>
         <orika.version>1.5.4</orika.version>
-        <guava.version>33.5.0-jre</guava.version>
+        <guava.version>33.7.2-jre</guava.version>
         <httpclient4.version>4.5.14</httpclient4.version>
         <transmittable.version>2.14.5</transmittable.version>
 
@@ -92,9 +92,9 @@
         <commons-lang.version>2.6</commons-lang.version>
         <dom4j.version>2.1.4</dom4j.version>
         <commons-beanutils.version>1.11.0</commons-beanutils.version>
-        <commons-io.version>2.21.0</commons-io.version>
+        <commons-io.version>2.22.0</commons-io.version>
         <commons-fileupload.version>1.6.0</commons-fileupload.version>
-        <poi.version>5.4.1</poi.version>
+        <poi.version>6.0.0</poi.version>
         <velocity.version>2.4.1</velocity.version>
         <jackrabbit.version>2.20.15</jackrabbit.version>
         <jcr.version>2.0</jcr.version>
