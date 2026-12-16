@@ -65,7 +65,7 @@
         <seata.version>2.6.0</seata.version>
 
         <!-- 接口文档 -->
-        <springdoc.version>3.3.0</springdoc.version>
+        <springdoc.version>3.2.1</springdoc.version>
 
         <!-- 认证授权 -->
         <sas.version>7.2.0</sas.version>
