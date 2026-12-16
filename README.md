@@ -73,7 +73,7 @@
 
 任何一个比较完备的项目都会有其架构图，在架构图中可以清楚的了解到这个项目的全貌以及所使用的技术站，下图为《心飞保险》项目的架构图：
 
-![](docs/images/心飞保险项目的架构图.png)
+![](docs/images/四方保险项目的架构图.png)
 
 **代理服务：** 保险平台和保险销售平台通过的nginx反向代理带gateway网关
 
@@ -196,6 +196,8 @@ mvn clean install     # 根目录构建所有模块
 
 <div align="center">
 <img src="docs/screenshots/demo-portal.png" alt="演示入口页" width="100%">
+
+<p align="center"><sub>以上截图取自在线演示环境（全假数据，非生产实例）</sub></p>
 </div>
 
 <p align="center"><sub>演示入口页</sub></p>
