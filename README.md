@@ -1,15 +1,52 @@
-![](docs/images/logo.png)
+<p align="center"><img src="docs/brand/banner.png" alt="心飞保险 · ITXINFEI INSURANCE" width="100%"/></p>
 
-# 心飞保险（itxinfei-insurance）
+<h1 align="center">心飞保险</h1>
 
-> 官网：<https://itxinfei-insurance.pages.dev/> ｜ 演示：<https://itxinfei-insurance.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-insurance> · <https://github.com/itxinfei/itxinfei-insurance>
-
-<p>
-  <a href="https://gitee.com/itxinfei/itxinfei-insurance/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-insurance/badge/star.svg?theme=gvp" alt="star" /></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-insurance/members"><img src="https://gitee.com/itxinfei/itxinfei-insurance/badge/fork.svg?theme=gvp" alt="fork" /></a>
+<p align="center">
+  <b>互联网保险平台微服务工程：运营后台 / 代理人端 / 用户端三端，投保、保单、理赔、规则引擎拆成独立服务</b><br/>
+  12 个 Maven 模块、14 个启动服务，Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0，内置保险规则引擎 bolee-rule
 </p>
 
-定位：一套专业互联网保险平台的微服务工程，覆盖从产品购买、保单管理到在线理赔的完整业务流程，配套通用基础服务与规则引擎。
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-insurance/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-insurance/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-insurance/demo/agent/"><b>🧑‍💼 代理人端演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-insurance/demo/app/"><b>📱 用户端演示</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-insurance.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-insurance.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-insurance.pages.dev/demo/agent/"><b>🧑‍💼 代理人端演示</b></a> ·
+  <a href="https://itxinfei-insurance.pages.dev/demo/app/"><b>📱 用户端演示</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-insurance" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-insurance" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-insurance/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-insurance/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-insurance/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-insurance/members"><img src="https://gitee.com/itxinfei/itxinfei-insurance/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / demo123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「启动命令」本地部署。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 ### 痛点与解法
 
@@ -83,7 +120,7 @@
 
 **通用服务：** 抽离出加密安全、统一鉴权、消息系统、支付结算、配置存储、数据埋点、数字字典等基础微服务
 
-**健康追踪：** skyworking、Jenkins
+**健康追踪：** Spring Boot Actuator 健康检查与监控，链路追踪可外接 SkyWalking 探针（Jenkins 属 CI 构建工具，不在运行时栈内）
 
 **基础支持：** 在线文档knife4j、时序数据库influxDB、redisson缓存客户端、xxl-job计划任务、spring-cloud-stream
 
@@ -154,13 +191,36 @@ knife4j是为Java MVC框架集成Swagger生成Api文档的增强解决方案,前
 
 ![](docs/images/管理端测试.png)
 
+## 技术栈
+
+根 POM 统一基线：**Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0**，Maven 多模块工程（根 `artifactId` 为 `bolee-cloud`，包名 `com.itheima.bolee` 为课程历史命名，不影响构建）。
+
+| 层 | 选型 |
+| --- | --- |
+| 注册 / 配置中心 | Nacos Discovery + Nacos Config |
+| 网关 | Spring Cloud Gateway（WebFlux），分 `gateway-app`（用户 / 代理人端）与 `gateway-mgt`（运营端） |
+| 服务调用 / 负载均衡 | OpenFeign + Spring Cloud LoadBalancer |
+| 分布式事务 | Seata（`framework-seata`） |
+| 消息 | RabbitMQ + Spring Cloud Stream（`framework-rabbitmq`） |
+| 持久层 | MyBatis-Plus（`mybatis-plus-spring-boot4-starter`）+ MySQL + Druid 连接池 |
+| 缓存 | Redis（`framework-redis`）+ Redisson |
+| 时序数据 | InfluxDB（`framework-influxdb`，埋点 / 监控指标） |
+| 任务调度 | XXL-Job（`bolee-task`：task-job 调度 + task-listener 监听） |
+| 接口文档 | Knife4j（`framework-knife4j-web/gateway`）+ springdoc-openapi |
+| 安全认证 | Spring Security OAuth2（授权服务器 `security-oauth` + 资源服务器） |
+| 对象存储 | 阿里云 OSS + 七牛云（`bolee-file`） |
+| 短信 | 阿里云短信 dysmsapi + 多渠道短信服务（`bolee-sms`） |
+| 监控 | Spring Boot Actuator；链路追踪可按探针方式接入 SkyWalking（pom 未直接引入） |
+
+> 课程原文架构图中的 SkyWalking / Jenkins 属于外部探针与 CI 工具，不在运行时 Maven 依赖内；运行时服务治理以 Nacos / Gateway / Seata / Actuator 为准。
+
 ## 关键数字
 
 以下来自上文功能清单、系统架构与根 `pom.xml` 的模块声明，是工程结构统计，不是性能压测数据：
 
 - **8 项核心功能**：在线投保、个性化定制、保单管理、在线理赔、风险评估、移动端、数字营销、合作伙伴
 - **12 个 Maven 模块**：dict / framework / file / points / trade / security / sms / task / insurance / gateway / httpclient / rule（规则引擎）
-- **7 类基础服务 + 6 个外部对接**：Nacos / Gateway / Seata / SkyWalking / InfluxDB / Redisson / XXL-Job，支付宝 / 微信支付 / OCR / 核保 / 批单 / 承保
+- **基础服务与中间件**：Nacos / Gateway / Seata / RabbitMQ / InfluxDB / Redis + Redisson / XXL-Job / Knife4j，支付宝 / 微信支付 / OCR / 核保 / 批单 / 承保等外部对接（SkyWalking 为可选探针，未入 Maven 依赖）
 
 ## 启动命令
 
