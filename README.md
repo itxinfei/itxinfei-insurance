@@ -274,7 +274,7 @@ mvn clean install     # 根目录构建所有模块
 
 ## 开源版与商业交付
 
-> 本仓商业交付方案（模块划分、价格、工期、验收口径与常见问题）：[docs/paid/商业交付方案-insurance.docx](docs/paid/商业交付方案-insurance.docx)
+> 本仓商业交付方案（模块划分、价格、工期、验收口径与常见问题）：[在线查看方案](docs/paid/商业交付方案-insurance.md)　|　[下载 Word 版](docs/paid/商业交付方案-insurance.docx)
 
 Apache-2.0 开源，源码全给，自由改、自由商用，不收费。
 
