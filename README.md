@@ -232,6 +232,14 @@ mvn clean install     # 根目录构建所有模块
 # 前端由 Nginx 反向代理，本地需配 host 访问
 ```
 
+启动 `security-oauth`（授权服务）前需设置密钥库口令环境变量，代码里不再内置默认值：
+
+```bash
+export ITXINFEI_KEYSTORE_PASSWORD=<密钥库口令>
+```
+
+未设置时启动会直接报 `IllegalStateException: 未设置环境变量 ITXINFEI_KEYSTORE_PASSWORD`。
+
 ## 界面截图
 
 > 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。

@@ -19,7 +19,8 @@ import java.util.List;
 @Configuration
 public class SecurityConfigProperties {
 
-    @Value("${itxinfei.framework.security:888itxinfei.CN764%...}")
+    // 新建用户初始密码的兜底默认值：默认留空，真实值走配置 / 环境变量注入
+    @Value("${itxinfei.framework.security:}")
     String passworddDfaule;
 
     List<String> ignoreUrl = new ArrayList<>();

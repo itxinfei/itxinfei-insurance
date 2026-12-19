@@ -26,7 +26,7 @@ public class SecurityUtil {
     private static final String IV_KEY = "0000000000000000";
 
     public static void main(String[] args) {
-        String password = "zdm321123.";
+        String password = "demo-password";
         String encryptData = encryptFromStringAES(password, Mode.CBC, Padding.ZeroPadding);
         System.out.println("AES加密：" + encryptData);
         String decryptData = decryptFromStringAES(encryptData, Mode.CBC, Padding.ZeroPadding);

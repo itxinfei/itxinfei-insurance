@@ -34,7 +34,21 @@ public class Oauth2ServerConfig {
 
     private static final String KEY_STORE = "itxinfei.jks";
     private static final String KEY_ALIAS = "itxinfei";
-    private static final char[] KEY_PASSWORD = "shuwenqi".toCharArray();
+
+    /**
+     * 从环境变量读取密钥库口令，不在代码里写死默认值。
+     *
+     * <p>未设置 {@code ITXINFEI_KEYSTORE_PASSWORD} 时抛异常并给出明确提示，
+     * 避免本地起服务时用空口令或硬编码口令静默通过。</p>
+     */
+    private static char[] keyPassword() {
+        String password = System.getenv("ITXINFEI_KEYSTORE_PASSWORD");
+        if (password == null || password.isEmpty()) {
+            throw new IllegalStateException("未设置环境变量 ITXINFEI_KEYSTORE_PASSWORD，无法加载 "
+                    + KEY_STORE + "。请在启动 security-oauth 前设置该环境变量为密钥库口令。");
+        }
+        return password.toCharArray();
+    }
 
     /**
      * 从 classpath 下的密钥库中获取密钥对（公钥 + 私钥）
@@ -42,11 +56,12 @@ public class Oauth2ServerConfig {
     @Bean
     public KeyPair keyPair() {
         try {
+            char[] password = keyPassword();
             ClassPathResource resource = new ClassPathResource(KEY_STORE);
             KeyStore keyStore = KeyStore.getInstance("JKS");
-            keyStore.load(resource.getInputStream(), KEY_PASSWORD);
+            keyStore.load(resource.getInputStream(), password);
             return new KeyPair(keyStore.getCertificate(KEY_ALIAS).getPublicKey(),
-                    (PrivateKey) keyStore.getKey(KEY_ALIAS, KEY_PASSWORD));
+                    (PrivateKey) keyStore.getKey(KEY_ALIAS, password));
         } catch (Exception e) {
             throw new IllegalStateException("加载 " + KEY_STORE + " 失败", e);
         }
