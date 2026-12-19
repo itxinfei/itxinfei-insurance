@@ -11,7 +11,7 @@
 ## 提交 Pull Request
 
 1. Fork 仓库，从 `master` 切出功能分支，如 `feat/claim-flow`。
-2. 代码风格与现有模块保持一致，通用能力放 `bolee-framework`，业务放 `bolee-insurance`。
+2. 代码风格与现有模块保持一致，通用能力放 `itxinfei-insurance-framework`，业务放 `itxinfei-insurance-insurance`。
 3. 提交信息用中文，格式 `type: 简述`（type 取 feat / fix / refactor / docs / chore）。
 4. PR 描述写清改了哪些模块、为什么改、怎么验证。
 

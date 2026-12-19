@@ -10,37 +10,37 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.itheima.bolee</groupId>
+    <groupId>com.itxinfei.insurance</groupId>
     <artifactId>itxinfei-insurance</artifactId>
     <version>2.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>bolee-cloud</name>
-    <description>心飞保险（boloee 保险业务中台，Spring Boot 4 / JDK 25）</description>
+    <name>itxinfei-insurance-cloud</name>
+    <description>心飞保险（心飞 保险业务中台，Spring Boot 4 / JDK 25）</description>
 
     <modules>
         <!--数据字典模块-->
-        <module>bolee-dict</module>
+        <module>itxinfei-insurance-dict</module>
         <!--基础骨架模块-->
-        <module>bolee-framework</module>
+        <module>itxinfei-insurance-framework</module>
         <!--文件处理模块-->
-        <module>bolee-file</module>
+        <module>itxinfei-insurance-file</module>
         <!--埋点处理模块-->
-        <module>bolee-points</module>
+        <module>itxinfei-insurance-points</module>
         <!--交易处理模块-->
-        <module>bolee-trade</module>
+        <module>itxinfei-insurance-trade</module>
         <!--权限处理模块-->
-        <module>bolee-security</module>
+        <module>itxinfei-insurance-security</module>
         <!--短信处理模块-->
-        <module>bolee-sms</module>
+        <module>itxinfei-insurance-sms</module>
         <!--任务监听处理模块-->
-        <module>bolee-task</module>
+        <module>itxinfei-insurance-task</module>
         <!--保险业务模块-->
-        <module>bolee-insurance</module>
-        <module>bolee-gateway</module>
-        <module>bolee-apache-httpclient</module>
+        <module>itxinfei-insurance-insurance</module>
+        <module>itxinfei-insurance-gateway</module>
+        <module>itxinfei-insurance-apache-httpclient</module>
         <!--规则引擎模块-->
-        <module>bolee-rule</module>
+        <module>itxinfei-insurance-rule</module>
     </modules>
 
     <properties>
@@ -50,7 +50,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-        <bolee-cloud.version>2.0-SNAPSHOT</bolee-cloud.version>
+        <itxinfei-insurance-cloud.version>2.0-SNAPSHOT</itxinfei-insurance-cloud.version>
 
         <!-- 基线：Boot 4.0.10 / JDK 25 / Cloud 2025.1.5 / SCA 2025.1.0.0 -->
         <spring-cloud.version>2025.1.5</spring-cloud.version>
@@ -113,134 +113,134 @@
     <dependencyManagement>
         <dependencies>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-commons</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-redis</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-out-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>dict-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-ai</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-rule-base</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-knife4j-web</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
-                <artifactId>bolee-apache-httpclient</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <groupId>com.itxinfei.insurance</groupId>
+                <artifactId>itxinfei-insurance-apache-httpclient</artifactId>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-knife4j-gateway</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-gateway</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-web</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-feign</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-seata</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-rabbitmq</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-mybatis-plus</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-task-executor</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-xxl-job</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>framework-influxdb</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>security-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>rule-client</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>file-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>sms-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>points-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>trade-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>insurance-service</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
 <dependency>
-                <groupId>com.itheima.bolee</groupId>
+                <groupId>com.itxinfei.insurance</groupId>
                 <artifactId>insurance-interface</artifactId>
-                <version>${bolee-cloud.version}</version>
+                <version>${itxinfei-insurance-cloud.version}</version>
             </dependency>
             <!-- ===== Spring Cloud / Spring Cloud Alibaba（版本来自 BOM） ===== -->
             <dependency>

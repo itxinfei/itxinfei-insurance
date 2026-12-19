@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+   com.itxinfei.insurance.framework.outinterface.config.OutInterfaceSourceConfig,\
+   com.itxinfei.insurance.framework.outinterface.service.impl.BankCardServiceImpl,\
+   com.itxinfei.insurance.framework.outinterface.service.impl.TokenServiceImpl

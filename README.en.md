@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>An internet-insurance microservice platform: admin console, agent portal and user app as three clients, with underwriting, policy, claims and a rule engine split into independent services</b><br/>
-  12 Maven modules and 14 boot services on Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0, including the insurance rule engine <code>bolee-rule</code>
+  12 Maven modules and 14 boot services on Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0, including the insurance rule engine <code>itxinfei-insurance-rule</code>
 </p>
 
 <p align="center">
@@ -66,10 +66,10 @@ A microservice engineering project for an internet insurance platform, covering 
 
 The root Maven reactor declares **12 top-level modules** (54 `pom.xml` files including sub-modules), with **14 `@SpringBootApplication` entry classes**:
 
-- **Business**: `bolee-insurance` (`insurance-app` for users/agents, `insurance-mgt` for admin), `bolee-rule` (rule-engine web service), `bolee-trade` (payment / trade), `bolee-points` (data tracking)
-- **Platform & shared**: `bolee-gateway` (`gateway-app` + `gateway-mgt`), `bolee-security` (OAuth2 authorization server + resource server), `bolee-framework` (cache / MQ / Seata / thread-pool / desensitization / scheduling starters), `bolee-file` (OSS / Qiniu), `bolee-sms` (multi-channel SMS), `bolee-dict` (dictionary), `bolee-task` (`task-job` + `task-listener`), `bolee-apache-httpclient` (HTTP client helper)
+- **Business**: `itxinfei-insurance-insurance` (`insurance-app` for users/agents, `insurance-mgt` for admin), `itxinfei-insurance-rule` (rule-engine web service), `itxinfei-insurance-trade` (payment / trade), `itxinfei-insurance-points` (data tracking)
+- **Platform & shared**: `itxinfei-insurance-gateway` (`gateway-app` + `gateway-mgt`), `itxinfei-insurance-security` (OAuth2 authorization server + resource server), `itxinfei-insurance-framework` (cache / MQ / Seata / thread-pool / desensitization / scheduling starters), `itxinfei-insurance-file` (OSS / Qiniu), `itxinfei-insurance-sms` (multi-channel SMS), `itxinfei-insurance-dict` (dictionary), `itxinfei-insurance-task` (`task-job` + `task-listener`), `itxinfei-insurance-apache-httpclient` (HTTP client helper)
 
-> The root `artifactId` is `bolee-cloud` and the Java package is `com.itheima.bolee` (a legacy course naming); both are kept to avoid breaking the build.
+> The root `artifactId` is `itxinfei-insurance` and the Java package is `com.itxinfei.insurance`.
 
 ## Tech stack
 
@@ -85,11 +85,11 @@ The root POM pins **Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring
 | Persistence | MyBatis-Plus (`mybatis-plus-spring-boot4-starter`) + MySQL + Druid |
 | Cache | Redis (`framework-redis`) + Redisson |
 | Time-series data | InfluxDB (`framework-influxdb`, tracking / metrics) |
-| Scheduling | XXL-Job (`bolee-task`: job + listener) |
+| Scheduling | XXL-Job (`itxinfei-insurance-task`: job + listener) |
 | API docs | Knife4j (`framework-knife4j-web/gateway`) + springdoc-openapi |
 | Security | Spring Security OAuth2 (authorization server `security-oauth` + resource server) |
-| Object storage | Aliyun OSS + Qiniu (`bolee-file`) |
-| SMS | Aliyun dysmsapi + multi-channel SMS (`bolee-sms`) |
+| Object storage | Aliyun OSS + Qiniu (`itxinfei-insurance-file`) |
+| SMS | Aliyun dysmsapi + multi-channel SMS (`itxinfei-insurance-sms`) |
 | Monitoring | Spring Boot Actuator; SkyWalking can be attached as a probe (not a Maven dependency) |
 
 > SkyWalking / Jenkins in the original architecture diagram are an external probe and a CI tool, not runtime Maven dependencies; runtime governance is Nacos / Gateway / Seata / Actuator.
@@ -111,8 +111,8 @@ The backend is a multi-module Maven project. Prepare Nacos, MySQL, Redis, Rabbit
 ```bash
 mvn clean install
 # 1. Start Nacos (registry + config), MySQL, Redis, RabbitMQ, Seata, InfluxDB, XXL-Job
-# 2. Start bolee-gateway (gateway-app / gateway-mgt)
-# 3. Start bolee-insurance (insurance-app / insurance-mgt) and the other bolee-* services
+# 2. Start itxinfei-insurance-gateway (gateway-app / gateway-mgt)
+# 3. Start itxinfei-insurance-insurance (insurance-app / insurance-mgt) and the other itxinfei-insurance-* services
 ```
 
 Ports, Nacos namespaces and configuration live in each module's `src/main/resources/application*.yml`. The frontend is served behind Nginx; this repository is backend-only and `docs/demo` is static mock data. Requirements: JDK 25, Maven 3.9+.
@@ -149,7 +149,7 @@ Ports, Nacos namespaces and configuration live in each module's `src/main/resour
 
 - A learning / secondary-development project; no production load test or security audit.
 - Demo accounts such as `13800000000` are fictional; it does not connect to real payment or underwriting platforms.
-- Industry figures in the background section are course material for context, not measured project metrics.
+- Industry figures in the background section come from public reports for context, not measured project metrics.
 - SkyWalking and Jenkins are external probe / CI tools rather than Maven runtime dependencies; database schema SQL is not bundled in this repository.
 
 ## License

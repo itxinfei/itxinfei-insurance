@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+   com.itxinfei.insurance.framework.rule.config.SpringApplicationAware,\
+   com.itxinfei.insurance.framework.rule.config.URuleServletRegistration,\
+   com.itxinfei.insurance.framework.rule.template.RuleTemplate

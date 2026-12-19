@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>互联网保险平台微服务工程：运营后台 / 代理人端 / 用户端三端，投保、保单、理赔、规则引擎拆成独立服务</b><br/>
-  12 个 Maven 模块、14 个启动服务，Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0，内置保险规则引擎 bolee-rule
+  12 个 Maven 模块、14 个启动服务，Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0，内置保险规则引擎 itxinfei-insurance-rule
 </p>
 
 <p align="center">
@@ -110,7 +110,7 @@
 
 任何一个比较完备的项目都会有其架构图，在架构图中可以清楚的了解到这个项目的全貌以及所使用的技术站，下图为《心飞保险》项目的架构图：
 
-![](docs/images/四方保险项目的架构图.png)
+![](docs/images/项目架构图.png)
 
 **代理服务：** 保险平台和保险销售平台通过的nginx反向代理带gateway网关
 
@@ -144,7 +144,7 @@
 
 ![](docs/images/基础服务.png)
 
-通过本课程的学习，各位除了学习到保险行业的特有业务外，也会学习到如何抽离公共功能做通用服务的能力。
+这个项目除覆盖保险行业的核心业务外，也演示了如何把公共能力抽离成通用服务复用。
 
 #### 3、项目模块
 
@@ -155,18 +155,18 @@
 下面我们粗略的介绍一下各个模块的主要只能：
 
 ```
- ├── bolee-cloud                             # 项目模块父工程，统一管理JAR版本和插件内容
- │   ├── bolee-dict                          # 数字字典：其他功能用到的常用字段维护
- │   ├── bolee-file                           # 对象存储：支持OSS、七牛云的文件存储服务
- │   ├── bolee-framework                # 基础支持：缓存、消息中间件、分布式事务、线程池、脱敏、调度等支持
- │   ├── bolee-gateway                   # 网关路由：销售端、运营端、接口端网关路由
- │   ├── bolee-insurance                 # 保险业务：心飞保险主业务服务包括用户端和管理端
- │   ├── bolee-points                      # 数据埋点：数据采集、存储、分析
- │   ├── bolee-rule                         # 规则引擎：规则引擎的UI支持服务
- │   ├── bolee-security                    # 权限系统：基于oauth2.0的权限管理
- │   ├── bolee-sms                         # 短信服务：支持阿里云短信、简单短信、腾讯云短信的短信微服务
- │   ├── bolee-task                         # 计划监听：统一调度响应和监听
- │   ├── bolee-trade                       # 交易服务：支持支付宝、微信支付的多种场景的支付平台
+ ├── itxinfei-insurance-cloud                             # 项目模块父工程，统一管理JAR版本和插件内容
+ │   ├── itxinfei-insurance-dict                          # 数字字典：其他功能用到的常用字段维护
+ │   ├── itxinfei-insurance-file                           # 对象存储：支持OSS、七牛云的文件存储服务
+ │   ├── itxinfei-insurance-framework                # 基础支持：缓存、消息中间件、分布式事务、线程池、脱敏、调度等支持
+ │   ├── itxinfei-insurance-gateway                   # 网关路由：销售端、运营端、接口端网关路由
+ │   ├── itxinfei-insurance-insurance                 # 保险业务：心飞保险主业务服务包括用户端和管理端
+ │   ├── itxinfei-insurance-points                      # 数据埋点：数据采集、存储、分析
+ │   ├── itxinfei-insurance-rule                         # 规则引擎：规则引擎的UI支持服务
+ │   ├── itxinfei-insurance-security                    # 权限系统：基于oauth2.0的权限管理
+ │   ├── itxinfei-insurance-sms                         # 短信服务：支持阿里云短信、简单短信、腾讯云短信的短信微服务
+ │   ├── itxinfei-insurance-task                         # 计划监听：统一调度响应和监听
+ │   ├── itxinfei-insurance-trade                       # 交易服务：支持支付宝、微信支付的多种场景的支付平台
  │   └──pom.xml
 ```
 
@@ -193,7 +193,7 @@ knife4j是为Java MVC框架集成Swagger生成Api文档的增强解决方案,前
 
 ## 技术栈
 
-根 POM 统一基线：**Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0**，Maven 多模块工程（根 `artifactId` 为 `bolee-cloud`，包名 `com.itheima.bolee` 为课程历史命名，不影响构建）。
+根 POM 统一基线：**Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0**，Maven 多模块工程（根 `artifactId` 为 `itxinfei-insurance`，包名 `com.itxinfei.insurance`）。
 
 | 层 | 选型 |
 | --- | --- |
@@ -205,14 +205,14 @@ knife4j是为Java MVC框架集成Swagger生成Api文档的增强解决方案,前
 | 持久层 | MyBatis-Plus（`mybatis-plus-spring-boot4-starter`）+ MySQL + Druid 连接池 |
 | 缓存 | Redis（`framework-redis`）+ Redisson |
 | 时序数据 | InfluxDB（`framework-influxdb`，埋点 / 监控指标） |
-| 任务调度 | XXL-Job（`bolee-task`：task-job 调度 + task-listener 监听） |
+| 任务调度 | XXL-Job（`itxinfei-insurance-task`：task-job 调度 + task-listener 监听） |
 | 接口文档 | Knife4j（`framework-knife4j-web/gateway`）+ springdoc-openapi |
 | 安全认证 | Spring Security OAuth2（授权服务器 `security-oauth` + 资源服务器） |
-| 对象存储 | 阿里云 OSS + 七牛云（`bolee-file`） |
-| 短信 | 阿里云短信 dysmsapi + 多渠道短信服务（`bolee-sms`） |
+| 对象存储 | 阿里云 OSS + 七牛云（`itxinfei-insurance-file`） |
+| 短信 | 阿里云短信 dysmsapi + 多渠道短信服务（`itxinfei-insurance-sms`） |
 | 监控 | Spring Boot Actuator；链路追踪可按探针方式接入 SkyWalking（pom 未直接引入） |
 
-> 课程原文架构图中的 SkyWalking / Jenkins 属于外部探针与 CI 工具，不在运行时 Maven 依赖内；运行时服务治理以 Nacos / Gateway / Seata / Actuator 为准。
+> 原始架构图中的 SkyWalking / Jenkins 属于外部探针与 CI 工具，不在运行时 Maven 依赖内；运行时服务治理以 Nacos / Gateway / Seata / Actuator 为准。
 
 ## 关键数字
 
@@ -228,7 +228,7 @@ knife4j是为Java MVC框架集成Swagger生成Api文档的增强解决方案,前
 
 ```bash
 mvn clean install     # 根目录构建所有模块
-# 起 Nacos / Seata / Redis / MySQL 后，依次启动 bolee-gateway 与各 bolee-* 服务
+# 起 Nacos / Seata / Redis / MySQL 后，依次启动 itxinfei-insurance-gateway 与各 itxinfei-insurance-* 服务
 # 前端由 Nginx 反向代理，本地需配 host 访问
 ```
 
@@ -264,13 +264,15 @@ mvn clean install     # 根目录构建所有模块
 
 ## 边界
 
-- 这是互联网保险平台的课程学习 / 二次开发工程，演示账号（如 `13800000000`）为虚构号码，不连真实支付与核保平台。
+- 这是互联网保险平台演示工程，演示账号（如 `13800000000`）为虚构号码，不连真实支付与核保平台。
 - 未做生产级压测与安全审计，接真实业务前请自行补齐风控与合规验证。
-- 文中行业数据引自课程资料，用于背景说明，非本项目实测指标。
+- 文中行业数据引自公开行业报告，用于背景说明，非本项目实测指标。
 
 ## License
 
-本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，详见根目录 [LICENSE](LICENSE)。
+本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，版权归属见根目录 [LICENSE](LICENSE)（Copyright (c) 2026 心飞为你飞 / itxinfei）。
+
+规则引擎 `itxinfei-insurance-rule` 内嵌了开源项目 [URule](https://github.com/Bstek/urule)（作者 Jacky.gao，Apache-2.0）的源码并做了适配，相关文件头保留了原始版权声明，另加本项目版权行。
 
 ## 开源版与商业交付
 
@@ -278,7 +280,7 @@ mvn clean install     # 根目录构建所有模块
 
 Apache-2.0 开源，源码全给，自由改、自由商用，不收费。
 
-这是课程学习与二次开发工程：演示账号为虚构号码，不连真实支付与核保平台，也没做生产级压测与安全审计。它能给你的是完整的 12 模块 / 14 服务拆分，和一套可以改的规则引擎（bolee-rule）实现。
+这是可二次开发的演示工程：演示账号为虚构号码，不连真实支付与核保平台，也没做生产级压测与安全审计。它能给你的是完整的 12 模块 / 14 服务拆分，和一套可以改的规则引擎（itxinfei-insurance-rule）实现。
 
 要变成真正承载业务的平台，我提供商业交付：
 

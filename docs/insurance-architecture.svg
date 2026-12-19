@@ -13,17 +13,17 @@
   <g>
     <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">网关层</text>
-    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">bolee-gateway　路由 / 鉴权</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-insurance-gateway　路由 / 鉴权</text>
   </g>
   <g>
     <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">业务层</text>
-    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">bolee-insurance · bolee-trade · bolee-points</text>
+    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-insurance-insurance · itxinfei-insurance-trade · itxinfei-insurance-points</text>
   </g>
   <g>
     <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">决策层</text>
-    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">bolee-rule　风控与定价规则引擎</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-insurance-rule　风控与定价规则引擎</text>
   </g>
   <g>
     <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
@@ -33,10 +33,10 @@
   <g>
     <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">通用基础服务</text>
-    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">bolee-security 认证鉴权</text>
-    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">bolee-sms 短信通道</text>
-    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">bolee-file 影像材料</text>
-    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">bolee-dict 数据字典</text>
+    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">itxinfei-insurance-security 认证鉴权</text>
+    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">itxinfei-insurance-sms 短信通道</text>
+    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">itxinfei-insurance-file 影像材料</text>
+    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">itxinfei-insurance-dict 数据字典</text>
   </g>
   <g>
     <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>

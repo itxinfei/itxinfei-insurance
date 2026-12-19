@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+   com.itxinfei.insurance.wenxin.config.WenXinConfgInit
