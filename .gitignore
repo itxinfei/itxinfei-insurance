@@ -74,3 +74,8 @@ bin-release/
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
+
+# --- 本机环境变量（.env.production / .env.development 仍需提交）---
+.env
+.env.local
+.env.*.local
