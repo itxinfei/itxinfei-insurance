@@ -27,8 +27,6 @@
     <module>framework-redis</module>
     <!--基础模块-seata支持-->
     <module>framework-seata</module>
-    <!--基础模块-sharding-sphere支持-->
-    <module>framework-sharding-sphere</module>
     <!--基础模块-task-executor支持-->
     <module>framework-task-executor</module>
     <!--基础模块-xxl-job支持-->

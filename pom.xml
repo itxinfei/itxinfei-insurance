@@ -59,7 +59,6 @@
         <!-- 持久层 -->
         <mybatis-plus-boot-starter.version>3.5.18.1</mybatis-plus-boot-starter.version>
         <druid.version>1.2.28</druid.version>
-        <shardingsphere.version>5.5.3</shardingsphere.version>
 
         <!-- 分布式事务 -->
         <seata.version>2.6.0</seata.version>
@@ -342,12 +341,6 @@
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-jsqlparser</artifactId>
                 <version>${mybatis-plus-boot-starter.version}</version>
-            </dependency>
-            <!-- 分库分表 -->
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>shardingsphere-jdbc</artifactId>
-                <version>${shardingsphere.version}</version>
             </dependency>
             <!-- 分布式事务：Seata 2.0 起归 Apache -->
             <dependency>
