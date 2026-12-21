@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.itxinfei.insurance</groupId>
         <artifactId>itxinfei-insurance-sms</artifactId>
-        <version>2.0-SNAPSHOT</version>
+        <version>2.0</version>
     </parent>
     <artifactId>sms-interface</artifactId>
 

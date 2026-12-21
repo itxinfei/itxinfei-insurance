@@ -6,7 +6,7 @@
     <parent>
         <artifactId>itxinfei-insurance-framework</artifactId>
         <groupId>com.itxinfei.insurance</groupId>
-        <version>2.0-SNAPSHOT</version>
+        <version>2.0</version>
     </parent>
     <!--基础模块-taskexecutor支持-->
     <artifactId>framework-task-executor</artifactId>

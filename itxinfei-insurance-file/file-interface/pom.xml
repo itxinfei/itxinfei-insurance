@@ -6,7 +6,7 @@
   <parent>
     <groupId>com.itxinfei.insurance</groupId>
     <artifactId>itxinfei-insurance-file</artifactId>
-    <version>2.0-SNAPSHOT</version>
+    <version>2.0</version>
   </parent>
   <!--文件处理接口模块-->
   <artifactId>file-interface</artifactId>
