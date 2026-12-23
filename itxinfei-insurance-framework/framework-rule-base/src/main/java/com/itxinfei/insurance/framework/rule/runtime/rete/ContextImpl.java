@@ -22,7 +22,7 @@ import com.itxinfei.insurance.framework.rule.debug.MsgType;
 import com.itxinfei.insurance.framework.rule.runtime.ElCalculator;
 import com.itxinfei.insurance.framework.rule.runtime.WorkingMemory;
 import com.itxinfei.insurance.framework.rule.runtime.assertor.AssertorEvaluator;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.context.ApplicationContext;
 
 import java.util.HashMap;

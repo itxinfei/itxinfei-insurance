@@ -22,7 +22,7 @@ import com.itxinfei.insurance.framework.rule.model.rule.Library;
 import com.itxinfei.insurance.framework.rule.model.rule.LibraryType;
 import com.itxinfei.insurance.framework.rule.model.rule.RuleSet;
 import com.itxinfei.insurance.framework.rule.model.table.*;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.io.IOException;
 import java.util.List;

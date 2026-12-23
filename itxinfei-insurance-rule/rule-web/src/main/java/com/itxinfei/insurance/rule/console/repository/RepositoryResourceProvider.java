@@ -19,7 +19,7 @@ package com.itxinfei.insurance.rule.console.repository;
 import java.io.InputStream;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import com.itxinfei.insurance.framework.rule.RuleException;
 import com.itxinfei.insurance.framework.rule.builder.resource.Resource;

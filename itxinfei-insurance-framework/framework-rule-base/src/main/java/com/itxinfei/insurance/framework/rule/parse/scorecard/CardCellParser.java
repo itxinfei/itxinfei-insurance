@@ -22,7 +22,7 @@ import com.itxinfei.insurance.framework.rule.model.scorecard.CellType;
 import com.itxinfei.insurance.framework.rule.parse.Parser;
 import com.itxinfei.insurance.framework.rule.parse.ValueParser;
 import com.itxinfei.insurance.framework.rule.parse.table.JointParser;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 
 /**

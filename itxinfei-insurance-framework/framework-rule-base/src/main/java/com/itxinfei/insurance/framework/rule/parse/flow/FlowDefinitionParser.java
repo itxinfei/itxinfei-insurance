@@ -21,7 +21,7 @@ import com.itxinfei.insurance.framework.rule.model.flow.FlowNode;
 import com.itxinfei.insurance.framework.rule.model.rule.Library;
 import com.itxinfei.insurance.framework.rule.model.rule.LibraryType;
 import com.itxinfei.insurance.framework.rule.parse.Parser;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

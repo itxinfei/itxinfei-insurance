@@ -22,7 +22,7 @@ import com.itxinfei.insurance.rule.console.DefaultRepositoryInteceptor;
 import com.itxinfei.insurance.rule.console.RepositoryInteceptor;
 import com.itxinfei.insurance.rule.console.repository.model.*;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.jackrabbit.core.RepositoryImpl;
 import org.dom4j.Document;
 import org.dom4j.DocumentHelper;

@@ -16,7 +16,7 @@
  ******************************************************************************/
 package com.itxinfei.insurance.framework.rule;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * @since 2015年2月16日

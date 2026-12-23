@@ -22,7 +22,7 @@ import com.itxinfei.insurance.framework.rule.model.flow.FlowDefinition;
 import com.itxinfei.insurance.framework.rule.model.rete.JsonUtils;
 import com.itxinfei.insurance.framework.rule.runtime.KnowledgePackage;
 import com.itxinfei.insurance.framework.rule.runtime.KnowledgePackageWrapper;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.io.*;
 import java.net.HttpURLConnection;

@@ -18,7 +18,7 @@ package com.itxinfei.insurance.framework.rule.runtime.assertor;
 
 import com.itxinfei.insurance.framework.rule.model.library.Datatype;
 import com.itxinfei.insurance.framework.rule.model.rule.Op;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * @since 2015年1月6日

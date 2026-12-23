@@ -19,7 +19,7 @@ package com.itxinfei.insurance.framework.rule.parse.flow;
 import com.itxinfei.insurance.framework.rule.model.flow.DecisionItem;
 import com.itxinfei.insurance.framework.rule.model.flow.DecisionNode;
 import com.itxinfei.insurance.framework.rule.model.flow.DecisionType;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 
 import java.util.ArrayList;

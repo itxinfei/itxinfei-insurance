@@ -19,7 +19,7 @@ package com.itxinfei.insurance.framework.rule.runtime.builtinaction;
 import com.itxinfei.insurance.framework.rule.model.library.action.annotation.ActionBean;
 import com.itxinfei.insurance.framework.rule.model.library.action.annotation.ActionMethod;
 import com.itxinfei.insurance.framework.rule.model.library.action.annotation.ActionMethodParameter;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;

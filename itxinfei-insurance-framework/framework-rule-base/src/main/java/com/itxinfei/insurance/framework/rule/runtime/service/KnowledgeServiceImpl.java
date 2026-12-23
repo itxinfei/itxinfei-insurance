@@ -19,7 +19,7 @@ package com.itxinfei.insurance.framework.rule.runtime.service;
 import com.itxinfei.insurance.framework.rule.RuleException;
 import com.itxinfei.insurance.framework.rule.runtime.KnowledgePackage;
 import com.itxinfei.insurance.framework.rule.runtime.cache.CacheUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;

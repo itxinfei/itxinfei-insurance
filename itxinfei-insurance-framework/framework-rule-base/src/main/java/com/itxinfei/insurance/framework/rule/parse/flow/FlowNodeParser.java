@@ -19,7 +19,7 @@ package com.itxinfei.insurance.framework.rule.parse.flow;
 import com.itxinfei.insurance.framework.rule.model.flow.Connection;
 import com.itxinfei.insurance.framework.rule.parse.CriterionParser;
 import com.itxinfei.insurance.framework.rule.parse.Parser;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

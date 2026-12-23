@@ -34,7 +34,7 @@ import com.itxinfei.insurance.framework.rule.model.scorecard.AssignTargetType;
 import com.itxinfei.insurance.framework.rule.model.scorecard.ScoringType;
 import com.itxinfei.insurance.framework.rule.model.scorecard.runtime.ScoreRule;
 import com.itxinfei.insurance.framework.rule.runtime.KnowledgePackageWrapper;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.codehaus.jackson.JsonNode;
 import org.codehaus.jackson.JsonParser;
 import org.codehaus.jackson.map.JsonDeserializer;

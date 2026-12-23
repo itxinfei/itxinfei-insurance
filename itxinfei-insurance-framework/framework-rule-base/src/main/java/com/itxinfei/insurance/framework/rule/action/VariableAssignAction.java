@@ -24,7 +24,7 @@ import com.itxinfei.insurance.framework.rule.model.rule.Value;
 import com.itxinfei.insurance.framework.rule.model.rule.lhs.LeftType;
 import com.itxinfei.insurance.framework.rule.runtime.rete.Context;
 import com.itxinfei.insurance.framework.rule.runtime.rete.ValueCompute;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 
 import java.beans.PropertyDescriptor;

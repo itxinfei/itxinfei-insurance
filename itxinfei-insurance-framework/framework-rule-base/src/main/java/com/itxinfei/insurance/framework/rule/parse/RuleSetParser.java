@@ -21,7 +21,7 @@ import com.itxinfei.insurance.framework.rule.model.rule.Library;
 import com.itxinfei.insurance.framework.rule.model.rule.LibraryType;
 import com.itxinfei.insurance.framework.rule.model.rule.Rule;
 import com.itxinfei.insurance.framework.rule.model.rule.RuleSet;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 
 import java.util.ArrayList;

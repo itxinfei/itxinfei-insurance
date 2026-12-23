@@ -21,7 +21,7 @@ import com.itxinfei.insurance.framework.rule.model.rule.Rule;
 import com.itxinfei.insurance.framework.rule.model.rule.RuleInfo;
 import com.itxinfei.insurance.framework.rule.runtime.rete.*;
 import com.itxinfei.insurance.framework.rule.runtime.rete.EvaluationContext;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;

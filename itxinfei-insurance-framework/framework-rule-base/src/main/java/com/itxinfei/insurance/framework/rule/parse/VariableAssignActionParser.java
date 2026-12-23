@@ -20,7 +20,7 @@ import com.itxinfei.insurance.framework.rule.action.Action;
 import com.itxinfei.insurance.framework.rule.action.VariableAssignAction;
 import com.itxinfei.insurance.framework.rule.model.library.Datatype;
 import com.itxinfei.insurance.framework.rule.model.rule.lhs.LeftType;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 /**
  * @since 2014年12月23日

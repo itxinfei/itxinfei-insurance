@@ -17,7 +17,7 @@
 package com.itxinfei.insurance.framework.rule.model;
 
 import com.itxinfei.insurance.framework.rule.RuleException;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.HashMap;
 

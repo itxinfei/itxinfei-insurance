@@ -20,7 +20,7 @@ import com.itxinfei.insurance.framework.rule.model.flow.FlowDefinition;
 import com.itxinfei.insurance.framework.rule.runtime.KnowledgePackage;
 import com.itxinfei.insurance.framework.rule.runtime.KnowledgePackageWrapper;
 import com.itxinfei.insurance.framework.rule.runtime.cache.CacheUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.codehaus.jackson.map.ObjectMapper;
 
 import jakarta.servlet.ServletException;

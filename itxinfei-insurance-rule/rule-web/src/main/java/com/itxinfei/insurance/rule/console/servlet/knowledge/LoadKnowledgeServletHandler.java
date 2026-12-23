@@ -7,7 +7,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import com.itxinfei.insurance.framework.rule.Utils;
 import com.itxinfei.insurance.rule.console.servlet.RenderPageServletHandler;

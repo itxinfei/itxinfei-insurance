@@ -29,7 +29,7 @@ import com.itxinfei.insurance.framework.rule.model.table.Column;
 import com.itxinfei.insurance.framework.rule.model.table.Condition;
 import com.itxinfei.insurance.framework.rule.model.table.DecisionTable;
 import com.itxinfei.insurance.framework.rule.parse.Parser;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 
 import java.text.ParseException;

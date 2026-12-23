@@ -20,7 +20,7 @@ import com.itxinfei.insurance.framework.rule.Utils;
 import com.itxinfei.insurance.framework.rule.debug.MsgType;
 import com.itxinfei.insurance.framework.rule.model.rule.lhs.EvaluateResponse;
 import com.itxinfei.insurance.framework.rule.model.rule.lhs.NamedCriteria;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;

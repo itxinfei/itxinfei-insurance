@@ -25,7 +25,7 @@ import com.itxinfei.insurance.framework.rule.runtime.KnowledgeSession;
 import com.itxinfei.insurance.framework.rule.runtime.event.impl.ProcessAfterNodeTriggeredEventImpl;
 import com.itxinfei.insurance.framework.rule.runtime.event.impl.ProcessBeforeNodeTriggeredEventImpl;
 import com.itxinfei.insurance.framework.rule.runtime.response.ExecutionResponseImpl;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.context.ApplicationContext;
 
 import java.util.List;

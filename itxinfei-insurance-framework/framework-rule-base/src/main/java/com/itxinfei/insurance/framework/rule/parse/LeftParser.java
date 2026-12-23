@@ -19,7 +19,7 @@ package com.itxinfei.insurance.framework.rule.parse;
 import com.itxinfei.insurance.framework.rule.RuleException;
 import com.itxinfei.insurance.framework.rule.model.library.Datatype;
 import com.itxinfei.insurance.framework.rule.model.rule.lhs.*;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 
 /**
