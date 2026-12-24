@@ -1,9 +1,13 @@
-FROM openjdk:11-jdk
+FROM eclipse-temurin:25-jre-jammy
 LABEL maintainer="心飞 <hi@itxinfei.com>"
 
-# 时区修改为东八区
+# 时区修改为东八区（镜像不含 tzdata，先装再设）
 ENV TZ=Asia/Shanghai
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+RUN apt-get update -qq \
+    && apt-get install -y -qq --no-install-recommends tzdata \
+    && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+    && echo $TZ > /etc/timezone \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /rule-web
 ARG JAR_FILE=target/*.jar
