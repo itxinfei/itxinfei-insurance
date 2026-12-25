@@ -98,7 +98,7 @@
         <jcr.version>2.0</jcr.version>
 
         <!-- 支付与三方服务 -->
-        <alipay-easysdk.version>2.2.0</alipay-easysdk.version>
+        <alipay-easysdk.version>2.2.3</alipay-easysdk.version>
         <alipay-sdk-java.version>4.38.61.ALL</alipay-sdk-java.version>
         <wechatpay.version>0.6.0</wechatpay.version>
         <bce.version>0.10.310</bce.version>
