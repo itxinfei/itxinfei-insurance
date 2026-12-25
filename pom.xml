@@ -101,7 +101,7 @@
         <alipay-easysdk.version>2.2.0</alipay-easysdk.version>
         <alipay-sdk-java.version>4.38.61.ALL</alipay-sdk-java.version>
         <wechatpay.version>0.6.0</wechatpay.version>
-        <bce.version>0.10.310</bce.version>
+        <bce.version>0.10.450</bce.version>
         <aliyun-sms.version>2.0.24</aliyun-sms.version>
         <tencentcloud-sms.version>3.1.270</tencentcloud-sms.version>
         <aliyun-oss.version>3.18.3</aliyun-oss.version>
