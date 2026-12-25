@@ -60,8 +60,10 @@ services:
     volumes:
       - ./seata-server/config:/root/seata-config
     environment:
-      # TODO 核对：此值仍是旧网段地址，客户端实际地址以 Nacos 共享配置为准。
-      SEATA_IP: 192.168.200.129
+      # SEATA_IP 是 TC 宣告给客户端的地址（客户端按它回连 TC）。原值 192.168.200.129
+      # 是已下线的旧网段，默认改成本编排容器网络内的固定 IP；宿主机或其他机器上的应用
+      # 连不上该地址时，用 SEATA_IP=<宿主机可达地址> 注入覆盖（compose 支持 .env / -e）。
+      SEATA_IP: ${SEATA_IP:-172.21.0.4}
       SEATA_CONFIG_NAME: file:/root/seata-config/registry
       SEATA_PORT: 9200
     networks:

@@ -203,7 +203,7 @@ mvn -f pom.xml -DskipTests compile
 - **保险业务合规红线**：本工程为教学 / 参考实现，不接入真实保费、保单与理赔资金，不提供保险产品、投保建议或理赔结论；保险经营须持牌，生产上线前必须完成资质、合规、数据安全与个人信息保护评估。
 - **演示为静态 mock**：投保、核保、保单、理赔、规则引擎等在演示站均由模拟数据驱动；真实链路需部署全部微服务、中间件并完成联调。
 - **仓库未随附 SQL 与独立前端源码**：数据库表结构需自行依据实体与设计资料准备；本仓不含 Vue / React 前端工程，`docs/demo/` 仅为静态演示页，不代表完整生产前端。
-- **compose 已在 2026-12-24 与手册对齐**：根 `docker-compose.yml` 的中间件镜像已升到部署手册 §2 口径并钉死 tag（MySQL 8.4.13、Nacos v3.3.1、Redis 8.10.3、RabbitMQ 4.4.1、Seata 2.6.0、XXL-Job 3.5.0、ES/Kibana/Logstash 9.5.7），ES 9 补了单节点与安全层开关，Kibana 改用 `ELASTICSEARCH_HOSTS` 并修正容器内端口。遗留两项：InfluxDB 仍为 1.8.0（客户端依赖 InfluxQL，升 v3 会让积分统计失效）；Seata 的 `SEATA_IP` 仍是旧网段地址，需按实际环境核对。生产一律以 `部署手册-中间件与数据.md` 与 192.168.20.88 实测为准。
+- **compose 已在 2026-12-24 与手册对齐**：根 `docker-compose.yml` 的中间件镜像已升到部署手册 §2 口径并钉死 tag（MySQL 8.4.13、Nacos v3.3.1、Redis 8.10.3、RabbitMQ 4.4.1、Seata 2.6.0、XXL-Job 3.5.0、ES/Kibana/Logstash 9.5.7），ES 9 补了单节点与安全层开关，Kibana 改用 `ELASTICSEARCH_HOSTS` 并修正容器内端口。遗留一项：InfluxDB 仍为 1.8.0（客户端依赖 InfluxQL，升 v3 会让积分统计失效）。Seata 的 `SEATA_IP` 已由失效的旧网段改为参数化默认值 `${SEATA_IP:-172.21.0.4}`（容器网络内固定 IP，跨机部署按需注入）。生产一律以 `部署手册-中间件与数据.md` 与 192.168.20.88 实测为准。
 - **CI 注释存在历史残留**：`.github/workflows/ci.yml` 中一段注释称「仍是 Boot 2.7.10 / JDK 11、尚未升级」，但当前根 POM 已是 Spring Boot 4.0.10 / JDK 25、CI 的 `setup-java` 也为 25，且本机编译 EXIT=0；该注释为升级前遗留，以根 POM 与实际编译结果为准，后续可清理注释。
 - **微服务联调成本高**：14 个服务依赖 Nacos、Seata、RabbitMQ、XXL-Job、ES、InfluxDB 等，本地完整启动与端到端联调需要较多中间件与配置；本 README 数字为结构统计，非压测结论。
 - 生产部署前必须更换 compose 与配置中的默认口令、密钥，完成安全审计与最小权限配置。
@@ -236,7 +236,7 @@ mvn -f pom.xml -DskipTests compile
 先启动 Nacos、MySQL、Redis 等基础中间件（可参考根 `docker-compose.yml`，镜像版本已按部署手册 §2 对齐并钉死 tag），再在 IDE 中分别运行各服务的 `*Start.java`，或用各服务 Dockerfile 构建启动；本地端口见「快速启动」端口表，部分配置由 Nacos 下发。建议按网关 → 安全 → 业务服务的顺序启动。
 
 **5. 根目录 compose 里的镜像版本和部署手册差多少？**
-2026-12-24 已对齐：MySQL 8.4.13、Nacos v3.3.1、Redis 8.10.3、RabbitMQ 4.4.1、Seata 2.6.0、XXL-Job 3.5.0、ES/Kibana/Logstash 9.5.7，全部钉死 tag。两处已知例外：InfluxDB 保持 1.8.0（points-web 用 InfluxQL，v3 不支持），Seata 的 `SEATA_IP` 仍是旧网段值待核对。生产与 192.168.20.88 运行态以 `部署手册-中间件与数据.md` §2 为准。
+2026-12-24 已对齐：MySQL 8.4.13、Nacos v3.3.1、Redis 8.10.3、RabbitMQ 4.4.1、Seata 2.6.0、XXL-Job 3.5.0、ES/Kibana/Logstash 9.5.7，全部钉死 tag。已知例外：InfluxDB 保持 1.8.0（points-web 用 InfluxQL，v3 不支持）。Seata 的 `SEATA_IP` 已参数化为 `${SEATA_IP:-172.21.0.4}`（原旧网段地址已废除）。生产与 192.168.20.88 运行态以 `部署手册-中间件与数据.md` §2 为准。
 
 **6. `ci.yml` 注释说还是 Boot 2 / JDK 11，到底以哪个为准？**
 以当前根 `pom.xml` 与实际编译为准：根 POM 继承 Spring Boot 4.0.10、`java.version=25`，CI 的 `setup-java` 为 25，本机 `mvn -DskipTests compile` 退出码为 0。`ci.yml` 中「Boot 2.7.10 / JDK 11」一段是升级前遗留注释，后续可清理。
