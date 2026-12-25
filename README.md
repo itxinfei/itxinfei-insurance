@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-insurance/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-insurance/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-insurance/demo/agent/"><b>🧑‍💼 代理人端演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-insurance/demo/app/"><b>📱 用户端演示</b></a>
+  <a href="https://itxinfei-insurance.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-insurance.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-insurance.pages.dev/demo/agent/"><b>🧑‍💼 代理人端演示</b></a> ·
+  <a href="https://itxinfei-insurance.pages.dev/demo/app/"><b>📱 用户端演示</b></a>
 </p>
 
 <p align="center">
@@ -102,9 +102,9 @@
 
 仓库自带在线演示站（`docs/demo/`，静态 mock 数据，不对接真实后端），`docs/screenshots/` 附有演示截图：
 
-- 运营后台：[GitHub Pages](https://itxinfei.github.io/itxinfei-insurance/demo/admin/) · [Cloudflare](https://itxinfei-insurance.pages.dev/demo/admin/)
-- 代理人端：[GitHub Pages](https://itxinfei.github.io/itxinfei-insurance/demo/agent/) · [Cloudflare](https://itxinfei-insurance.pages.dev/demo/agent/)
-- 用户端：[GitHub Pages](https://itxinfei.github.io/itxinfei-insurance/demo/app/) · [Cloudflare](https://itxinfei-insurance.pages.dev/demo/app/)
+- 运营后台：[GitHub Pages](https://itxinfei-insurance.pages.dev/demo/admin/) · [Cloudflare](https://itxinfei-insurance.pages.dev/demo/admin/)
+- 代理人端：[GitHub Pages](https://itxinfei-insurance.pages.dev/demo/agent/) · [Cloudflare](https://itxinfei-insurance.pages.dev/demo/agent/)
+- 用户端：[GitHub Pages](https://itxinfei-insurance.pages.dev/demo/app/) · [Cloudflare](https://itxinfei-insurance.pages.dev/demo/app/)
 
 > 演示站访问码统一为 `itxinfei`，演示账号 `admin / demo123456` 已预填；静态页面不连接真实后端，数据刷新后恢复初始状态。
 
@@ -186,11 +186,11 @@ mvn -f pom.xml -DskipTests compile
 
 ### 4. 访问在线演示（无需本地后端）
 
-打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-insurance/) 或 [Cloudflare 镜像](https://itxinfei-insurance.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 登录 admin / agent / app 各端。演示站为静态 mock，不连接本地后端。
+打开 [GitHub Pages 演示站](https://itxinfei-insurance.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-insurance.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 登录 admin / agent / app 各端。演示站为静态 mock，不连接本地后端。
 
 ## 文档与资源
 
-- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-insurance/) · [Cloudflare 镜像](https://itxinfei-insurance.pages.dev/)
+- [项目官网（GitHub Pages）](https://itxinfei-insurance.pages.dev/) · [Cloudflare 镜像](https://itxinfei-insurance.pages.dev/)
 - [docs/demo/](docs/demo/)：admin / agent / app 三端静态演示站源码。
 - [docs/screenshots/](docs/screenshots/)：演示截图；[docs/badges/](docs/badges/)：本地技术徽章。
 - [docs/paid/](docs/paid/)：商业交付方案目录。
@@ -224,7 +224,7 @@ mvn -f pom.xml -DskipTests compile
 ## 常见问题（FAQ）
 
 **1. 演示站怎么进？**
-访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-insurance/) 或 [Cloudflare 镜像](https://itxinfei-insurance.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 登录 admin / agent / app 三端；演示数据为静态 mock，刷新后恢复初始状态。
+访问 [GitHub Pages](https://itxinfei-insurance.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-insurance.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 登录 admin / agent / app 三端；演示数据为静态 mock，刷新后恢复初始状态。
 
 **2. 为什么仓库里没有前端工程？**
 本仓定位为**后端微服务工程**，全仓没有 `package.json`；`docs/demo/` 下是用于官网演示的静态 mock 页面，并非完整的 Vue / React 生产前端。如需管理后台或代理人 / 用户端前端，需另行开发或从对应前端仓库获取。
