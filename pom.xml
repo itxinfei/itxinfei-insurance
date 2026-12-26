@@ -77,7 +77,8 @@
         <hessian.version>4.0.66</hessian.version>
 
         <!-- 工具与库 -->
-        <okhttp.version>3.14.9</okhttp.version>
+        <!-- 拉齐 auth/callcenter 的 4.12.1（crm/finance 为 4.12.0）；okhttp 4.x 为 Kotlin 重写版，公开 Java API 兼容 3.14.x -->
+        <okhttp.version>4.12.1</okhttp.version>
         <hutool.version>5.8.48</hutool.version>
         <zxing.version>3.5.3</zxing.version>
         <fastjson.version>2.0.66</fastjson.version>
