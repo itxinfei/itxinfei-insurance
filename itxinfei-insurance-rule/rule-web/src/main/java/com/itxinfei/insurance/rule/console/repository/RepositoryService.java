@@ -1,6 +1,6 @@
 /*******************************************************************************
- * Copyright 2017 Bstek
- * Copyright (c) 2026 心飞为你飞（itxinfei）
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License.  You may obtain a copy
