@@ -12,7 +12,7 @@
   <artifactId>framework-xxl-job</artifactId>
   <name>framework-xxl-job</name>
   <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
+  <url>https://gitee.com/itxinfei/itxinfei-insurance</url>
 
   <dependencies>
     <dependency>

@@ -12,7 +12,7 @@
   <artifactId>insurance-app</artifactId>
   <name>insurance-app</name>
   <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
+  <url>https://gitee.com/itxinfei/itxinfei-insurance</url>
 
   <dependencies>
     <dependency>

@@ -12,7 +12,7 @@
   <artifactId>framework-knife4j-gateway</artifactId>
   <name>framework-knife4j-gateway</name>
   <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
+  <url>https://gitee.com/itxinfei/itxinfei-insurance</url>
 
   <dependencies>
     <!--  knife4j版接口文档 访问/doc.html      -->
