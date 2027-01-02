@@ -7,7 +7,7 @@ Copyright 2026 itxinfei（心飞为你飞）
 
 1. 规则引擎：本仓 itxinfei-insurance-framework/framework-rule-base/** 内置 URULE 开源版（上海锐道 Bstek），原始许可 Apache-2.0，原始版权归 Copyright 2017 Bstek 所有，上游项目 https://github.com/chyl2005/urule 。本仓对该部分做了改写（包名 com.bstek.urule.* → com.itxinfei.insurance.framework.rule.* ，rule.xsd 命名空间仍为 http://www.bstek.com/rule ）；按 Apache-2.0 第 4(b) 条，此即修改说明。该部分的原有许可不因本仓 LICENSE 而改变，分发时应一并保留其原始版权声明。
 
-2. 其余框架与依赖（Spring / Spring Cloud / MyBatis-Plus 等）：各自版权归其权利人，许可条款以其随分发提供的 LICENSE / NOTICE 文件为准。
+2. 其余框架与依赖（Spring / Spring Cloud / MyBatis-Plus 等）：各自版权归其权利人，许可条款以其随分发提供的 LICENSE / NOTICE 文件为准。其中 framework-out-interface/src/main/java/com/itxinfei/insurance/framework/outinterface/utils/GsonUtils.java 保留上游原始声明 Copyright (C) 2017 Baidu, Inc. All Rights Reserved.，该文件的原始来源与许可尚待核实，不在上述 URULE 开源版范围内。
 
 3. URULE 控制台静态资源：itxinfei-insurance-rule/rule-web/src/main/resources/urule-asserts/** 为上述 URULE 开源版控制台的静态资源副本，含 Bootstrap v3.3.6、normalize.css v3.0.3、Font Awesome v4.6.1、jQuery v2.2.4、jQuery UI v1.12.0、Raphaël v2.1.2、bootbox.js v4.4.0、BootstrapValidator v0.5.3 以及 URULE 各编辑器打包脚本。其中 Bootstrap / normalize.css / jQuery / jQuery UI / Raphaël / bootbox.js 的版权归原权利人（Twitter、jQuery Foundation、Dmitry Baranovskiy 等），Font Awesome 字体为 SIL OFL 1.1、样式表为 MIT，BootstrapValidator 按该库文件头标注的授权链接执行；本仓未改写这些文件，仅随控制台一并提供，其原有许可与版权声明不因本仓 LICENSE 而改变。
 
